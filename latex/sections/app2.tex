@@ -1,0 +1,497 @@
+\subsection{Direct placements: one movable piece, many heads}\label{cubic:sec3}
+This section handles the dense comparison placement at a direct entrance, which is the calibrated exit in step~5 of \cref{alg:cubic} (Outcome~P of \cref{app:interfaces}); it modifies the placement of \cref{phys:s7.3}.
+A comparison placement distributes $m$ pairs of small stock pieces of equal reference value over the labels; a reader who values the two pieces of a pair differently creates assignment loss that a payment can use.
+We show that the placement either pays $\Omega(m)$ incidences, or produces a division or a structural event, or pays a placement that retains at most an $O(K/d^2)$ fraction of the old spanning certificates; the last outcome can occur only $O(K)$ times per phase.
+Section~\ref{cubic:sec6} charges the dense levels to these outcomes (accounts (L1), (L2), (L4), and (L5) of \cref{tab:ledger}).
+
+\paragraph{Outline of the case analysis.}
+\Cref{cubic:s3.1} chooses a reference agent $r$ and $12d$ labels adjacent to her, the \emph{heads}.
+If at least $m/4$ pairs have a neutral mate, the threshold-comparison placement of \cref{phys:lem8} already pays $\Omega(m)$ incidences or gives a division; enclosed launches are always in this case.
+For comparable stock without enough neutral mates, $\Omega(d)$ two-edge paths through $r$ (\emph{angles}) give edge-disjoint cycles, each with a payable edge.
+\Cref{cubic:s3.2} treats fine stock.
+Either $\Omega(d)$ pairs can be matched to distinct heads at which a nonpendant reader separates the pair, and angles are used again; or there is one pair $P,Q$ that looks almost equal to every nonpendant reader of $\Theta(d)$ heads $J$ but not to all their readers.
+\Cref{cubic:s3.3} enlarges the calibration residue so that the single piece $P$ can be moved to any head of $J$ after the audit.
+\Cref{cubic:s3.4} shows that one of these $|J|$ placements gives a division, a protected deletion, $\lfloor d/100\rfloor$ deletions, or the certificate decrease; its core is the oscillation lemma (\cref{lem:oscillation}).
+
+\paragraph{Setting.}
+Consider a phase with entrance size $K$, current population $k$ with $K/2<k\le K$, scale $t$ (a value of $T_j$), and heavy-degree threshold $d=\lfloor K/t\rfloor$.
+A label is \emph{heavy} if it has at least $d$ open readers and \emph{light} otherwise.
+A \emph{component of heavy labels} is the agent set of a connected component of the graph formed by the heavy labels and their readers; in this section $H$ denotes such a set (the notion is also used in \cref{cubic:sec4,phys:sec5}).
+Put $N=1000k$ and let $F=N^{-3}$ be the reference value of each small stock piece.
+Use the two working slots of Section~\ref{phys:s7.2}.
+Every graph used to install a payment is the original entry graph until the paid witnesses have been verified.
+
+A \emph{direct entrance} is a genuine invocation on the current agents' true measures.
+At a direct dense entrance the graph has more than $500K^2/t$ incidences.
+The comparison placement uses $m$ publicly read pairs, with $d\le m\le k$.
+
+The constructions of this section run only in a dense trial at a depth $j\le H$ entered genuinely with $K$ above the absolute cutoff of Section~\ref{cubic:sec6}.
+The bottom depth $H+1$ uses the sparse stage of Section~\ref{phys:sec4} instead.
+Populations below the cutoff also use the sparse stage, with $m=k$, direct compilation of divisions, and an absolute constant cost per subtree (the \emph{direct fallback}; \cref{cubic:sec5,phys:s4.5}).
+The graded scales give $K/d=o(d)$ uniformly for sufficiently large $K$, since the final dense scale grows only polylogarithmically while the phase population grows linearly.
+
+\subsubsection{Targets, neutral mates, and comparable stock}\label{cubic:s3.1}
+\emph{The reference agent and the heads.}
+Light labels have at most $kd$ incidences altogether.
+In the search for a new reference agent, discard components of heavy labels with at most $100|H|K/t$ heavy incidences; these have at most $100K^2/t$ incidences in total.
+A direct dense entrance has more than $500K^2/t$ incidences, so some component $H$ is selected, with more than $100|H|K/t$ heavy incidences; hence it has an agent $r$ reading at least $100K/t$ of its heavy labels.
+At a direct entrance use $r$ as reference agent and as the component's new representative, and call the labels adjacent to $r$ \emph{heads}.
+
+\emph{Pendant readers.}
+A reader is \emph{pendant} at this scale if she has exactly one open heavy incidence; protect that incidence.
+Along a shrinking graph an agent first reaches heavy degree one at most once, because label degrees and open incidences only decrease.
+So there are at most $K$ such protected births per phase at each scale, including enrollments when the scale is first visited.
+Charging pendant incidences to agents, at most $2K/d$ heads have more than $d/2$ pendant readers.
+Among the heavy neighbors of $r$ choose $12d$ distinct heads outside this exceptional set; this is possible at the cutoff since $2K/d=o(d)$.
+Every chosen head has at least $d/2$ nonpendant readers, all in $H$.
+
+\emph{Fronts, backs, and neutral mates.}
+For a placement of a comparison pair, the selected target label is the \emph{front} and its partner label the \emph{back}.
+A mate site is \emph{neutral} for a pair when the two whole-piece values differ by at most the branch's back tolerance in every incoming reader's units of the calibration residue $C$.
+The back tolerance is $\alpha_C/8=\eta/(32(k+1))$ for comparable stock (the comparable branch's prescribed tolerance) and $e_{\rm back}$, specified below, for fine stock.
+A null value of $C$ is handled by the preliminary fixed-placement trials and their positive/null test before these units are used.
+If at least $m/4$ pairs have a neutral mate, use those pairs with the threshold-comparison placement of Lemma~\ref{phys:lem8} and Section~\ref{phys:s7.3}, keeping fixed sites and orientations for the remaining pairs.
+At the calibrated exit this yields $\Omega(m)$ paid incidences or a division.
+For fine stock the virtual front maximum, posted fee, and physical neutral-back error are those of Section~\ref{phys:s7.3}; for comparable stock one may instead choose orientations on the actual calibrated table.
+
+\paragraph{Enclosed launches reduce to genuine entrances.}
+This paragraph shows that an enclosed launch always has a neutral mate for every pair.
+If a preceding private common destination exists, all its readers use the selected reference valuation there, so it is a neutral mate (with difference zero) for every pair of equal-reference pieces, and the marked nonconstant front incidences lie at preceding public labels.
+At every enclosed launch the live predecessor entered at a dense scale with cutoff $d'$ and more than $500K^2/t'$ incidences.
+Its light labels and unretained heavy labels had at most $Kd'+100K^2/t'$ incidences altogether, so it retained a component with a heavy label.
+Stopping when that label loses heaviness or the component changes membership or name preserves the label and its common modeled representative valuation until the enclosed launch.
+Use that representative valuation as reference agent and a surviving private label as common destination.
+The same argument applies if fresh substitution at the enclosed launch is suppressed.
+Consequently the remaining comparison placement cases occur only at genuine entrances.
+At a level-$j$ genuine entrance the preceding incidence cutoff bounds the full true graph by $O(A_{j-1})$ edges, with $A_{j-1}$ as in Section~\ref{cubic:sec6}.
+
+\paragraph{Comparable stock without enough neutral mates.}
+Here cycles through angles supply $\Omega(d)$ distinct edges of inverse-polynomial assignment loss, which one ordinary payment closes.
+
+\emph{Cycles.}
+For comparable stock, every pair member lies in the common rowwise stock of diameter at most $2qv_i(C)$ in row $i$.
+If there are too few neutral mates (fewer than $m/4$ pairs have one), select $\Omega(d)$ distinct pairs without one and give them distinct chosen heads.
+A nonneutral reader $i_j$ at head $j$ gives the two-edge path $r,j,i_j$, called an \emph{angle}.
+Apply Lemma~\ref{phys:lem15} to the whole matching-covered graph.
+After deleting $r$ and all her adjacent labels, a single-terminal component can reach an edge to a different head: otherwise deleting its own head would disconnect the full matching-covered graph.
+This supplies $\Omega(d)$ edge-disjoint cycles of total length $O(k)$.
+Discard every cycle that passes through all labels: such a cycle leaves no label for the mate off the cycle, and since it has length at least $2k$ while the cycles have total length $O(k)$, only $O(1)$ cycles are discarded.
+Place the other arm of each designated pair off its own cycle.
+Fix every site and multiplicity before cutting the large bases.
+
+\emph{Orientations.}
+Run both trials and all intermediate audits with fixed orientations.
+At the physical calibrated exit of Section~\ref{phys:s7.4}, flip pairs on this true table.
+Since its mate lies off the cycle, a flip changes its designated cycle's alternating weight by the difference between the two angle readers' scores, which has inverse-polynomial magnitude.
+Conditional on all other orientations, either sign is available for each flip, so averaging and finite enumeration give an orientation retaining inverse-polynomial absolute alternating weight on at least half the cycles.
+The alternating sum of optimal-assignment slacks on a cycle is the negative of its alternating weight, so some edge of each retained cycle has inverse-polynomial assignment loss, and these edges are distinct.
+The calculation uses actual restored grants, so cycles may pass through arbitrary incoming readers.
+Reorientation changes an individual entry by at most $O(mq)v_i(C)$.
+By the comparable parameters of Section~\ref{cubic:sec5}, the true supporting bill with the designated entry increase fits the calibration residue.
+Pay with the ordinary payment, with its measured alternative on failure.
+
+\subsubsection{Nonpendant fine angles}\label{cubic:s3.2}
+This subsection treats fine stock with fewer than $m/4$ pairs having a neutral mate.
+It first fixes the pairs and two tolerances $e_{\rm in}\ll e_{\rm out}$, and then either finds $\Omega(d)$ angles or isolates one pair that is uniformly small, at the scale $e_{\rm in}$, for the nonpendant readers of $\Theta(d)$ heads.
+
+\paragraph{Choosing the pairs.}
+For fine stock, choose each far pair as an actual late outlier $P_s$ and an eligible near public piece $Q_s$.
+First reserve the ordinary late pieces, the endpoints of the small maximum matching in the fine test of Section~\ref{phys:s4.2}, and the originally used far-pair endpoints.
+These exclusions remove at most $20m+120m+2m$ original panel entries.
+Each witnessing reader had at least half of the original $1000m+100$ panel on either weak side of her median, so she retains more than $350m$ eligible choices on the opposite weak side.
+Pair each selected late outlier with a distinct eligible choice and set aside the remaining eligible near panel.
+Every pair keeps its prescribed absolute discrepancy in its witnessing row.
+Enough further near public pieces remain for one distinct backup at every chosen head, beyond ordinary local backups, spares, and promoted-piece replacements; the fixed constant panel factors may be increased if needed, preserving the $O(m)$ count and all median inequalities.
+The physical outlier is $P_s$ regardless of which sign the threshold-selector branch uses.
+
+\paragraph{Two fine tolerances.}
+Let $e_{\rm out}$ be the ordinary neutral-back tolerance, chosen much smaller than the threshold-fee gap as in Section~\ref{phys:s7.3}.
+Before stock construction fix the absolute reserve-amplification exponent $b=30$ and choose the signal threshold $g_0$, the loss threshold $\lambda$, and the inner tolerance $e_{\rm in}$ by (with $\ll$ as in \cref{app:notation})
+\[
+g_0=\min\{e_{\rm out}/4,1/(2N^b)\},\qquad
+\lambda=\frac{g_0}{10^4k},\qquad
+e_{\rm in}\ll k^{-4}\min\{e_{\rm out},N^{-b}\}.
+\]
+The last condition makes the inner comparison error negligible at both outer scales.
+Use the smaller tolerance $e_{\rm in}$ to detect nonpendant fine angles and in their nonneutral conversion tests, including the smaller fee, nomination, and signed-signal thresholds in Section~\ref{cubic:sec5}.
+Before making stock marks, choose the near-stock diameter $\eta$ below the requirements of every possible branch, including $\eta\ll g_0/k$, so that the total error from moving full stock pieces is smaller than the signed signal.
+Choose $\delta_{\rm raw}$ last, including the factor $N^b$ below.
+These choices add only fixed powers of $N$ to the precision exponents.
+
+\paragraph{Angles or a uniformly small pair.}
+Form a bipartite graph between the at least $3m/4$ remaining pairs without an ordinary neutral mate and the $12d$ chosen heads; join a pair to a head if a nonpendant reader there sees absolute difference greater than $e_{\rm in}v_i(C)$.
+
+\emph{Case 1: the graph has a matching of size at least $d/8$.}
+Use its angles.
+In the graph of $H$ and its neighboring labels delete $r$ and all its heads, as in Lemma~\ref{phys:lem15}.
+A terminal $i_j$ alone in its component succeeds in that lemma if its second heavy incidence reaches another head.
+Otherwise its second heavy label is not a head, survives deletion, and places all its at least $d$ readers in the same component; at most $K/d$ disjoint components of this kind can fail.
+Terminal pairing, paths, and conflict selection in Lemma~\ref{phys:lem15} therefore give $\Omega(d)$ edge-disjoint cycles of total length $O(k)$, all of whose agents lie in one substituted component $H$.
+Apply the fine nonneutral calibration and conversion of Sections~\ref{phys:s7.3}--\ref{phys:s7.4} with the smaller angle threshold.
+A failed conversion returns the ordinary diagnosed pair.
+A small held tail nominates a true gap on every passing cycle, because subsequent modeled grants are common column additions in $H$.
+Physical alternatives and support tests are exactly those of the nonneutral fine branch.
+
+\emph{Case 2: every matching has size below $d/8$.}
+Take a maximum matching.
+Its endpoints form a vertex cover; removing both endpoint sets leaves $\Omega(m)$ pairs and $\Omega(d)$ heads.
+For every remaining pair, its difference at every nonpendant reader of every remaining head is at most $e_{\rm in}v_i(C)$.
+Choose one such pair $P,Q$ and let $J$ be the remaining heads, discarding surplus heads so that $|J|=O(d)$ while keeping $|J|=\Omega(d)$.
+Since the pair has no ordinary neutral mate, some reader in their union has difference greater than $e_{\rm out}v_i(C)$.
+Every head in $J$ has at least $d/2$ nonpendant readers independently of the selected pair, and every nonpendant difference obeys the smaller bound.
+The next construction lets any one head in $J$ receive $P$ after the audit.
+
+\subsubsection{A residue covering the eligible audiences}\label{cubic:s3.3}
+The pair $P,Q$ and the heads $J$ are those of \cref{cubic:s3.2}.
+This subsection adds to the calibration residue $C$ a prefix $A$ so large that, measured against $U=C\sqcup A$, the pair difference is at most $N^{-b}$ for every reader of a head in $J$.
+Moving $P$ to another head of $J$ then perturbs the table so little that every such placement remains payable, and the placement can be chosen after the audit.
+
+\paragraph{The top-up prefix $A$.}
+For a reader $i$ of a head in $J$ let $d_i=|v_i(P)-v_i(Q)|$, its absolute pair difference in incoming residue units; for every other reader put $d_i=0$, so that it imposes no additional reserve demand.
+In a further intact eligible public piece form the latest mark for the top-up demands
+\[
+ t_i=\max\{0,\;N^bd_i-v_i(C)\}
+\]
+over all rows (a zero demand uses the empty prefix), call the resulting prefix $A$, and put $U=C\sqcup A$, $U_i=v_i(U)$.
+If $A\ne\varnothing$, its attaining reader $a$ has $t_a>0$ and so reads a head in $J$.
+By the latest-mark property,
+\[
+ U_i\ \ge\ \max\{v_i(C),\,N^bd_i\}\quad\text{for every row},\qquad
+ U_a=N^bd_a\quad\text{if }A\neq\varnothing.
+\]
+Every demand fits: both whole pieces passed the original-residue test, so $t_i\le N^bd_i\leq2N^b\delta_{\rm raw}$ (add the two deviations from their common reference value).
+Measure all required values of $A$.
+
+If a row's value of $A$ exceeds its original-residue withdrawal allowance, compare it with $a$, whose value is $t_a\le2N^b\delta_{\rm raw}$, to obtain the ordinary intact-residue measured division.
+Tighten $\delta_{\rm raw}$ by a fixed power so that this attainer bound is less than half that allowance; on continuation the two original withdrawals then fit the working-slot entrance tolerance.
+Monotonicity proves the latest-mark inequalities for every legal cut reply, including plateaus.
+
+\paragraph{The layout with the enlarged residue.}
+This modifies the calibration residue $C$ of \cref{phys:s7.3,phys:s7.4} as follows: replace the calibration residue in both trials by the physical residue $U=C\sqcup A$.
+Supply the host of $A$ separately from the cutoff host, working slots, comparison spares, the two reserved payment pieces, and the ordinary host of the discrepancy reserve; it stays at one fixed location in both alternatives.
+Before measuring large bases, fix a head $h_0\in J$, place $P$ there, and place a different fully public eligible backup $D_h$ at every other head $h$ of $J$.
+Keep ordinary fixed placements for the remaining pairs.
+Since both pieces come from the eligible near panel, the public diameter bound gives, including for readers at $h_0$,
+\[
+|v_i(D_h)-v_i(Q)|\leq\eta v_i(C).
+\]
+Post no fee for this movable position.
+Large bases use actual counts of placed pieces.
+Put the debit for withdrawing $A$ on its own host and convert it on each working slot just as for $C$; this adds one debit term and one host.
+Budget an extra eligible piece, if needed, before cutting bases.
+The ordinary $O(k)$ bound on placed-piece counts is unchanged.
+
+\paragraph{Audits with the enlarged residue.}
+Run the fixed-orientation signed-list tests of Section~\ref{phys:s7.4}.
+Their calibration term is now $U_i$; all other regions, including the discrepancy reserve, keep their physical meanings.
+In a restoration after a failed transfer, whole-host errors $O(\eta)v_i(C)$ are at most $O(\eta)U_i$; the same bound controls movements in a funded exchange in the incoming valuations.
+A significant-tail graph or measured return restores the residue $E\sqcup U$.
+Settling current fees and surplus on $U$ uses its recorded two-component ordered piece, adding only constantly many ends and regions.
+Mixed or all-null values use the same tests on the actual unspent allocation.
+A small-tail funded exchange still uses the pair and attainer from the ordinary discrepancy or old-price audit.
+Equation~\eqref{phys:eq10} applies with calibration term $U_i$.
+The selected $P$ remains at $h_0$ throughout these branches; there is no virtual placement to defend or restore.
+
+\paragraph{The small-tail calibrated exit.}
+In the remaining case, undo compensating transfers and the ordinary discrepancy reserve, grant the small held piece $E$ at its designated label, and use $U$ as actual payment residue.
+Equation~\eqref{phys:eq11} bounds the errors from this fixed physical arrangement in $U_i$ units.
+In particular, by the signed-list transfer inequality of Section~\ref{phys:s7.4} and~\eqref{phys:eq11}, the arrangement with the piece $P$ at $h_0$ has per-row shortfall $O(N^{C_P}t+\max_iE_i/U_i)$ in $U_i$ units (here $N^{C_P}$ is the bound on signed-list coefficients and $t$ the signed trigger of \cref{tab:precision}), which by the precision choices of Section~\ref{cubic:sec5} is below $\tau_0/2$ and below $a/(2k)$.
+With the normalized signed scores on the single actual residue $U$,
+\[
+z_i=\frac{v_i(P)-v_i(Q)}{U_i},
+\]
+three bounds hold for the readers of heads in $J$ (each such head is eligible, and its reference agent sees zero difference).
+Every such reader has $|z_i|\le N^{-b}$, since $U_i\ge N^bd_i$.
+Every nonpendant such reader has $|z_i|\le e_{\rm in}$, since her original difference is at most $e_{\rm in}v_i(C)$ and $U_i\ge v_i(C)$.
+Some such reader has $|z_i|\ge g_0$: if $A\neq\varnothing$ the attainer has $|z_a|=N^{-b}\ge g_0$, and if $A=\varnothing$ then $U=C$ and the original head witness has $|z_i|>e_{\rm out}\ge g_0$ (definition of $g_0$).
+No share test is needed at this exit.
+
+\emph{The $|J|$ offered placements.}
+Keep the placement for $h=h_0$, the original location of the movable piece.
+For another head $h$, swap the actual pieces $P,D_h$ and leave $U$ intact.
+Let $a(M)$ be the numerical weight of a matching $M$ in the same normalized table with the values of $P$ at $h_0$ replaced by those of $Q$; this common table is used only to compare alternatives.
+Let $M[h]$ be the agent holding head $h$ in $M$, and $a_h(M)$ the matching weight in the offered physical placement.
+Only the two affected columns contribute backup error, each bounded by the near-panel diameter, so
+\[
+|a_h(M)-a(M)-z_{M[h]}|\leq2\eta.
+\]
+Relative to the original arrangement, any changed entry moves by at most $N^{-b}+2\eta$.
+Hence every offered arrangement has an affordable true supported matching after the usual entry increase, by the small initial shortfall, the longest-path bound of Section~\ref{phys:s2.1}, and the choice $k^3(N^{-b}+2\eta)\ll1$, which makes the total supporting prices fit inside a fixed fraction of the new residue.
+The offered arrangement need not meet the entrance tolerance $\tau_0$, and none is required: Lemma~\ref{phys:lem3} uses only supporting prices of total at most $1/4$, a success installs the next tolerance, and a failure uses the preswap unspent allocation, whose shortfall is that of the original arrangement.
+
+\emph{Query cost of the exit.}
+At this genuine calibrated exit, reconstruct the full true fixed-score table on all open entries of the frozen entrance graph, using the grant and private-quota recovery of Lemma~\ref{phys:lem18} and Section~\ref{phys:s8.1}.
+There are $O(A_{j-1})$ distinct open entries.
+The selected payment reads each open entry once and makes $O(k)$ further queries, so the exit costs $O(A_{j-1})$ and lies within the launch bound $B_jA_{j-1}$ of Section~\ref{cubic:sec6}.
+Readings of their constituent grants over multiple descendant launches are charged to the launches that generate or redivide them, as in Section~\ref{cubic:sec6}.
+Public piece readings at the two affected labels and the recorded $U_i$ give all changed entries exactly.
+Assignment-loss and certificate enumeration for every hypothetical head use only this recorded table and its two-column changes.
+A failed payment may use the preswap unspent allocation on the same $U$, with the recorded payment statistic.
+Earlier closures guard arbitrary rearrangements of the current entrance residue.
+
+\subsubsection{A common certificate among single-piece placements}\label{cubic:s3.4}
+This subsection selects one of the $|J|$ placements offered in \cref{cubic:s3.3}.
+Work on the current matching-covered graph $G$, with the normalized scores $z_i$ and the matching weights $a(M)$, $a_h(M)$ defined there.
+Let $g$ be the largest absolute score of a reader at an eligible head; by the preceding construction $g\geq g_0$.
+Put $\rho=2\eta$, and let $\lambda=g_0/(10^4k)$ be the loss threshold of \cref{cubic:s3.2}.
+The precision choices give
+\[
+6k\lambda+12\rho+e_{\rm in}<g_0/20,
+\]
+since $6k\lambda=6\cdot10^{-4}g_0$ and the choices of $\eta$ and $e_{\rm in}$ make the other two terms smaller than the rest of the budget.
+
+For each physical table let $G_h$ be the successor obtained by paying for every edge of assignment loss at least $\lambda$.
+Compute this edge set offline and make the payment only for the selected alternative.
+Summing supported slacks, in a matching-covered successor every matching has weight within $k\lambda$ of the optimum of the original $a_h$ table.
+Every edge of loss below $\lambda$ has a witnessing matching of loss below $\lambda$, all of whose edges also have assignment loss below $\lambda$; thus every retained edge extends inside $G_h$.
+If $G_h$ is disconnected, the payment yields the usual component division.
+Every removed comparison is individually witnessed by the payment.
+Accordingly, it suffices to obtain a division, a protected deletion, or $s=\lfloor d/100\rfloor$ actual deletions (the local bulk target); a protected deletion is a structural event of account (L2), charged to the at most $K$ pendant births per level, and $s$ deletions form a dense bulk event of account (L1).
+At a direct entrance these deletions are charged to the $O(A_{j-1})$ edges of the full true graph (\cref{cubic:s3.1}), so the restriction to preceding-public edges of \cref{cubic:sec4} is not needed.
+
+\paragraph{A nearly constant head.}
+First suppose some eligible head $f$ has all scores of absolute value at most $g/20$.
+Choose a head $j$ with a protected reader of absolute score $g$ (a reader attaining $g$ is pendant, since nonpendant readers have $|z_i|\le e_{\rm in}<g_0\le g$).
+If $G_f$ loses that protected edge, loses at least $s$ edges, or gives a division, select it.
+Otherwise a neutral (nonpendant) reader at $j$ survives, since its at least $d/2$ neutral incidences lose fewer than $s<d/2$ edges.
+Both that reader and the protected reader extend to matchings in $G_f$, and by the $f$-table estimate both matchings have common-base score within $k\lambda+2\rho+g/10$ of $\max_M a(M)$.
+If the protected score is positive, its matching in the $j$-table beats every matching assigning a neutral reader at $j$ by at least
+\[
+g-e_{\rm in}-k\lambda-4\rho-g/10,
+\]
+subtracting from the protected gain the neutral score, the common-base loss, and two table errors; thus the neutral edges there are paid.
+If the protected score is negative, comparison with the cheap neutral matching instead pays the protected edge.
+Both gaps exceed $\lambda$.
+If no such $f$ exists, every head has a protected reader of absolute score greater than $g/20$.
+
+\paragraph{No nearly constant head.}
+If some $G_h$ divides, loses a protected edge, or loses at least $s$ edges, take its physical test.
+Otherwise fix an old certificate and let $S$ be the heads at which it survives.
+If $S$ is nonempty, its intersection graph $I$ is spanning matching-covered, since the contraction of the certificate's matching still contains its strongly connected subgraph.
+Every protected incidence remains in $I$, and fewer than $s|S|$ incidences are absent from $I$.
+So at least $(d/2-s)|S|$ neutral incidences survive at the heads of $S$, and some head retains a neutral reader together with its protected reader of absolute score greater than $g/20$.
+By the precision choices its range is greater than $3(2k\lambda+4\rho)$.
+The total surviving degree at these heads is at least $(d-s)|S|$.
+Now apply the oscillation lemma, \cref{lem:oscillation} (stated and proved in \cref{sec:oscillation}).
+Its hypothesis \eqref{eq:osc-form} holds with $z_{u,h}=z_u$ (the same signed score at each head), $c_h=0$, and $|e_h(M)|\le\rho$, by the estimate $|a_h(M)-a(M)-z_{M[h]}|\le2\eta$ of \cref{cubic:s3.3}; and $\gamma=k\lambda$, since a surviving matching has at most $k$ slacks, each below the loss threshold.
+Dividing its degree bound by the minimum aggregate degree gives
+\[
+|S|\leq\frac{2k}{d-s}.
+\]
+
+\emph{The certificate decrease.}
+Count pairs consisting of a certificate and a head retaining it: each certificate survives at $|S|\le2k/(d-s)$ of the $|J|$ heads.
+Since $|J|=\Theta(d)$ and $K/2<k\le K$, some $G_h$ retains only an $O(k/(d|J|))=O(K/d^2)$ fraction of the old certificates.
+Choose such a head by finite enumeration and make its physical payment.
+
+\emph{At most $O(K)$ certificate decreases per phase.}
+The scale $t$ differs from $K/d$ by $O(t/d)$ because $d=\lfloor K/t\rfloor$, and $t$ is at most a fixed polylogarithm of $K$ at all used scales.
+Hence above the cutoff $O(K/d^2)\leq K^{-1/2}$.
+The phase begins with $\exp(O(K\log(2K)))$ certificates, and the division injection of Section~\ref{phys:s2.3} bounds the product of the matching-covered descendants' counts by the last matching-covered parent's count.
+Hence only $O(K)$ such strong decreases can be verified across the phase, over all levels.
+
+The baseline and changed tables, the extra calibration host, and the screens for the two-component residue use the same $O(m)$ public-piece allowance and $O(1)$ extra named regions.
+The additional mark-and-read pass costs $O(k)$ queries in incoming measures.
+Ordinary grant and payment passes keep the inherited private-block reading order.
+
+\subsection{Bookkeeping for components of heavy labels}\label{cubic:sec4}
+This section maintains, for each component of heavy labels, groups of heavy labels located at common factor centers of the oriented factor tree, and bounds the protected incidences created by this bookkeeping by $O((K+e^*/d)(1+\log(2K/d))^4)$, where $e^*$ is the total first-enrollment degree.
+It then shows that a funded exchange in the incoming valuations on such a component yields either local bulk progress or a structural event, and bounds $e^*$ by the preceding-public incidences.
+Section~\ref{cubic:sec6} uses these bounds to charge exchanges in substituted components (account (L2) of \cref{tab:ledger}), and the center invariant is used in \cref{phys:s5.2} and throughout \cref{phys:sec5}.
+
+The paragraphs \emph{Waiting labels} through \emph{Summing the updates} define the groups and count the protected incidences: a label waits until $L+1$ labels can share a center, an assigned center is updated at each factor refinement, and the updates are counted by a marking argument.
+The paragraph \emph{Where a bulk deletion is charged} treats the funded exchange, and \emph{Bounding the enrollment degree} bounds $e^*$.
+
+\begin{remark}[Why the center bookkeeping is needed]
+One may ask whether the oscillation argument of \cref{lem:oscillation} could replace the bookkeeping of this section by fixing one heavy label as the ``mate'' and varying the head.
+When the scores of many heads have large range, it can: the argument of \cref{cubic:s3.4} applies with any fixed mate.
+The difficulty is the case in which most heavy labels are nearly flat and only a few readers deviate.
+There, a family obtained by fixing a single mate can be inert---each table pays only one edge, and the common graph is flat at every head---while a different choice of mate pays in bulk.
+Whether a pair of comparisons can be paid together is decided by whether the two edges extend to a common perfect matching, i.e.\ whether some tight cut separates them; if the cheap successor graph has no nontrivial tight cut, bulk progress follows directly.
+The residual obstruction is therefore tight-cut (factor) structure, which is exactly what the factor tree and the centers of this section track, and which the oscillation lemma does not see.
+\end{remark}
+
+\paragraph{Setting.}
+Keep the setting of \cref{cubic:sec3}: a phase of entrance size $K$, a current size $k$, a scale $t$, the threshold $d=\lfloor K/t\rfloor$, and the components of heavy labels; every heavy label is private to its component.
+Retain a component $H$ for fresh substitution only if its heavy incidences exceed $100|H|K/t$; by \cref{cubic:s3.1}, a direct entrance with more than $500K^2/t$ edges then has a selected component containing an agent with $\Omega(d)$ heavy neighbors.
+Where a new substitution is suppressed, retain the incoming representative valuations.
+While an older live experiment's components remain unchanged, each lies in one component at a lower degree threshold; this nesting preserves every older common representative valuation in the new private blocks.
+
+Use the oriented tree of matching-covered factors from Section~\ref{phys:s5.1}.
+Agents and labels occupy real places at its nodes, and an incidence follows a directed path from its agent's node to its label's node.
+The following estimates establish the center invariant (the properties used later are listed in \cref{phys:s5.2}); centers are actual factor centers, and coextensions at distinct local places remain eligible.
+
+\paragraph{Waiting labels.}
+A label not yet assigned to a group is \emph{waiting}.
+Let $c$ agents occupy nodes of an oriented tree.
+A waiting label $j$ has $D_j\ge d$ readers, whose paths to it are directed.
+Choose a positive integer $b_j<D_j/2$, so that the retained reader paths form a strict majority, and let $P_j$ consist of the nodes traversed by at least $D_j-b_j$ of these paths.
+Counts increase toward the label, and two disjoint branches cannot each carry a strict majority; hence $P_j$ is a path ending at the label.
+If at most $L$ waiting paths cover any node, then
+\[
+\sum_{j\,\mathrm{waiting}}b_j
+\leq 2Lc\bigl(1+\lceil\log_2(c/d)\rceil\bigr).
+\]
+
+To prove this, choose a centroid $v$ of the current tree region by agent weight.
+Classify at $v$ the waiting labels for which some reader path goes through $v$.
+Every other label, its readers, and their paths lie in one component after deleting $v$, where the recursion continues.
+A region containing a label has at least $d$ agents.
+For a region with $c_U$ agents, let $R$ be the subtree reachable from $v$ along directed edges; its edges point away from $v$.
+The nearest point $p(i)$ in $R$ of each agent $i$ is independent of the label.
+Every reader of a classified label $j$ enters $R$ at $p(i)$ and then follows the path from $v$ to $j$.
+Labels whose $P_j$ contains $v$ contribute at most $Lc_U$.
+For another classified label, take the first node $x$ of $P_j$ on the path from $v$ to $j$.
+More than $b_j$ readers miss its predecessor, so their projections lie between $x$ and $j$, on $P_j$.
+Each projection lies on at most $L$ waiting paths, so these labels also contribute at most $Lc_U$.
+Region sizes at each recursion depth sum to at most $c$ and halve along each recursive branch, which proves the bound.
+
+\paragraph{Assigning groups.}
+Fix the overlap bound $L=11$ and group heavy labels into dyadic degree bands $[D,2D)$ starting at $d$.
+Within each named component and band, maintain groups of at least $L+1$ labels at actual common factor centers.
+On first assignment use the missing-reader allowance
+\[
+b=b_D=\left\lceil
+C\bigl(1+\log_2(2K/d)\bigr)^2D/d
+\right\rceil
+\]
+for a sufficiently large absolute constant $C$ (in this section $C$ is this constant and $b$ a number of missing readers, unrelated to the calibration residue $C$ and the exponent $b=30$ of Section~\ref{cubic:sec3}; likewise $A,B$ below are tree nodes, not the prefix piece $A$ of Section~\ref{cubic:s3.3}).
+Assign waiting labels to an available center on $P_j$, and form a group whenever $L+1$ waiting paths meet.
+Merge groups of the same component and band at a common center.
+The waiting-label estimate in each band, over the $O(1+\log(2K/d))$ bands, shows that the aggregate waiting degree in a component with $c$ agents is at most $cd/100$.
+At every used scale, $t$ is a fixed polylogarithm of $K$, so for sufficiently large $K$ the allowance formula gives $2b<d/10$, uniformly even for the largest band $D=K$.
+Protect the at most $b$ missing incidences at assignment.
+Each assigned label will retain at most $2b$ live missing readers, all protected.
+
+\paragraph{Updating an assigned center.}
+This paragraph specifies how a group is updated when its center is refined, and charges the new protections to a quantity $\sum\min\{m,b\}$ that the next paragraph bounds.
+A binary factor refinement splits the old center into nodes $A,B$, with the link directed from $A$ to $B$.
+Sending each label to its destination side preserves all old passing readers; use that update if only one side is occupied or both sides have at least $L+1$ labels.
+Otherwise keep the $A$ labels at $A$ and consider sending some $B$ labels to $A$.
+Let $a_0,b_0$ be the positive counts on the two sides.
+If $a_0\geq L+1$, side $A$ already has a full group and side $B$ is short, so select all $b_0\leq L$ labels.
+If $a_0<L+1$, side $A$ is short; select $L+1-a_0$ labels when at least $L+1$ would remain at $B$, and all $b_0$ otherwise.
+The selected transfer set $S$ has at most $2L$ members, and after transfer every occupied side would have a full group.
+
+For a selected label $h$, let $m_h$ count its old passing readers whose path would miss $A$, and let $m=\max_{h\in S}m_h$.
+An immediate transfer requires $m<b$, which bounds each selected label's new missing readers by its assignment allowance.
+If the transfer also leaves every selected label with at most $2b$ missing readers, perform it and protect the newly missing incidences, at cost at most $2Lm$.
+Otherwise return every label of $S$ to waiting, together with the $A$ labels if they form a short group; at most $3L$ labels then require a paid next assignment.
+If $m\geq b$, the truncated missed-reader count reaches the full allowance, so charge $O(Lb)$ to this fork.
+Otherwise some offending label has accumulated more than $b$ newly missed readers since its last assignment, including the proposed transfer, because ordinary updates preserve passing readers and the initial missing count was at most $b$.
+Since this offending label is released, these accumulated counts cannot pay another release.
+Each transfer involves at most $2L$ labels.
+Thus all protections and future reassignments at such forks cost a constant times $\sum\min\{m,b\}$.
+
+\paragraph{Counting detected refinements.}
+For one name and degree band, let $c$ be the birth agent count and $q_D$ the number of labels ever participating in that band of that name. Then
+\[
+\sum_{\mathrm{forks}}\min\{m,b\}=O(c+q_Db).
+\]
+The proof uses auxiliary random marking, only in the analysis; the protocol itself uses no random choices.
+Fix the execution, mark all those labels, and mark each birth agent independently with probability $1/b$.
+A real marked location may be treated as a separate pendant leaf.
+
+Consider a fork with proposed transfer set $S$, an $A$ label $j$ at the old center, and a label $h\in S$ attaining $m_h=m$.
+The $A$ side contains the old direction toward $j$.
+At least $D-2b$ readers of $j$ passed the old center, and orientation keeps them on the $A$ side in directions other than the old direction toward $j$.
+Likewise the $B$ side contains the direction toward $h$ and $m$ readers in other directions; these readers passed the old center and would miss $A$.
+The two agent sets are disjoint, so by independence the probability of marking an agent in each is
+\[
+\bigl(1-(1-1/b)^{D-2b}\bigr)
+\bigl(1-(1-1/b)^m\bigr)
+\geq c_1\min\{m/b,1\}
+\]
+for an absolute constant $c_1>0$: the bound $2b<d/10$ makes the first factor at least an absolute positive constant, and the second factor is at least a constant times $\min\{m/b,1\}$.
+On this event, both sides of the new link contain two different directions that were previously occupied at the old factor.
+The link is therefore a new nontrivial bipartition of the marked terminals after branches containing no marked terminal and unmarked degree-two corridors are suppressed.
+A subdivision repeating the same bipartition on one corridor is not counted by this test.
+
+A tree with $v$ marked leaves has $O(v)$ nontrivial splits.
+Deleting one mark and restricting to the surviving minimal tree loses only constantly many distinct nontrivial splits, after its former attachment is suppressed.
+Hence the number of detected refinements while a name and its terminal set shrink is $O(q_D+\#\{\text{marked agents}\})$.
+
+At a true division, process departing labels and agents first.
+All surviving terminals of a continuing component of heavy labels belong to one child.
+A factor link with surviving terminals on both sides is inherited by that child, whose connected incidence graph crosses the link.
+The unique-crossing-child rule and one-place suppressions of Section~\ref{phys:s5.4} give exactly the restriction of the marked minimal tree, up to corridor suppression.
+The same holds for first matching-covered descendants if an intermediate group is not matching-covered.
+In the retained child, a passing edge still passes the child copy of its center.
+
+A one-place child copy has one local label place.
+Every surviving assigned label has a passing reader, because its degree is at least $D>2b$.
+If the place is virtual, all these labels continue through the same outgoing link to the same replacement center; if it is real, only that label can be a destination there.
+Thus suppression preserves passing paths and cannot create short groups.
+Labels leaving a name, band, or group have separate departure charges.
+No additional high-degree reassignment is needed at a color fork or suppression.
+Taking expectations bounds detected refinements by $O(q_D+c/b)$; combining this with the lower probability bound and multiplying by $b$ proves the displayed estimate.
+
+\paragraph{Summing the updates.}
+At a split, keep a component's name on a largest surviving agent component.
+An agent or still-heavy label entering a new name enters a component of at most half the old size, and every surviving component of heavy labels has at least $d$ agents.
+Thus birth sizes sum to $O(K(1+\log(2K/d)))$, and an agent or label follows at most $O(1+\log(2K/d))$ names.
+
+When departures leave a group short, at most $L$ other labels are released; process simultaneous departures together.
+The $O(b_D)$ cost per departing or first-assigned label pays these releases.
+A label's degree decreases, so it visits each dyadic band once per name; summed band degrees cost at most twice its enrollment degree times its number of names.
+Labels may be enrolled on demand.
+For the counting proof, mark every prospective band participant from birth even if it is assigned later, and charge first enrollment as a waiting entry.
+Retain this combinatorial history throughout the rest of the phase.
+If $e^*$ is the sum of first-enrollment degrees, the total number of protected births, including fork updates, is
+\[
+O\!\left((K+e^*/d)(1+\log(2K/d))^4\right).
+\]
+The $c$ terms sum over the logarithmically many bands of each name; the $q_Db_D$ terms use the degree and name bounds.
+Each named edge can be physically deleted once.
+The number of proper factor refinements and of reductions of a named exporting shore to at most two destinations remains $O(K)$ by Section~\ref{phys:s5.4}.
+
+\paragraph{Where a bulk deletion is charged.}
+Classify a funded signed vector in the incoming valuations by its actual ranges on the heavy labels of its selected component, using the separation and flat-mate thresholds of Section~\ref{phys:s5.3}.
+There are two cases: some heavy label passes the flat-mate test, or every heavy label has the required large range.
+A label whose readers share an incoming representative valuation, including one inherited through an unretained component, has range zero.
+A component without such a label may still contain a label that passes the flat-mate test.
+
+\emph{Some heavy label passes the flat-mate test.}
+Test the usual cheap base graph.
+A change of component of heavy labels or of label, a component division, or a protected-edge loss is a structural outcome.
+If none occurs, heavy labels keep the component connected, so the gap coloring of its agents mixes at a heavy label.
+Opposing a minority reader there with the flat mate removes at least half of that label's edges.
+A component containing a heavy label private to a preceding common representative valuation already has a flat mate in incoming measures.
+
+\emph{Every heavy label has the required large range.}
+Use the full cheap baseline successor of Section~\ref{phys:s5.3}.
+For its bulk stopping test count only removed edges at heavy labels of the selected component; the count of discarded labels in that proof uses only these labels and their surviving degrees.
+Take a structural outcome if the full successor refines a factor, destroys a protected edge, changes a monitored record of a component of heavy labels, or divides the population.
+Otherwise all its matchings remain cheap and the unchanged braces give the required coextensions.
+Every test using the batch size $q=\lfloor d/1000\rfloor$ of potentially removed incidences, in the comparisons of Section~\ref{phys:s5.3}, uses one heavy label of this component.
+The last alternative retires third-destination edges of a named exporting shore and is structural.
+Assigned groups have the required size, actual common factor centers, and fewer than $d/10$ missed readers, all protected, and the waiting degree is below the allowance in that proof.
+Thus the outcome is local bulk progress or one of these structural events, even if unrelated expensive edges were omitted in a virtual cheap-graph test.
+
+\paragraph{Bounding the enrollment degree.}
+At a direct level-$j$ entrance the graph has $O(Kd_{j-1})$ actual edges; once this first holds, later descendants have no more.
+At an enclosed entrance, a mixed heavy label in the flat-mate case cannot have all readers using the same preceding representative valuation.
+In the large-range case each heavy label has positive range and thus is private to no live incoming representative valuation, including one surviving suppression.
+Both kinds of label were public at the preceding level; they may have been heavy in a previously unretained component.
+
+At a fixed preceding cutoff $d'$, light labels contribute at most $Kd'$ distinct edges from their first loss of heaviness onward, including initially light labels.
+For a named component, take its first sparse state, with at most $100|H|K/t'=O(|H|d')$ heavy incidences (by the floor relation at the graded cutoff).
+Every later heavy incidence in a sparse state of that name already occurred in this first state.
+Summing over names bounds the union of all these preceding-public incidences by $O(Kd'(1+\log(2K/d')))$.
+
+This bound concerns the verified graph path.
+A preceding live entrance used by an accepted list occurs on its corresponding earlier verified prefix.
+Use an enrollment rule depending only on that path: enroll a level-$j$ heavy label at the first state with at most $500A_{j-1}$ total edges, or when it is light at $d_{j-1}$, or when its $d_{j-1}$ component is sparse.
+Keep it enrolled on future descendants where it remains heavy.
+Every heavy label used at a direct entrance or in the large-range case was enrolled by the corresponding direct or predecessor snapshot; at level one the direct condition holds initially.
+Bookkeeping in alternative trials is replayed along the verified graph sequence.
+Consequently, by the incidence-union bound and including the direct regime,
+\[
+e^*=O\!\left(Kd_{j-1}
+             (1+\log(2K/d_{j-1}))\right).
+\]
+The same union bound pays for distinct named preceding-public edges in bulk events.
+
+Deleting the sole heavy incidence of an agent of heavy degree one changes her component membership.
+At a fixed scale an agent acquires at most one such sole incidence.
+This also covers the pendant-edge protections in the genuine comparison placement of Section~\ref{cubic:sec3}.

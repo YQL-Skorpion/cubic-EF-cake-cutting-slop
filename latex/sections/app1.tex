@@ -1,0 +1,273 @@
+\subsection{The protocol: scales, payments, and the recursive procedure}\label{cubic:sec1}
+
+This section restates the main theorem, fixes the scales of a phase, and specifies the recursive procedure (\cref{alg:cubic}); that each step has the stated outcomes is proved in \cref{cubic:sec2,cubic:sec3,cubic:sec4,cubic:sec5}.
+Terms used before their definition are in the glossary of \cref{app:glossary}, and letters with several meanings in \cref{tab:notation}.
+
+\begin{theorem}[Deterministic cubic query bound]\label{cubic:main}
+There is an absolute constant $C$ such that, for every positive integer $n$, a deterministic Robertson--Webb (RW) protocol on $[0,1]$ uses at most $Cn^3$ individual evaluation and cut queries.
+For every list of finite nonnegative nonatomic additive measures and every sequence of legal replies, the protocol returns a partition $X_1,\ldots,X_n$ into finite unions of intervals such that
+\[
+v_i(X_i)\geq v_i(X_l)\qquad\text{for every pair of agents }i,l.
+\]
+\end{theorem}
+
+\paragraph{The current instance and its scales.}
+Let $k$ be the number of agents in the current population and let $A_{i\ell}$ be the fixed value of label $\ell$ in agent $i$'s current normalized units.
+A \emph{phase} begins at a population of size $K$ and follows its unique child of size greater than $K/2$, so that $K/2<k\le K$ throughout the phase.
+Let $j$ be a recursive depth and let $u_1,u_2,\ldots$ be the positive degree ratios chosen in Section~\ref{cubic:sec6}.
+Define the initial scale, cumulative ratio, incidence budget, heavy-degree threshold, and comparison-pair count by
+\[
+ T_0=1,\qquad T_j=\prod_{b=1}^{j}u_b,\qquad
+ A_j=K^2/T_j,\qquad d_j=\lfloor K/T_j\rfloor,\qquad
+ m_j=\lceil K/T_j\rceil.
+\]
+A label is \emph{heavy} at depth $j$ if it has at least $d_j$ open readers.
+Let $H$ be the last dense depth; it and its stopping criterion are specified in Section~\ref{cubic:sec6}.
+The queries are charged as outlined in \cref{sec:accounting}; the accounts are those of \cref{cubic:lem:charging} and \cref{tab:ledger}.
+
+\paragraph{Queries and ordered pieces.}
+Evaluation and cut queries act on ordered pieces as in \cref{phys:sec2}, \emph{Queries on ordered pieces}; agents of total value zero are removed first, as described there.
+Given a requested prefix value for each reader in a set, the \emph{latest mark} is the last of the readers' cut points on the piece; its prefix gives each reader at least her request and gives the reader who attains it (the \emph{attainer}) exactly her request.
+Endpoints may be assigned to either adjoining interval.
+All maximizations over graphs, assignments, recorded numbers, or candidate orders are finite computations; remaining ties are broken by fixed original label orders.
+
+\paragraph{What this appendix changes in the physical routines.}
+Sections~\ref{phys:sec2}--\ref{phys:sec8} provide the matching and pricing procedures, payments, ordered pieces, and two audited trial layouts.
+The cubic protocol changes five of their components: the choice of components (\cref{cubic:sec3,cubic:sec4}, supplying the center invariant summarized in \cref{phys:s5.2}); the representation of private prices (\cref{cubic:sec2}, modifying \cref{phys:s4.6,phys:s7.2}); direct comparison placement (\cref{cubic:sec3}, modifying \cref{phys:s7.3}); the precision interface for a returned measurement (\cref{cubic:sec5}, modifying \cref{phys:s7.4,phys:s7.5}); and the budgets (\cref{cubic:sec6}, used in \cref{phys:s7.6}).
+
+\paragraph{Payments.}
+The input to a paid step consists of the fixed holdings and the residue, which together partition the current input cake, and the comparison graph (\cref{phys:sec2}).
+A closed comparison is guarded against the entire current residue in that agent's units.
+A \emph{payment} (Interface~1 of \cref{app:interfaces}, proved as \cref{phys:lem3}) cuts actual pieces from the residue, verifies the relevant readings, and certifies the named closed comparisons on its new residue.
+If a reading fails, it instead yields an actual measured division or an unspent allocation with its recorded separating statistic, which \cref{cubic:sec5} realizes physically.
+Removing a hypothetical edge only numerically creates no physical guard.
+
+Three conventions about payments are used below.
+The supporting prices are those of \cref{lem:prices}, bounded by \cref{lem:raise} as in Interface~1; a raised support is used only when its total price is at most a quarter of the residue.
+The payment needs positive supported slack to protect a nonempty tail, and its tail may be placed in one recorded run.
+In a grouped trial the open grants are read in their required distinct measures as specified in \cref{cubic:sec6}.
+
+\paragraph{Certificates, slacks, and marked graph changes.}
+Certificates are defined in \cref{sec:certificates} (see also Section~\ref{phys:s2.3}).
+Supporting prices $u_i,p_l$ of an optimal matching define the nonnegative slacks $s_{il}=u_i-p_l-A_{il}$, with the properties stated in \cref{sec:prices}.
+A \emph{marked graph change} means that the payment of Lemma~\ref{phys:lem3} is actually tested; its failure uses the recorded unspent assignment and the payment statistic of Lemmas~\ref{phys:lem1} and~\ref{phys:lem17}.
+A successful certified transition from a matching-covered graph to several components divides the population using Sections~\ref{phys:s2.1}--\ref{phys:s2.2}.
+All later operations on a smaller problem respect the inherited guards.
+
+\subsubsection{The recursive procedure}\label{cubic:s1.1}
+\Cref{alg:cubic} is one invocation of the recursive procedure.
+Steps~1--3 set up the entrance and a speculative trial, step~4 runs the trial by calling the procedure at the next scale, step~5 audits the stopped trial, and step~6 returns.
+
+\emph{Input.}
+An invocation takes a labeled open graph $G$, a fixed-value table on $G$, an unallocated ordered piece $B$ (the residue), a matching at the entrance tolerance, and the incoming readers on $B$.
+At the outermost level these are the true readers; within a trial, some named agents share a representative valuation on new cake while retaining different fixed values.
+
+\emph{Output.}
+An invocation returns one of the following.
+\begin{itemize}
+\item A \emph{continuation}: the fixed table after its actual grants, a positive tail, and an ordered list of witnessed deletions with their original names.
+\item A \emph{division} (graph, null, or measured), which returns its own unspent allocation: an assignment, the physical layout, the cake still held, and any promised refund rates there.
+A measured division also specifies a step function on the unspent cake and two named readers whose normalized means differ.
+\item A \emph{completed assignment} of the entire remaining cake.
+\end{itemize}
+
+\begin{protocolbox}{The deterministic recursive procedure}\label{alg:cubic}
+\begin{enumerate}
+\item \textbf{Entrance and choice of scale.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Handle null rows and a graph that is not matching-covered using Sections~\ref{phys:s2.1}--\ref{phys:s2.2}, returning the corresponding allocation in an enclosed call.
+\item At a real entrance of phase size $K$, use the first qualifying dense scale or the genuine sparse stage, as in Section~\ref{cubic:sec6}; an enclosed invocation uses the next scale.
+\item Below the last dense scale use the grouped sparse stage of Section~\ref{phys:sec4}, with the entrance shift (\cref{cubic:sec5}, \emph{Shifting entrance prices}), the price tests (\cref{cubic:sec2}), and the budget changes (\cref{cubic:sec6}).
+The genuine sparse stage may price its table directly.
+\end{enumerate}
+
+\item \textbf{Dense entrance: components, representatives, and private prices.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Choose the heavy labels, their connected agent sets, and the retained dense components as specified in Sections~\ref{cubic:sec3}--\ref{cubic:sec4}.
+\item Keep incoming common representative valuations in suppressed components.
+In a selected component, choose a named incoming representative for the working slot.
+\item Shift the entrance credits as in Section~\ref{cubic:sec5}.
+\item A label is \emph{private} for an incoming representative valuation if all its readers use that representative valuation on the current residue.
+For each private class compute the upper private prices and their error $b_H$ by one optimization (Lemma~\ref{cubic:lem2}).
+If some error exceeds the cap $\delta_{\rm cap}$ of Section~\ref{cubic:sec2}, test the entrance payment and return the physical outcome; otherwise post the upper table.
+\end{enumerate}
+
+\item \textbf{Stock and trial set-up.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Measure the stock panel and select its equal, comparable, or fine branch.
+\item Perform the preliminary positivity or prefix-calibration tests required by Section~\ref{phys:s7.3}.
+\item For the direct fine branch of Section~\ref{cubic:sec3}, select the eligible audiences, backup pieces, and extra reserve before pricing the working slots.
+\item A trial uses its working slot $W$ as child residue; its other physical cake is placed or retained at the prescribed sites.
+Convert the fixed deficits and the debits for those placements to the representative's units on $W$ as in Section~\ref{phys:s7.2}.
+This gives the child an individual fixed table on the same graph and a matching at the strong entrance tolerance.
+\end{enumerate}
+
+\item \textbf{Running a trial.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Starting from that child state, invoke the next scale repeatedly on its current tail.
+After each continuation, append its list and adopt its matching and fixed table for the next simulated invocation.
+\item Stop at the slot quota, a change of a monitored graph condition, completion, or a proposed division.
+\item Test a positive list with the one-slot test of Lemma~\ref{phys:lem18} before starting another candidate; an accepted list returns immediately, with its applicable interruption.
+\item If no list was accepted in (c), run the paired alternative from the saved entrance on its disjoint working slot with its own quota; both layouts remain available for the audit of step~5.
+\end{enumerate}
+
+\item \textbf{Auditing the stopped layouts.}
+Audit the stopped layouts using Section~\ref{phys:s7.4}, padding the physical discrepancy reserve with the upper-price error as in Section~\ref{cubic:sec2}.
+The audit proceeds by cases.
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Failed transfer.} Select two intact removed subpiece hosts and test their unspent share.
+\item \emph{Significant measured tail.} Use the physical settlement of Section~\ref{cubic:sec5}.
+\item \emph{Significant continuing tail or graph division.} Use its actual verifying payment.
+\item \emph{Small held tail and a funded signed discrepancy.} The exchange in a substituted component uses the appropriate range case of Section~\ref{cubic:sec4} for an exchange in the incoming valuations.
+\item \emph{Funded old-price error.} Use the private-price payment of Section~\ref{cubic:sec2}.
+\item \emph{Calibrated exit.} Restore the residue and use the actual comparison placement of Section~\ref{cubic:sec3}: select a placement by computation on the recorded readings and make its payment on the indicated cake.
+\item \emph{Preliminary audit returning only its required calibration.} Advance to the next applicable pair of slots.
+\end{enumerate}
+The number of slots per invocation is bounded by an absolute constant.
+
+\item \textbf{Return.}
+Return the verified ordered list, its paid replacement, a division allocation, or the completed assignment.
+\begin{enumerate}[label=(\alph*),nosep]
+\item After a replacement, replay older stopping conditions on the verified graph.
+\item A numerical deletion or measured separation in discarded simulated data changes no actual state.
+\item Only at the outermost level is a division physically compiled and its populations continued; at every child of that division follow the phase rule of Section~\ref{cubic:sec6}.
+\item A terminal assignment distributes the entire remaining cake.
+\end{enumerate}
+\end{enumerate}
+\end{protocolbox}
+
+Section~\ref{cubic:sec6} counts individual queries in every attempted slot, discarded slots included.
+
+\subsection{Private prices: compression or a payment closing $k$ comparisons}\label{cubic:sec2}
+This section treats the \emph{private} labels of a class of agents that share one measure on the current residue, that is, the labels all of whose open readers lie in the class.
+Their exact values would need too many real numbers to post, so \cref{cubic:lem2}(a) replaces them by an additive upper-bound table built from $O(k^{3/2})$ \emph{generators} (real numbers of which every new entry and deficit is a small integer combination), with a one-sided error of at most $b_H$ per class.
+\Cref{cubic:lem2}(b) shows that this error is never lost: in every actual table at least $k$ private incidences have assignment loss at least $b_H$, after rescaling.
+Steps~2 and~5 of \cref{alg:cubic} use this as follows: if $b_H$ is above a cap, these $k$ comparisons fund one payment at the entrance; otherwise the error is added to the discrepancy reserve of the audit, where it is either absorbed or, if it attains the reserve mark at a small tail, again funds a payment closing $k$ comparisons.
+The section modifies the private-value representation of \cref{phys:s4.6,phys:s7.2}; the results are also used in \cref{phys:s7.2} (\emph{Converting represented private values}), \cref{phys:s7.4} (\emph{Reserving enough cake for the errors}), the generator counts and account (L1) of \cref{cubic:sec6}, and \cref{cubic:sec7}.
+
+\paragraph{Classes and private labels.}
+At entry to a slot, normalize the value of its whole working slot to one in every positive row.
+A \emph{class} $H$ is a maximal set of $h$ rows that, by the recorded substitutions of enclosing launches, use one incoming representative valuation on that residue.
+Every class is a singleton at the outermost call; membership is bookkeeping and is never tested.
+By any perfect matching, $H$ has at most $h$ private labels.
+Apply the construction below to the incoming fixed scores, including the entrance credit shift of Section~\ref{cubic:sec5}.
+The common measure is needed only on the current residue; scores of old holdings may differ.
+
+\begin{lemma}[Private prices]\label{cubic:lem2}
+Let $E_H$ be the set of private incidences of $H$ in the entry graph.
+For real potentials with $u_i+p_l\ge A_{il}$ on $E_H$ (an \emph{additive upper bound}), call $u_i+p_l-A_{il}$ the \emph{error} on $il$.
+Put $b_H=0$ if $|E_H|<k$, and otherwise let $b_H$ be the minimum over additive upper bounds of their $k$th largest error on $E_H$.
+\begin{enumerate}[label=(\alph*)]
+\item The private entries of $A$ can be replaced by upper bounds that preserve all open row maxima and the entries of a specified matching, with every increase in $H$ at most $b_H$.
+Across all classes the new entries and their clipped deficits use $O(k^{3/2})$ real generators, every deficit being a $\{0,\pm1\}$-combination of at most three of them.
+\item Suppose that on $E_H$ an actual table has the form $A'_{il}=(A_{il}+r_i+c_l)/\varsigma$ with a scale $\varsigma>0$ and arbitrary reals $r_i,c_l$.
+Then for any supporting prices of an optimal matching of the full actual graph, at least $k$ incidences of $E_H$ have slack, and hence assignment loss, at least $b_H/\varsigma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The $k$th largest error of a bound is its largest error outside its $k-1$ largest.
+Hence $b_H$ is the least, over the finitely many sets $X\subseteq E_H$ of $k-1$ incidences, of the linear program minimizing $t$ subject to $u_i+p_l\ge A_{il}$ on $E_H$ and $u_i+p_l-A_{il}\le t$ on $E_H\setminus X$; each program is feasible and bounded below by zero, so the minimum is attained.
+
+(a) Fix an optimal bound, and let $M_i$ be the largest open entry of row $i$.
+Keep exact the fewer than $k$ incidences of error larger than $b_H$ and the specified matching entries, and set $\widehat A_{il}=\min\{M_i,u_i+p_l\}$ on the other incidences of $E_H$.
+Both arguments of the minimum are at least $A_{il}$, so $A_{il}\le\widehat A_{il}\le A_{il}+b_H$; and $\widehat A_{il}\le M_i$, with equality at a maximizing entry, so open row maxima are preserved.
+There are at most $h$ private labels, so $|E_H|\le h^2$.
+The class therefore uses $O(h+\min\{h^2,k\})$ generators (potentials, row maxima, exact entries, and the clipping constant), and $\sum_H\min\{h^2,k\}\le\sum_Hh\sqrt k\le k^{3/2}$.
+A deficit $M_i-\widehat A_{il}$ is $0$, $M_i-u_i-p_l$, or $M_i-A_{il}$; the capped unit-mark decomposition adds only polynomial coefficients, as in Section~\ref{phys:s4.6}.
+
+(b) Write the supporting prices as $U_i,P_l$, with slacks $s_{il}=U_i-P_l-A'_{il}\ge0$ as in Section~\ref{cubic:sec1}.
+The potentials $\varsigma U_i-r_i$ and $-\varsigma P_l-c_l$ form an additive upper bound of $A$ on $E_H$ whose error on $il$ is $\varsigma s_{il}$.
+By the minimality of $b_H$ at least $k$ of these errors are at least $b_H$, and the slack of an edge is at most its assignment loss by~\eqref{eq:slack-sum}.
+\end{proof}
+
+\paragraph{When part (b) applies.}
+The form required in (b) holds after an arbitrary actual installation on the launch residue, including public assignments and recorded fractional credits elsewhere.
+The reason is that every actual grant at a private label has a common value throughout $H$, the entrance shift is a column shift, and the common measure gives every row of $H$ the same residue scale.
+Apply (b) on the full entry graph before committing any proposed trial deletions.
+A payment (Interface~1 of \cref{app:interfaces}) whose slack threshold is the smaller of $b_H/\varsigma$ and an affordable inverse-polynomial entry increase therefore closes at least $k$ distinct comparisons.
+
+\paragraph{Posting prices and paying the upper-table error.}
+Realize the prices by the construction of \cref{phys:s4.6} (\emph{Realizing prices from a bounded set of real numbers}) with the generators of Lemma~\ref{cubic:lem2}; its basis has size linear in the number of generators, and basis marks, fractional-window probes, and discrepancy probes have exactly the budgets and audiences specified there.
+A unit-prefix decomposition may use $O(k)$ terms per incoming class.
+Use old scores in the arithmetic.
+Make old-price marks, new debits, pooled private grants, and the compensating transfer on the physical ordered piece as in Sections~\ref{phys:s4.4}, \ref{phys:sec6}, and \ref{phys:s7.2}--\ref{phys:s7.4}.
+Within a class, public holders can stay fixed while private grants are recut at their actual quotas, because the common measure values each new grant identically in every row of the class.
+
+The stopped-trial tests of \cref{phys:s7.4} need two changes.
+
+\emph{First change: the tests are run on the upper table.}
+The conservative old table preserves original maxima and the entrance assignment, and old-deficit clipping and integer-price conversion keep the signed-list identities of Section~\ref{phys:s7.2}.
+With all new grants fixed, passing from upper to true scores increases the shortfall, or decreases a guarded matched-minus-rival gap of the same matching, by at most $b_H$ in each row of $H$, because the error is one-sided.
+We may keep that matching.
+A private rematching maximizing the true sum conditional on the public assignments also has total deficit below the upper maxima at most the old total plus $hb_H$; each individual guarded gap can use this sum estimate with the tolerances of Section~\ref{cubic:sec5}.
+Final assignment-loss and payment tests, including the one-slot test of Lemma~\ref{phys:lem18}, use actual tables and credits.
+
+\emph{Second change: the discrepancy reserve also covers $b_H$.}
+Define the per-row error allowance $b_i=b_H$ for rows in $H$ and $b_i=0$ on uncompressed rows.
+Before the stock type is known, choose a cap $\delta_{\rm cap}$: the minimum, over every possible branch, of its admissible original-unit discrepancy bound and $F/(200kK_{\rm tax})$, using the largest compensation multiplier $K_{\rm tax}$ for the latter ($F$ and $K_{\rm tax}$ are fixed in \cref{tab:precision}, like all branch parameters before stock construction).
+If some $b_i$ exceeds this cap, immediately test an entrance payment on the true full residue.
+By Lemma~\ref{cubic:lem2}(b) at least $k$ distinct actual incidences have loss at least $b_H$; use the smaller of $b_H$ and an inverse-polynomial affordable entry increase as the loss threshold.
+The original near-favorite matching is the unspent allocation.
+A failed payment supplies a measured alternative; a successful payment pays the named edges.
+The simultaneous cap in Sections~\ref{phys:s7.5} and~\ref{phys:s4.5} ensures that $K_{\rm tax}\delta_{\rm cap}$ fits the host of the discrepancy reserve in every reader's measure for every branch.
+All exponents used here are absolute.
+
+If no $b_i$ exceeds the cap, let $D_i$ be the signed-list discrepancy of the upper-price test and use the latest-mark demand
+\[
+K_{\rm tax}\max\{D_i,b_i\},
+\]
+which covers both the signed discrepancy and the old-price error.
+Keep the original tests for an excessive signed term.
+For a signed attainer use its two physical arms, source trial, and optional extension exactly as in Section~\ref{phys:s7.4}.
+If the old-price term attains, choose either trial as source and the other as alternative, and make no extension; by attainment of the chosen mark, its attainer $i^*$ has reserved value
+\[
+R_{i^*}=K_{\rm tax}b_{i^*}.
+\]
+The reserved payment pieces and cutoff hosts in the opposite trial remain intact for its compensating transfer.
+On failure, undo the tested transfers and use the corresponding intact source-layout hosts for the two removed subpieces; no moving pair from a signed-list witness is needed.
+On success, use the actual retained layout after compensation.
+The extra old-score error fits in $R_i/K_{\rm tax}$, so after a fixed polynomial increase in the compensation multiplier it is covered by the failed-removed-subpiece, significant-tail, and null-row bounds for the diagnosed error.
+Section~\ref{cubic:sec5} gives the explicit sum and guard conversions.
+When $R$ is empty both errors vanish.
+A small or zero old score alone never asserts that two measures differ.
+
+\paragraph{An old-price attainer at a small tail.}
+It remains to treat a successful small-tail audit whose reserve mark is attained by the old-price term of a row $i^*$.
+Write the raw residue value in row $i$ as $B_i=E_i+c_i+R_i$, with held share $E_i/B_i\le 2e_*$, where $e_*$ is the branch's significance threshold for the held share (Section~\ref{phys:s7.4}, fixed in Section~\ref{cubic:sec5}).
+Let $\chi$ denote the local signed trigger (called $t$ in Section~\ref{phys:s7.4}).
+Let $y=b_{i^*}/B_{i^*}$ be the old-price error and $c_0=c_{i^*}/B_{i^*}$ the calibration-residue share, both in the attaining row's residue units.
+
+\emph{Case $y\ge\chi c_0$: a private-price payment.}
+In this case
+\[
+1-2e_*\leq c_0+K_{\rm tax}y
+\leq(\chi^{-1}+K_{\rm tax})y,
+\]
+where the first inequality removes the held share and uses $R_{i^*}=K_{\rm tax}b_{i^*}$, and the second divides the case assumption by $\chi>0$.
+Since $K_{\rm tax}\chi\leq1$ (\cref{tab:precision}), this gives $y\ge\chi(1-2e_*)/2$, which is inverse-polynomial.
+
+Return to the full entry graph with the retained physical grants, the tested compensating transfer, and true fixed prices.
+Remove tiny held rates as in the ordinary exchange test.
+Every grant, including the paying residue, has common value on $H$, so Lemma~\ref{cubic:lem2}(b), with the attaining row's residue scale, gives $k$ distinct actual losses at least $y$.
+The tested unspent matching keeps small normalized shortfall because $b_i/B_i\leq1/K_{\rm tax}$ by the reserve demand.
+Its true payment or measured failure therefore gives a return.
+For a winning signed pair, the actual paid exchange of Section~\ref{phys:s7.4} uses the extra error in this same unspent allocation.
+
+\emph{Case $y<\chi c_0$: the ordinary calibrated tests.}
+Here the calibration residue dominates the old-price error, and $R_{i^*}/c_{i^*}<K_{\rm tax}\chi$ by attainment.
+The share tests~\eqref{phys:eq11} transfer this relative reserve bound to every positive row, giving $R_i/(K_{\rm tax}c_i)=O(\chi)$.
+Thus $D_i$ and $b_i$ are both $O(\chi c_i)$, and the ordinary calibrated tests use actual gaps with these additional per-row errors.
+The same conclusion holds when the signed attainer leads to~\eqref{phys:eq11}.
+
+\emph{Grouped sparse slots.}
+In a grouped sparse slot of Section~\ref{phys:s4.5}, include $b_i$ both in the $\chi c_i$ trigger and in its mark.
+If the old term wins, the eligibility trigger gives $b_{i^*}>\chi c_{i^*}$; substituting the attaining value $R_{i^*}=K_{\rm tax}b_{i^*}$ at the selected cut yields
+\[
+\frac{b_{i^*}}{c_{i^*}+R_{i^*}}
+>(\chi^{-1}+K_{\rm tax})^{-1},
+\]
+which gives the same private-price payment.
+If it loses below the trigger, use the extra $O(\chi c_i)$ per-row error in actual shortfalls and marked gaps; the sparse powers put $k$ times this error below the loss threshold whenever a marked gap is used.
+For equal stock the calibration residue $C$ is empty, and either every error vanishes or a positive term activates the discrepancy reserve.
+Only true payments surviving every ancestor test enter the global count.

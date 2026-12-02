@@ -1,0 +1,178 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alon and Graur(2021)]{AG21}
+Noga Alon and Andrei Graur.
+\newblock Efficient splitting of necklaces.
+\newblock In \emph{48th International Colloquium on Automata, Languages, and
+  Programming (ICALP)}, volume 198 of \emph{Leibniz International Proceedings
+  in Informatics}, pages 14:1--14:17. Schloss Dagstuhl--Leibniz-Zentrum f{\"u}r
+  Informatik, 2021.
+\newblock \doi{10.4230/LIPIcs.ICALP.2021.14}.
+
+\bibitem[Aziz(2026)]{Aziz2026}
+Haris Aziz.
+\newblock A deterministic polynomial-query protocol for envy-free cake cutting,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2611.30002v1}.
+\newblock Version 1, 23 November 2026; Appendix H gives the improved query
+  bound.
+
+\bibitem[Aziz and Mackenzie(2016{\natexlab{a}})]{AzizMackenzie2016}
+Haris Aziz and Simon Mackenzie.
+\newblock A discrete and bounded envy-free cake cutting protocol for any number
+  of agents.
+\newblock In \emph{2016 IEEE 57th Annual Symposium on Foundations of Computer
+  Science (FOCS)}, pages 416--427, 2016{\natexlab{a}}.
+\newblock \doi{10.1109/FOCS.2016.52}.
+\newblock URL \url{https://arxiv.org/abs/1604.03655v12}.
+\newblock Corrected full version: arXiv:1604.03655v12, 27 August 2017.
+
+\bibitem[Aziz and Mackenzie(2016{\natexlab{b}})]{AzizMackenzieFour2016}
+Haris Aziz and Simon Mackenzie.
+\newblock A discrete and bounded envy-free cake cutting protocol for four
+  agents.
+\newblock In \emph{Proceedings of the 48th Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 454--464, 2016{\natexlab{b}}.
+\newblock \doi{10.1145/2897518.2897522}.
+\newblock URL \url{https://arxiv.org/abs/1508.05143}.
+
+\bibitem[Aziz and Mackenzie(2017)]{AzizMackenzie2017}
+Haris Aziz and Simon Mackenzie.
+\newblock Bounded and envy-free cake cutting.
+\newblock \emph{ACM SIGecom Exchanges}, 15\penalty0 (2):\penalty0 30--33, 2017.
+\newblock \doi{10.1145/3055589.3055593}.
+\newblock URL \url{https://www.cse.unsw.edu.au/~haziz/efcake_sigecom.pdf}.
+
+\bibitem[Brams and Taylor(1995)]{BramsTaylor1995}
+Steven~J. Brams and Alan~D. Taylor.
+\newblock An envy-free cake division protocol.
+\newblock \emph{The American Mathematical Monthly}, 102\penalty0 (1):\penalty0
+  9--18, 1995.
+\newblock \doi{10.1080/00029890.1995.11990526}.
+
+\bibitem[Brustle et~al.(2020)Brustle, Dippel, Narayan, Suzuki, and
+  Vetta]{BrustleEtAl2020}
+Johannes Brustle, Jack Dippel, Vishnu~V. Narayan, Mashbat Suzuki, and Adrian
+  Vetta.
+\newblock One dollar each eliminates envy.
+\newblock In \emph{Proceedings of the 21st ACM Conference on Economics and
+  Computation (EC)}, pages 23--39, 2020.
+\newblock \doi{10.1145/3391403.3399447}.
+\newblock URL \url{https://arxiv.org/abs/1912.02797}.
+
+\bibitem[Cai et~al.(2018)Cai, Malik, Mani, and
+  Ramakrishnan]{CaiMalikManiRamakrishnan2018}
+Bryce Cai, Ali Malik, Nitya Mani, and Prasanna Ramakrishnan.
+\newblock Envy free cake cutting.
+\newblock {CS} 269I project manuscript, Stanford University, 6 December 2018.
+
+\bibitem[Carvalho et~al.(1999)Carvalho, Lucchesi, and Murty]{CLM99}
+Marcelo~H. Carvalho, Cl{\'a}udio~L. Lucchesi, and U.~S.~R. Murty.
+\newblock Ear decompositions of matching covered graphs.
+\newblock \emph{Combinatorica}, 19:\penalty0 151--174, 1999.
+\newblock \doi{10.1007/s004930050051}.
+
+\bibitem[Farhadi and Hajiaghayi(2026)]{FarhadiHajiaghayi2026}
+Alireza Farhadi and Mohammadtaghi Hajiaghayi.
+\newblock The query complexity of envy-free division: Cake, chores, and mixed
+  resources.
+\newblock arXiv:2611.11424v2, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.11424v2}.
+\newblock Preprint, 10 November 2026.
+
+\bibitem[Halpern and Shah(2019)]{HS19}
+Daniel Halpern and Nisarg Shah.
+\newblock Fair division with subsidy.
+\newblock In \emph{Proceedings of the 12th International Symposium on
+  Algorithmic Game Theory (SAGT)}, volume 11801 of \emph{Lecture Notes in
+  Computer Science}, pages 374--389. Springer, 2019.
+\newblock URL
+  \url{https://www.cs.toronto.edu/~nisarg/papers/subsidy.sagt19.pdf}.
+
+\bibitem[Hollender and Rubinstein(2025)]{HollenderRubinstein2025}
+Alexandros Hollender and Aviad Rubinstein.
+\newblock Envy-free cake-cutting for four agents.
+\newblock \emph{Journal of the ACM}, 72\penalty0 (5):\penalty0 34:1--34:54,
+  2025.
+\newblock \doi{10.1145/3765615}.
+
+\bibitem[Mackenzie(2017)]{Mackenzie2017}
+Simon Mackenzie.
+\newblock \emph{Upper Bounds for Cake Cutting}.
+\newblock PhD thesis, University of New South Wales, 2017.
+\newblock URL \url{https://hdl.handle.net/1959.4/58448}.
+
+\bibitem[Mackenzie(n.d.)]{MackenzieNotes}
+Simon Mackenzie, n.d.
+\newblock Unpublished notes on a cubic lower bound for envy-free cake cutting.
+  See also Aziz and Mackenzie~\citep[Footnote~2]{AzizMackenzie2017}.
+
+\bibitem[Mackenzie and Suzuki(2026{\natexlab{a}})]{MackenzieSuzuki2026}
+Simon Mackenzie and Mashbat Suzuki.
+\newblock Exact envy-free cake cutting with polynomial expected queries.
+\newblock arXiv:2610.28535v1, 2026{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2610.28535v1}.
+\newblock Preprint, 20 October 2026.
+
+\bibitem[Mackenzie and
+  Suzuki(2026{\natexlab{b}})]{MackenzieSuzuki2026Connected}
+Simon Mackenzie and Mashbat Suzuki.
+\newblock Nearly settling the complexity of connected {$\varepsilon$}-envy-free
+  cake cutting, 2026{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2611.20890v2}.
+\newblock Version 2, November 17, 2026.
+
+\bibitem[Procaccia(2009)]{Procaccia2009}
+Ariel~D. Procaccia.
+\newblock Thou shalt covet thy neighbor's cake.
+\newblock In \emph{Proceedings of the Twenty-First International Joint
+  Conference on Artificial Intelligence (IJCAI)}, pages 239--244, 2009.
+\newblock URL \url{https://ijcai.org/proceedings/2009/0049.pdf}.
+
+\bibitem[Psomas(2026)]{Psomas2026}
+Alexandros Psomas.
+\newblock Cutting a cake for human consumption: An elementary {$n$}-agent cake
+  cutting protocol.
+\newblock arXiv:2610.30370v1, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.30370v1}.
+\newblock Preprint, 21 October 2026.
+
+\bibitem[Robertson and Webb(1998)]{RobertsonWebb1998}
+Jack Robertson and William Webb.
+\newblock \emph{Cake-Cutting Algorithms: Be Fair If You Can}.
+\newblock A K Peters, 1998.
+\newblock \doi{10.1201/9781439863855}.
+
+\bibitem[Shapley and Shubik(1971)]{SS71}
+Lloyd~S. Shapley and Martin Shubik.
+\newblock The assignment game {I}: The core.
+\newblock \emph{International Journal of Game Theory}, 1\penalty0 (1):\penalty0
+  111--130, 1971.
+\newblock \doi{10.1007/BF01753437}.
+
+\bibitem[Sokolov(2023)]{Sok23}
+Georgy Sokolov.
+\newblock An exponential envy-free cake cutting protocol for {$n$} agents.
+\newblock arXiv:2306.03854v1, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.03854v1}.
+
+\bibitem[Stromquist(2008)]{Str08}
+Walter Stromquist.
+\newblock Envy-free cake divisions cannot be found by finite protocols.
+\newblock \emph{Electronic Journal of Combinatorics}, 15\penalty0 (1):\penalty0
+  R11, 2008.
+\newblock \doi{10.37236/735}.
+
+\bibitem[Ye and Bai(2026)]{YeBai2026}
+Qilin Ye and Yannan Bai.
+\newblock Cutting down the tower: Single-exponential envy-free cake cutting.
+\newblock arXiv:2609.05191v2, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.05191v2}.
+\newblock Preprint, version 2.
+
+\end{thebibliography}
