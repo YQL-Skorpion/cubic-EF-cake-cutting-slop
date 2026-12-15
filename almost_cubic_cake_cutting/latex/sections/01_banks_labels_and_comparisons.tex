@@ -1,0 +1,42 @@
+\section{Banks, labels and open comparisons}\label{invariant}
+In a group of $k$ buyers we maintain $k$ disjoint bundles called \emph{labels} and one unallocated
+\emph{bank}. A label keeps its number and contents when its holder changes. An edge $ij$ of the
+\emph{open graph} means that buyer $i$ still has to compare her share with label $j$. A matching
+will mean a perfect matching on open edges. A buyer's \emph{shortfall} is her largest open value
+minus the value of her matched label. Each buyer entering an ordinary stage is positive on
+the bank. In units of her own value for that bank, her shortfall is at most
+$\tau_k=(1000k)^{-12}$. Initially the labels are empty, the graph is complete and the bank is
+the whole cake. We handle zero-total buyers separately.
+
+\paragraph{When is a comparison settled?}
+An edge can be deleted if a still-open label has enough advantage to cover all the cake
+that could ever be added to the rival label. At a division the matched label serves as this
+witness against the entire bank of each other group. A witness can only gain cake. If its
+own edge later closes, its new witness was still open at that later time. Thus every chain
+of witnesses in a finite execution ends at a final open label. Giving each buyer an open
+favorite proves exact envy-freeness.
+
+\paragraph{Query conventions.}
+An evaluation gives one buyer's value of an interval. A cut from $a$ at target $t$ gives any
+$b\ge a$ with $v_i([a,b])=t$. We order disjoint physical intervals in a \emph{chart}, retaining
+readings at their endpoints. Use a recorded endpoint for a boundary target, including zero
+and full value. Otherwise the target falls strictly inside one interval in value, and a single
+cut from that interval's start must stay inside it. Read new retained ends for all buyers
+who need them. Assign the null endpoints by convention. Use fixed rules for all finite choices,
+including orders and tie breaking.
+
+\paragraph{How credits support a matching.}
+For a numerical table $T$, choose a maximum-weight matching $M$. Give the arc
+$M(i)\to j$ length $T_{ij}-T_{iM(i)}$. No cycle has positive length, since rotating along it
+would improve $M$. The maximum path length starting at label $j$, allowing the empty path,
+gives the least nonnegative credits $p_j$ satisfying
+$$
+ T_{iM(i)}+p_{M(i)}\ge T_{ij}+p_j,\qquad
+ s_T(i,j)=T_{iM(i)}+p_{M(i)}-p_j-T_{ij}\ge0 .
+$$
+Indeed, prepend an arc and erase cycles to obtain the inequalities. Summing them on a
+path proves minimality. A simple path gains at most the sum of the buyers' shortfalls.
+This sum is the sum of row maxima minus the matching weight, so $M$ minimizes it. If
+some matching has shortfalls at most $E$, each shortfall of $M$ and each credit is at most
+$kE$. Subtractive prices are the negatives of the credits translated to minimum zero.
+The loss of any matching from optimum is the sum of its edge slacks.

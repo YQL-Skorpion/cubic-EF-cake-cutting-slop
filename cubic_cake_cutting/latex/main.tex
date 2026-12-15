@@ -1,0 +1,56 @@
+% Compile three times with LuaLaTeX (or run latexmk -lualatex).
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage{enumitem,booktabs,array,graphicx}
+\usepackage[final,protrusion=true,expansion=true]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Tight Deterministic Bounds for Exact Envy-Free Cake Cutting},
+  pdfauthor={Cake division research project},
+  pdfsubject={Deterministic Robertson--Webb query complexity}}
+\usepackage{bookmark}
+\newtheoremstyle{result}{.7\baselineskip}{.7\baselineskip}{\itshape}{}%
+  {\bfseries}{.}{.45em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont(#3)}}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\thesubsubsection}{\thesubsection(\alph{subsubsection})}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\begin{center}
+\LARGE Tight Deterministic Bounds for Exact Envy-Free Cake Cutting
+\end{center}
+\begin{abstract}
+We determine the deterministic Robertson--Webb query complexity of complete, exact
+envy-free cake cutting. For $n$ buyers with nonatomic valuations, we give a protocol that uses
+$O(n^3)$ queries and prove a matching $\Omega(n^3)$ worst-case lower bound for deterministic protocols.
+This result is due to a collaboration of GPT-6.2 Astra and Claude Fable 5.2.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_lower_bound}
+\input{sections/03_cubic_protocol}
+\input{sections/04_collaboration}
+
+\input{appendices/00_implementation}
+\input{appendices/A_supporting_assignments}
+\input{appendices/B_physical_division}
+\input{appendices/C_last_scale}
+\input{appendices/D_pricing_old_holdings}
+\input{appendices/E_public_placements}
+\input{appendices/F_trial_verification}
+\input{appendices/G_returning_a_verified_outcome}
+\input{appendices/H_nested_query_count}
+\input{appendices/I_finite_tools}
+
+\input{references}
+
+\end{document}

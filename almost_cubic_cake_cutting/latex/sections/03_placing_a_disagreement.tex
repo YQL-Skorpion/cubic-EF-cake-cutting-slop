@@ -1,0 +1,175 @@
+\section{Choosing where to place a disagreement}\label{placement}
+A stage may leave the population intact and settle only a few comparisons. Counting the
+edges settled would allow order $n^2$ such stages. We need a measure of progress that
+allows only $O(n\log(2n))$. To find it, first ask how a change in placement can force a
+comparison to become strict even after prices have been readjusted.
+
+\subsection{What prices cannot change}\label{cycles}
+A supported slack table has the form $s_T(i,j)=r_i+c_j-T_{ij}$, with $r_i$ the supported
+utility and $c_j$ the negative credit. On a tree we can explain any change of scores by
+changing row and column terms. Fix the value at one vertex and propagate along the
+edges. A cycle is the first obstruction. Its alternating sum, denoted by $\alt_C$, cancels
+every row and column term. Equivalently the two alternating edge sets assign the same
+labels to the same set of buyers in two different ways. These are partial assignments.
+Neither needs to extend to a perfect matching.
+
+Consider moving a piece whose value vector $z$ has range at least $g>0$. We want a
+cycle on which this change is visible. Call a spanning edge set $H$ \emph{good} if it is connected
+and remains connected after deleting any one label. A simple path in $H$ between the
+extreme buyers contains two buyers sharing a label $j$ whose values differ by at least
+$g/(k-1)$. Join these buyers by a simple path in $H-j$. The two incidences at $j$
+close a simple cycle $C$.
+
+Let $a_\ell$ be column $\ell$'s contribution to $\alt_C$ of the table with entry $z_i$ in every
+column of row $i$, zero contribution off the cycle. Then $\sum_\ell a_\ell=0$ by row
+cancellation and $|a_j|\ge g/(k-1)$. Adding $z$ and $-z$ to columns $j$ and $\ell$
+changes the alternating sum by $a_j-a_\ell$. Thus paths surviving a single label deletion
+supply exactly the cycles we need.
+
+\subsection{Counting enough surviving paths}
+Contract a matching and direct each open edge from its buyer's pair to its label's pair.
+We call the graph \emph{elementary} if this digraph is strongly connected. Each other matching
+differs by alternating cycles, so every matching stays within the strong components.
+Conversely an arc inside a component lies on a cycle, or is a matched loop, and hence
+lies on a perfect matching. In particular the definition is independent of the matching.
+For an elementary graph $G$, the full edge set is good. After deleting label $j$, start at its
+matched buyer and follow simple directed paths out of her pair, using matching edges
+to continue. None requires a return to $j$.
+
+\paragraph{Encoding a deleted label.}
+The ordinary incidence equations $x_i=y_\ell$ on edges force a constant on each connected
+component. We want to apply that test with any one label switched off. Give each label
+its original distinct number $t_\ell\in\{1,\ldots,n\}$ and replace the buyer constant by a
+linear function. Use the coefficient row of $a_i+t_\ell b_i-y_\ell$ for edge $i\ell$ in $A_G$.
+To ignore $j$, set each buyer's function to a multiple of $x-t_j$. Its value at $t_j$ is
+zero whatever the multiple. The equations can now distinguish components of $G-j$.
+A quadratic with two prescribed roots would test deletion of two labels.
+
+\paragraph{A weight that factors across divisions.}
+The rows have just $3k$ coordinates. We want to give substantial weight to sets of rows
+that already impose the connectivity tests, and to compute that weight without listing
+them. Put $L_*=1024n^4$. Cauchy--Binet gives
+$$
+ Z(G)=\det(I+L_* A_G^\top A_G)
+   =\sum_{H\subseteq G}L_*^{|H|}\det(A_H A_H^\top).
+$$
+Every term is nonnegative, the empty term is one, and a set has positive weight exactly
+when its rows are independent. A set keeps its full weight until one of its edges disappears.
+Deleting cross-group edges separates the matrix into blocks, so the resulting determinant
+is the product of the child determinants. Initially $\log Z(G)=O(n\log(2n))$ by the
+dimension and polynomial entry bounds.
+
+\begin{lemma}\label{good}
+In an elementary graph the good sets account for more than $63/64$ of $Z(G)$.
+\end{lemma}
+\begin{proof}
+Take a bad set $H$ of positive weight. After deleting zero or one label from $H$, choose
+a component crossed by an edge of $G$ still present after that label deletion. Such an
+edge exists since $G$ is good. On the component set the buyers' functions to $P(x)=1$
+if nothing was deleted and to $P(x)=x-t_j$ if $j$ was deleted. Set $y_\ell=P(t_\ell)$
+there and use zero everywhere else, including at $j$. This vector annihilates the rows
+of $H$ and has absolute pairing at least one with the crossing row.
+
+The vector has squared norm at most $3n^3$. Hence the squared distance from the
+crossing row to the span of $A_H$ is at least $1/(3n^3)$. By the Gram determinant
+formula appending this row multiplies the weight by at least $L_* /(3n^3)$. Choose one
+such extension per bad set. Each extension has at most $3n$ preimages, since it is still
+independent. The bad fraction is at most $9n^4/L_*<1/64$.
+\end{proof}
+
+\subsection{A common tree for four trials}
+A trial is a numerical score table $T$ on $G$. Mark the edges with supported slack
+$s_T(i,j)\ge u$, using $0<u\le g/(128k^3)$ and a maximum-weight matching. A trial
+\emph{succeeds} if deleting its marks leaves at most $63/64$ of $Z(G)$. We test this by an
+integer determinant comparison. For the proof only, draw $H$ proportionally to its
+weight in $Z(G)$. An unsuccessful trial hits $H$ with probability less than $1/64$.
+
+Start with two opposite placements $B^+,B^-$. Reversing one pair in each gives
+$F^+,F^-$. The two tables in each pair have the same sum across orientations, up to
+small errors in moving the surrounding pieces. We may choose the reversal using a
+cycle surviving the first two trials. The difficulty is that the last two trials might
+destroy that particular cycle. A different tree surviving all four will determine the
+change in the sum of the row and column terms. This will bound both new slacks on
+the original cycle, since neither slack can be negative.
+
+\begin{lemma}\label{four}
+Suppose $G$ is elementary, all four trials fail, and
+$$
+ F^++F^-=B^++B^-+E^++E^-,
+ \qquad
+ \sum_\ell\max_{i:\,i\ell\in G}|E^\pm_{i\ell}|\le6e .
+$$
+For every simple cycle $C$ avoiding the marks of $B^+$ and $B^-$,
+\begin{equation}\label{contrast}
+ |\alt_C(F^+-B^+-E^+)|\le k(4k+3)u+(36k+12)e .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{good} and a union bound, some good set avoids all four sets of marks.
+On a spanning tree of this set the row-plus-column table
+$$
+ P=s_{F^+}+s_{F^-}-s_{B^+}-s_{B^-}+E^++E^-
+$$
+has entries of magnitude at most $2u+|E^+_{i\ell}|+|E^-_{i\ell}|$. For any open edge,
+recover its $P$ entry by alternating along the tree path between its endpoints. The path
+has fewer than $2k$ edges and uses each column at most twice, giving $|P|\le4ku+24e$
+everywhere. On $C$ the two initial slacks are each below $u$. Thus the sum of the two new slacks, and hence
+each of them, is bounded by $(4k+2)u+36e$. Taking alternating sums
+of the slacks cancels the row and column terms. Each sign uses at most $k$ edges, and
+$|\alt_C E^+|\le12e$, which proves \eqref{contrast}.
+\end{proof}
+
+\subsection{Finding a successful placement}
+In both applications we try polynomially many numerical placements on the elementary
+entry graph. Only the chosen one has to be implemented. All scores and thresholds
+within a test use the same units, whether actual or nominal.
+
+\begin{proposition}[One pair]\label{onepair}
+Two subpieces in distinct whole pieces called parents have a value-difference vector
+$z$ of range at least $g$. Suppose we can move the parents to any two distinct labels by
+at most two swaps with intact parents, and the parents used have value diameter
+$e\le g/(80k^2)$ in each row. The baseline or a placement exchanging the two subpieces
+succeeds at threshold $0<u\le g/(128k^3)$.
+\end{proposition}
+\begin{proof}
+Use the baseline twice as $B^\pm$. If it fails, some good set survives. Take its cycle for
+$z$ as in Section~\ref{cycles} and choose $\ell$ with $a_\ell$ of opposite weak sign to $a_j$.
+Move the parents to $j,\ell$, exchange their subpieces, then either keep the resulting
+parents in place or interchange them. The tables have the form $F^\pm=B^\pm\pm V+E^\pm$,
+where $V$ adds $z,-z$ on $j,\ell$ and is zero elsewhere. Each initial swap changes two
+columns by at most $e$ per row. In the opposite orientation the two original whole-parent
+values also switch columns, costing at most $2e$ more. Thus the error sum in
+Lemma~\ref{four} is at most $6e$ for each trial. If both fail, \eqref{contrast} bounds
+$|\alt_C V|$ by less than $g/(k-1)$, contradicting $|a_j-a_\ell|\ge g/(k-1)$.
+We simply try every destination pair and both orientations.
+\end{proof}
+
+\begin{proposition}[Several pairs]\label{manypairs}
+Suppose each of $k$ pairs of pieces has a value-difference vector of range at least $g$.
+Assign the first and second destinations by two permutations of the labels and allow
+each pair either orientation. Some placement succeeds at threshold $0<u\le g/(128k^3)$.
+We can find one using $O(k^3)$ numerical trials.
+\end{proposition}
+\begin{proof}
+Fix any first permutation $\pi$. For each good $H$ and pair $s$, use its cycle for the
+difference vector of $s$. The column contributions have sum zero and range at least
+$g/(k-1)$. Hence some target $\ell_s$ satisfies $|a_{\pi(s)}-a_{\ell_s}|\ge g/(2k)$.
+The targets depend on $H$ and may coincide. It suffices to hit one.
+
+Number the positions from zero and choose a prime $q\in[k,2k)$ by trial division,
+using Bertrand's postulate. For the second permutation try all invertible affine maps
+modulo $q$, keeping images among the $k$ positions and completing each partial map
+arbitrarily to a permutation. The two layers may use the same destination for a pair.
+Before completion a uniform map hits any prescribed target with probability $1/q$ and
+two with probability at most $1/(q(q-1))$. For fixed good $H$ the probability of a hit
+is therefore at least $k/q-\binom{k}{2}/(q(q-1))\ge1/4$.
+
+For each map try a fixed orientation vector and its opposite as $B^\pm$. If all fail,
+draw the map and $H$ independently. The probability that $H$ is good, a target is hit
+and $H$ survives both trials is at least $(1-1/64)/4-2/64>0$. Fix such a choice.
+Flip the hit pair in $B^+$ to get $F^+$ and take the opposite for $F^-$. The two sums
+of tables agree exactly, since each pair contributes once in each orientation. The
+cycle's alternating sum changes by at least $g/(2k)$, contradicting \eqref{contrast} with
+$e=0$ if both alternatives fail. Trying all single flips and their opposites suffices.
+There is no need to find $H$ or its cycle.
+\end{proof}

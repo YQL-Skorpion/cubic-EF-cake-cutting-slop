@@ -1,0 +1,355 @@
+\section{Implementing an ordinary stage}\label{stage}
+
+Write $U$ for the bank at entry, and use $v_i(U)=1$ throughout unless a change of units
+is specified. There are $k\ge 2$ buyers. Put $N=1000k$, so the entry shortfall is at most
+$\tau_k=N^{-12}$. We will keep a small bank $B$ aside and use the rest of $U$ to pay
+credits. One buyer's measure will serve as a common currency. If a buyer envies another
+label after we pay, the comparison itself reveals two pieces of equal price that she
+values differently. This gives us precisely the input for a single exchange in
+Section~\ref{placement}.
+
+\subsection{Splitting the group or paying the slacks}
+For a division, measure each positive row in units of the bank being divided. Suppose
+constant credits $p_j\ge 0$ leave $s>0$ unspent, and the resulting shortfalls at a given
+matching $M$ are at most $E$. First assume all buyers are positive and a recorded part
+$T$ of the bank has value range $d>0$. Cut the sorted values at the midpoint $m$ of a largest gap,
+with $H$ the high side. For the label $M(i)$ use the rate
+$$
+ p_{M(i)}+\frac{s}{4k}
+ +\frac{s}{8k}\left(\mathbf{1}_{i\in H}-\frac{|H|}{k}\right)
+               \left(\mathbf{1}_T-m\right).
+$$
+These rates are nonnegative and leave $3s/4$ unspent. In row $i$ the last factor has
+mean $v_i(T)-m$. Thus within-side comparisons are unchanged and each cross-side
+comparison improves by at least $sd/(16k^2)$. This gives a \emph{measured split} by
+Section~\ref{division} with $\beta=sd/(1000k^2)$ if $E\le\tau_k\beta$. Whenever there
+are null buyers holding actual open favorites, we may instead use just the credits and
+one initial group with $\beta=s/2$ if $E\le\tau_k s/2$. Section~\ref{division} separates
+the null buyers and protects comparisons with their labels.
+
+To retire edges, suppose all buyers are positive, supporting credits total at most $1/4$,
+and the marked edges have supported slack at least $h$, where $0<h\le 1$. Use a reference
+buyer to give label $j$ a successive interval of value
+$p_j+(1-h/20-\sum_\ell p_\ell)/k$ and leave $h/20$ in the bank. If a grant or the
+remainder differs from its reference value in some row by more than $\tau_k h/200$,
+undo these grants and use a measured split on this bank with the supporting credits.
+Otherwise each comparison changes from its supported value by at most $2\tau_k h/200$.
+A marked edge's disadvantage then exceeds the whole remainder, worth at most
+$h/20+\tau_k h/200$. The comparison error is also at most $\tau_k$ times the minimum
+remainder value $h/20-\tau_k h/200$. We can delete the marks and continue with the
+same matching. We call this operation \emph{paying the slacks}. It takes $O(k^2)$
+queries apart from rounding a division.
+
+We first dispose of a non-elementary open graph. Contract along the entry matching and
+choose a sink component. Every perfect matching stays within components. Support a
+maximum open matching and give each label outside the sink an additional constant rate
+$N^{-4}$. The credits cost at most $k^2\tau_k$ in total. No open edge leaves the sink,
+and every open comparison into it has margin at least $N^{-4}$. Divide into the sink
+and its complement with $\beta=N^{-5}$. Henceforth the graph is elementary.
+Whenever we split on a part of the original $U$, we discard all provisional placements
+and use a maximum-weight matching with supporting credits for the entry table. This leaves
+$s\ge 3/4$ and $E=0$.
+
+\subsection{Finding a common stock}
+In a chart of $U$ make $N$ successive slots $W_0,\ldots,W_{N-1}$. End each at the
+earliest buyer mark of value $F=1/N$ from its start. All requests fit since no earlier
+slot cost anyone more than $F$. Read the slots and put $c_{is}=F-v_i(W_s)$. Each
+column has a zero. The leftover is worth $\sum_s c_{is}$ in row $i$ and goes to a
+fixed label. If some $c_{is}>FN^{-5000}$, the slot gives a measured split on $U$.
+Assume henceforth that all costs are at most $FN^{-5000}$.
+
+We need two kinds of slots. Interchangeable slots let us move a piece to a chosen label
+without changing much else. Pairs of slots of noticeably different values give us a choice
+of placements. How much difference counts as noticeable? A smaller bank magnifies both
+the disagreement and the cost of moving a slot. We choose a prefix $B$ of $W_0$ so that
+all but at most $20k$ of the other slots are close to the median in every row. Put
+$q=N^{-3000}$ and $\eta_0=qN^{-160}$. Let $m_i$ be the median cost of the other
+$N-1$ slots in row $i$. For each such slot $s$, mark all positive targets
+$|c_{is}-m_i|/q$ in $W_0$ for the respective buyers. Each is at most $FN^{-2000}$.
+Let $x_s$ be the latest of the marks for $s$, or the start if there are none. End $B$
+at the $(N-1-20k)$-th smallest $x_s$, and put $b_i=v_i(B)$.
+
+Slots with $x_s$ at or before this cutoff form the \emph{near stock}. Their costs differ by
+at most $2qb_i$ in row $i$. If the cutoff is the start they are identical and $B$ is
+empty. Otherwise a cutoff mark gives $0<b_i\le FN^{-2000}$ for some buyer. If any
+$b_j>2FN^{-1000}$, split on $B$ in $U$. At least $20k+1$ slots have $x_s$ at or
+beyond the positive cutoff. Each has a nonzero absolute deviation of at least $qb_i$ in some
+row $i$. At least half the other slots lie on the opposite weak side of that row's
+median. Greedily match $k$ such slots to distinct unused partners on those sides,
+obtaining $k$ disjoint \emph{far pairs}. All these bounds use only the order of the
+marks and hold on plateaus as well.
+
+When $B$ is nonempty, greedily pair unused near slots whose costs have a nonzero
+difference of at least $\eta_0 b_i$ in some row. Stop at $k$ pairs or when no pair
+remains. In the latter case remove the endpoints of this maximal matching from
+the near stock. This gives the following choices of foreground pairs and of the
+diameter bound $eb_i$ for the remaining stock in each row.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Case & Condition & Foreground & $e$\\
+\midrule
+Identical & $B=\varnothing$ & None & $0$\\
+Comparable & $k$ near pairs found & Those near pairs & $2q$\\
+Fine & $B\ne\varnothing$, fewer than $k$ near pairs & The far pairs & $\eta_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Remove the foreground from the stock. More than $N-25k$ slots are still eligible
+as \emph{parents}, whole slots from which we can take pieces. Park them in layers
+of one per label, reserving separate layers for payments, backups, a template, a
+spare, withdrawals and intact parents for swaps. Fill out the parking to $N/k$
+slots per label, counting the foreground as two layers when present. Withhold $B$
+from $W_0$. This construction uses $O(k^2)$ queries.
+
+In the comparable case we can afford to rearrange the near pairs after pricing.
+In the fine case the remaining stock is especially uniform. That makes it cheap to move
+individual pieces, but the far pairs themselves can be expensive to move. We choose
+their destinations before paying any credits.
+
+\subsection{Pricing in a common currency}
+Choose a template parent and a distinct spare parent. Fix a reference buyer $r$,
+positive on $B$ when $B$ is nonempty. To express a debit $x$ in row $i$ in common
+units, first apply the clipping rule below. For the resulting $x$, take a prefix of the
+template worth $x$ to $i$ and use its reference value
+$t_i(x)$. Use the empty prefix at zero and a single recorded endpoint for every
+repeated target of the same buyer, including ties among possible foreground costs.
+The resulting map on the requested targets is nondecreasing.
+
+For the identical and comparable cases fix an initial placement. In the fine case
+leave the foreground out for now. Subtract the fixed value of each open label from
+the maximum over open labels in that row to get a nonnegative background debit. In the
+fine case add two
+separate debit terms $c_{is}$ for the two foreground slots placed on the label.
+Up to a row constant the true score is the negative sum of these debits.
+At the entry matching each background debit is below $3FN^{-8}$, since the entry
+shortfall, the loss of $B$ and the variation from slot costs and the leftover total
+at most $\tau_k+2FN^{-1000}+2NFN^{-5000}$.
+
+Mark template prefixes of reference lengths $L_s=20FN^{-8}$ and $L_\ell=FN^{-3}$.
+If anyone values the short prefix below $L_s/2$, split on it in $U$. Otherwise all
+terms at the entry matching have nominal length at most $L_s$. At and above the
+row value of the long prefix, use its endpoint for a background debit, clipping
+the debit to that value. Its nominal length is exactly $L_\ell$. All other positive
+targets lie strictly inside the template in the requesting buyer's measure. After clipping,
+mark all background and possible foreground terms. In particular we can evaluate every
+fine placement from these same marks.
+
+For each placement the \emph{nominal table} is the negative sum of the reference
+lengths of the terms. Take a maximum-weight matching $M$ and its least supporting credits
+$p$. The entry matching costs at most $3kL_s<L_\ell$, so $M$ uses no clipped term.
+Each nominal shortfall at $M$ is at most its assigned cost. Thus $\max_j p_j\le 3kL_s$.
+To realize the credits, it suffices to transfer their differences from the mean.
+With cyclic subscripts choose
+$$
+ y_{j-1}-y_j=p_j-\bar p,\qquad
+ \bar p=\frac1k\sum_j p_j,\qquad \min_j y_j=0.
+$$
+The differences sum to zero, and $y_j\le k\max_\ell p_\ell$ fits in the payment
+parent on label $j$. Send a prefix of reference length $y_j$ to the next label.
+Read these transfers for everyone. We now know the actual paid table $T$ and its
+gaps $g_{ij}=T_{iM(i)}-T_{ij}$, with $B$ still intact. Only the chosen placement
+needs physical payments.
+
+\paragraph{Turning a failed comparison into a pair.}
+For a tested edge $ij$, the nominal supported slack is the difference of the total
+reference lengths of two lists of pieces. The first contains the template prefixes
+for the debits of $j$, the payment entering $M(i)$ and that leaving $j$. The second
+contains those for $M(i)$, the payment entering $j$ and that leaving $M(i)$.
+The same difference in buyer $i$'s values is at most $g_{ij}$, since only the first
+list can contain a clipped debit.
+
+Align each list in order from the start of the spare, giving each piece $Z$ a mate
+$Z'$ of the same reference length. Use one endpoint per cumulative target and an
+empty mate for length zero. Both lists fit since each has at most five terms of
+length at most $\max\{L_\ell,3k^2L_s\}$. The first list ends weakly later, and
+the interval $E_{ij}$ between the endpoints has reference length equal to the
+nominal slack. Subtraction gives
+$$
+ v_i(E_{ij})-g_{ij}
+ \le \sum_{Z\text{ in first list}}\bigl(v_i(Z')-v_i(Z)\bigr)
+    +\sum_{Z\text{ in second list}}\bigl(v_i(Z)-v_i(Z')\bigr).
+$$
+A positive left side yields a \emph{witness}, two pieces in distinct parents of
+equal reference length whose discrepancy in this row is at least the left side
+divided by $8N$. Read the chosen pair for everyone. We can also align a single
+interval between two template marks with a spare prefix.
+
+Let $D_i$ be the largest absolute discrepancy in row $i$ among the recorded witnesses,
+or zero if there are none. If $D_i>FN^{-650}$, one piece differs from its reference
+value by more than $FN^{-650}/2$, giving a split on $U$. Otherwise $KD_i$ fits in
+any stock parent for $K=N^{600}$. Before financing an exchange, mark each payment
+also on its backup parent and on the spare. For each row add as a witness the
+largest discrepancy between a primary or backup prefix and the corresponding spare
+prefix. Update the $D_i$ and repeat the size check. A selected witness uses at most
+one payment or backup parent. If it uses a primary, switch that payment alone to
+its backup to keep the witness intact. By comparison with the spare the two options
+differ by at most $2D_i$, changing any shortfall by at most $4D_i$. Only a constant
+number of alignments and witnesses per row will be needed. The template takes
+$O(k^2)$ marks with individual reference readings. Only the selected pieces and
+the $O(k)$ transfer and backup tests need readings for all buyers. The total is $O(k^2)$ queries.
+
+\subsection{Financing a single exchange}
+An equal-price pair can be far too small to use in $U$ units. We make a bank at the
+scale of a witness, large enough to absorb the pricing errors and small enough to
+preserve a detectable difference. Suppose $D_i>tb_i$ for some row and the tested
+matching has shortfall at most $16ND_i+\sigma b_i$ in every row before the backup
+switch, where
+$$
+ 0<t\le N^{-1200},\qquad e\le tN^{-16},\qquad 0\le\sigma\le N^{-510}.
+$$
+These inequalities persist when the backup tests increase the $D_i$.
+
+Use a fresh layer. In one parent take the prefix $A$ ending at the latest mark of
+$KD_i$ among rows with $D_i>tb_i$. Call it the anchor and its last marker $i_0$.
+In each other parent of this layer mark a companion prefix $R$ of the same value
+to $i_0$ as $A$. The size check ensures all requests fit. Select a witness attaining
+$D_{i_0}$ and protect it by the backup rule. For every row,
+$D_i\le v_i(B\cup A)/K$, by the anchor on the marking rows and by $t\le 1/K$ on
+the others. Removing a whole layer or repositioning up to two parents by swaps
+changes each comparison by at most $10eb_i$ before accounting for any crops taken
+from them. Thus in any enlarged bank containing $B\cup A$ the baseline shortfall
+in positive rows is at most $(16N+4)/K+\sigma+10e<N^{-500}$ in bank units.
+A null row has $D_i=b_i=0$ and holds an actual favorite.
+
+We would like to withdraw all $k$ prefixes, one from each label. If their costs
+differ too much, the same measurements supply a division. We give the details
+because a prefix can be valuable to a buyer who was null on $B$.
+
+\emph{One crop.}
+Let $x_i$ be the proportion of $A$ in $B\cup A$ for each positive row there.
+If its range is at least $N^{-100}$, move the anchor parent to the label held
+by a buyer of minimum proportion and withdraw $A$. A credit $\min x$ restores
+that holder's loss exactly and compensates every other buyer by at most her
+valuation of the crop. The unspent rate is at least the range. Split on $A$ or
+separate the null buyers if present.
+
+\emph{Two crops.}
+Otherwise test each companion $R$, writing $z_i$ for its proportion in
+$B\cup A\cup R$ on the positive rows of this bank. We have
+$z_{i_0}=x_{i_0}/(1+x_{i_0})\le 1/2$. If the range of $z$ is at least $N^{-20}$,
+move the parents of $A,R$ to the labels held by the highest and lowest rows
+respectively and withdraw the two prefixes. The proportion of $A$ differs from
+$x_{i_0}(1-z_i)$ by at most $N^{-100}$. Indeed it equals $x_i(1-z_i)$ on the
+old positive rows, and a newly positive row has $z_i=1$ and values $A$ at zero.
+Give the two labels credits $x_{i_0}(1-\max z)$ and $\min z$. These compensate
+the holders within $N^{-100}$ and overcompensate anyone else by at most the
+same amount. At least $\max z-\min z$ remains unspent. Split on $R$ or separate
+the nulls. For one crop the error is at most $N^{-500}$ and the range and spare
+are each at least $N^{-100}$. For two crops the error is at most $N^{-500}+2N^{-100}$
+and the range and spare are each at least $N^{-20}$. In each case the corresponding
+error is below $\tau_k\beta$.
+
+\emph{All crops.}
+If every range is smaller, withdraw all the prefixes and leave the remainders
+on their original labels. No null row on $B\cup A$ becomes positive, since its
+first positive companion would give $z_i=1$. For each positive row, every
+companion in $B\cup A$ units has value $z_i/(1-z_i)$ within $5N^{-20}$ of
+$x_{i_0}$, using $z_{i_0}\le 1/2$. The anchor itself is within $N^{-100}$.
+Hence taking the crops adds at most $12N^{-20}$ to the shortfall in the full
+bank's units. Separate null buyers if present.
+
+Otherwise the reference row sees zero difference in the selected witness and
+the last marker's absolute difference in full bank units is
+$$
+ \frac{D_{i_0}}{b_{i_0}+kKD_{i_0}}
+ > \frac{t}{1+kKt}>\frac t2.
+$$
+All differences are at most $1/K$ and untouched parents have row diameter at
+most $e$. Use Proposition~\ref{onepair} on this actual table with $g=t/2$ and
+$u=g/(128k^3)$. Indeed $e\le g/(80k^2)$. Intact filler parents permit either
+witness parent to move to any destination. Each trial changes comparisons by
+at most $2/K+10e$. Its maximum-weight matching therefore needs total credits at most
+$k^2(N^{-500}+12N^{-20}+2/K+10e)<1/4$. Pay the marked slacks with $h=u$.
+
+\subsection{Choosing and testing the placement}
+It remains to give the tests that either justify paying the slacks directly or
+supply the bounds needed to finance a single exchange. In the two cases with
+a foreground, two slots per label are assigned by the destination permutations
+and orientations of Proposition~\ref{manypairs}. Since each slot attains the cap
+$F$ in some row, every pair has differences of both weak signs. This survives
+positive row scaling, so the range of the scaled differences is at least the
+absolute scaled difference in any one row.
+
+\emph{Identical stock.}
+Price any balanced parking and check the largest true shortfall in each row.
+If all vanish, $B$ is empty and we are done. Otherwise align a worst edge in
+each failing row. Since $v_i(E_{ij})\ge 0$, its shortfall is at most $8ND_i$.
+Finance with $t=N^{-1500}$, $b_i=0$ and $\sigma=0$.
+
+\emph{Comparable stock.}
+Price any balanced foreground placement. For each row with shortfall exceeding
+$N^{-520}b_i$, align a worst edge. Such a row has $D_i>tb_i$ for $t=N^{25}q$.
+If any exists, finance with this $t$ and $\sigma=N^{-520}$. Otherwise separate
+the nulls on $B$ if present. In the remaining case every foreground pair has
+range at least $\eta_0$ in $B$ units. Keep the payments fixed and apply
+Proposition~\ref{manypairs} to the actual paid table with $g=\eta_0$ and
+$u=g/(128k^3)$. Rearranging the foreground changes any comparison by at most
+$8q$ in these units. Hence the tested matching still has shortfalls at most
+$N^{-520}+8q$, so total supporting credits for a maximum-weight matching are at most
+$k^2(N^{-520}+8q)<1/4$. Pay with $h=u$.
+
+\emph{Fine stock.}
+Here a far pair can be large compared with $B$, so choose the foreground in
+nominal units before paying. Put $a=q/N^{50}$ and use $t=a/N^6$. If any buyer
+is null on $B$, price an arbitrary placement and align a worst edge in each
+row with shortfall above $ab_i/N^4$. Each such alignment gives $D_i>tb_i$.
+Finance if any occurs, with $\sigma=2a$, and otherwise separate the nulls.
+
+Now all $b_i>0$. For each far pair use a row $i$ witnessing a difference of
+at least $qb_i$. The nominal differences preserve both weak signs by monotonicity
+of the template marks. If the two marks in a witnessing row are less than
+$q b_r/N^6$ apart in reference value, align the intervening template interval
+with a spare prefix. The interval is worth at least $qb_i$ to $i$. Either the
+discrepancy is at least $qb_i/2$, giving a witness, or the spare prefix is worth
+at least $qb_i/2$ to $i$ and less than $qb_r/N^6$ to $r$. Retain this witness or
+spare part, and price an arbitrary foreground placement with no marked edges.
+If every pair passes the nominal test, apply Proposition~\ref{manypairs} on the
+nominal table with $g=qb_r/N^6$, marking at threshold $H=qb_r/N^{20}$.
+Here $H=g/N^{14}\le g/(128k^3)$. Realize the selected credits by the cyclic
+payment.
+
+For either placement, test one edge in each row attaining
+$$
+ r_i=\max_{j:\,ij\text{ open}}\bigl(ab_i\mathbf{1}_{\{ij\text{ marked}\}}-g_{ij}\bigr).
+$$
+The matched edge gives zero, so $r_i$ bounds the actual shortfall. If
+$r_i>ab_i/N^4$, align the tested edge. For an unmarked edge or one with
+$g_{ij}<-ab_i$, we have $v_i(E_{ij})-g_{ij}\ge r_i/2$. For a marked edge
+with $v_i(E_{ij})\ge ab_i$ this difference is at least $r_i$. Either way we get
+$D_i\ge r_i/(16N)>tb_i$. In the remaining case $r_i\le 2ab_i$ and the spare
+interval $E_{ij}$ is worth less than $ab_i$ to $i$ and at least $H$ to $r$.
+Retain this part.
+
+We have shortfalls at most $16ND_i+2ab_i$ throughout. If any witness triggers
+financing, use it now with $\sigma=2a$ and $e=\eta_0\le tN^{-16}$. Otherwise
+the shortfalls are at most $2ab_i$. If we retained any spare parts, choose one,
+move its parent and withdraw that part as in the one-crop test. In the enlarged bank the part's
+proportion has range at least $q/(4N^{20})$ and minimum below $1/2$. Indeed a
+value ratio $w$ to $B$ gives proportion $w/(1+w)$, and the two tests above give
+ratios at least $q/2$ versus below $q/N^6$, or at least $q/N^{20}$ versus below
+$a$. The one-crop credit leaves at least half the bank. The remaining error is
+at most $2a+10e<\tau_k q/(8000k^2N^{20})$, enough for the measured split.
+
+With neither a witness nor a retained part, the nominal placement succeeded.
+In $B$ units the shortfalls are at most $a/N^4$ and every marked true gap is at
+least $a-a/N^4$. Take a maximum-weight actual matching with least credits, each at most
+$ka/N^4$. Its supported utility in every row is at least the value of the previous
+paid label. Thus every original mark still has supported slack at least
+$a-(k+1)a/N^4>a/2$. Pay with $h=a/2$ and retire the original nominal marks.
+This is exactly the deletion for which we tested the determinant.
+
+\paragraph{Bounds for the stage.}
+Every retirement deletes the marks of the selected trial and hence leaves at most
+$63/64$ of the former $Z$. Even when $b_r$ is arbitrarily small, $H$ is used only
+in the nominal table. Physical payments of slacks use $h\ge N^{-3163}$, since
+$\eta_0=N^{-3160}$, $t\ge N^{-3056}$ and $k=N/1000$. Thus a failed grant test
+gives $d>\tau_k h/200\ge N^{-3176}$. Every measured split on $U$ has
+$d\ge FN^{-5000}=N^{-5001}$ and $s\ge 3/4$. In the crop and spare tests both
+the unspent rate and any range used for a split are at least $N^{-3021}$,
+with the unspent rate at least $N^{-100}$ in the crop tests and $1/2$ in the
+spare test. In particular all ordinary divisions, including the null and sink
+cases, have $\beta\ge N^{-5100}\ge P^{-5100}$ for $P=L(k+2)$ and $L\ge 1000$.
+Outside Section~\ref{division} the stage uses $O(k^2)$ queries. The remaining
+work consists of polynomially many operations on the recorded tables, including
+the assignments and determinant tests of Section~\ref{placement}.

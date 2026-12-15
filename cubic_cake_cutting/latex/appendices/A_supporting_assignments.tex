@@ -1,0 +1,316 @@
+\section{Supporting assignments and paying for comparisons}\label{sec:A}
+
+Each title holds its fixed bundle, and the unallocated cake is the bank. A supporting subsidy is a
+numerical addition to a title's score that makes a matching envy-free on the open comparisons.
+We turn those subsidies into physical grants on the bank. A failed test of those grants supplies a
+difference of valuations that can justify a division.
+
+The three finite results used here and in Appendix~\ref{sec:B}, on balancing a matrix and on finite
+markets, are proved in Appendix~\ref{sec:I}. Throughout this appendix there are $k$ buyers, $N=1000k$ and
+$\tau_k=N^{-12}$. A row is the list of one buyer's values for the titles. Her shortfall at an assignment is
+the largest amount by which an open rival beats her assigned title. When we work in units of a
+bank $U$, divide a positive row by $v_i(U)$. Ordinarily the input matching has shortfall at most $\tau_k$ in
+these units. A buyer with $v_i(U)=0$ must already hold an open favorite. Nested calls sometimes
+need the smaller tolerance specified in Appendix~\ref{sec:G}.
+
+A recorded chart lists disjoint physical intervals in a fixed order and stores their endpoint
+values in the measures that use the chart. Joins are the boundaries between successive intervals
+on that list. A chart interval is a contiguous portion of the list, so it can cross several physical
+intervals. Old readings at the joins let a reader evaluate such an interval with at most two new
+endpoint readings. A restriction inherits the readings it uses. An endpoint is public once it has
+been read in every active measure. To cut with a known step density times a measure, include
+every change of density among the joins. Locate the target by the weighted component sums. For
+a target strictly inside a component of positive density, divide the remaining target by that density
+before issuing the ordinary cut.
+
+\paragraph{What a division must return.}
+A fractional division plan prescribes a nonnegative recorded
+step rate $f_j$ on bank $B$ to each title $j$. Its value to buyer $i$ is $\int_B f_j\,dv_i$. The rates leave constant
+spare $S=1-\sum_j f_j$. The plan also gives a matching and partitions its matched pairs. For some
+$0<\beta\le S$, each positive buyer must have shortfall at most $\tau_k\beta$ within her part and lead at least $4\beta$
+over each open outside title, in her bank units. Null buyers keep actual open favorites. A division
+is proper when at least two nonempty groups result, counting the positive parts and the group of
+null buyers whose assignments are fixed. Appendix~\ref{sec:B} realizes the rates with pieces. Some of its
+tests replace the proposed plan. For this reason we retain an \emph{unspent account}, consisting of the
+input matching and any promised refund rates, with shortfalls bounded in the value of the bank
+still available after those promises.
+
+\subsection{Subsidies that support an assignment}\label{sec:A.1}
+Write $a_{ij}$ for the score of title $j$ in buyer $i$'s row and $G$ for the bipartite graph of open comparisons.
+Fix a perfect matching $M$ of maximum score $W(a)=\sum_i a_{iM(i)}$. A subsidy $p_j$ is an addition to title
+$j$ in every row. We want $a_{iM(i)}+p_{M(i)}\ge a_{ij}+p_j$ for every open $ij$.
+
+Put an arc $M(i)\to j$ of weight $a_{ij}-a_{iM(i)}$ at each open edge. No directed cycle has positive
+weight, since rotating its assignment would improve $M$. At title $l$, take $p_l$ to be the maximum
+weight of a simple path starting there, allowing the empty path. Prepending an arc proves the
+required inequality because deleting a cycle can only increase the path weight. Conversely the
+inequalities summed along each path show that every nonnegative supporting vector dominates
+$p$. Its smallest coordinate is zero, since otherwise we could subtract that coordinate from every
+subsidy. This is the supporting-subsidy construction from fair division with subsidy~\cite{ref3}.
+
+Each simple path uses any buyer at most once and gains at most her shortfall at that step.
+The sum of shortfalls equals the sum of the row maxima minus the matching score. If an input
+matching has shortfalls $e_i$, then under an optimal matching each shortfall and each subsidy are at
+most $\sum_i e_i$. In particular, if $e_i\le t$ then $\sum_j p_j\le k^2t$.
+
+The protocol in Section~\ref{sec:3.1} raises edges of forcing loss at least $h$ by $h/k$. Each input shortfall
+then grows by at most $h/k$, so the raised table requires total supporting subsidy at most $k^2(t+h/k)$.
+
+\paragraph{Dividing along components.}
+The same graph identifies cases where the buyers can be separated
+immediately. A connected bipartite graph is elementary when every edge lies on a perfect
+matching. Contracting the edges of $M$ gives the digraph just used. The symmetric difference of
+another perfect matching with $M$ is a union of alternating cycles. Rotating $M$ along a directed cycle
+of the contraction gives a perfect matching that uses the edges represented by its arcs. Thus an
+edge lies in a perfect matching exactly when its arc stays within a strongly connected component,
+with the matched edges represented by loops. A connected graph is elementary precisely when its
+contraction is strongly connected. Give the components distinct ranks in $\{0,\ldots,k-1\}$, decreasing
+along every arc between components. In positive bank units support an optimal matching, then
+add $N^{-4}$ times a title's component rank to its subsidy. Internal comparisons stay supported, while
+each open comparison with an outside title now has slack at least $N^{-4}$. With entrance tolerance
+$N^{-12}$ these payments fit in the bank. Add the same amount to each title to leave constant spare
+$kN^{-5}$. This gives the stated kind of fractional division, with the strong components as parts and
+margin parameter $N^{-5}$. Keep the input matching available in case a later test needs the unspent
+bank.
+
+\subsection{Dividing the buyers or paying for a permanent exclusion}\label{sec:A.2}
+When two buyers give different average values to a recorded quantity, their discrepancy can
+be turned into a strict lead across a division. In particular, sorted means of range $r>0$ have
+a consecutive gap of width at least $r/(k-1)$. The next lemma uses such a gap to separate the
+buyers in a fractional plan. Appendix~\ref{sec:B} implements the rates with actual pieces.
+
+\begin{lemma}[Splitting at a difference of means]\label{res:A.1}
+Let $B$ have positive value in every row. Suppose its
+normalized fixed table has supporting subsidies of total at most $1/4$. For a recorded $Q:B\to[0,1]$, sort the
+buyers by their means $\int_B Q\,dv_i/v_i(B)$. A gap $g>0$ between consecutive means gives a fractional division
+across the gap with parameter $\beta=g/(1000k)$ and spare $2\beta$.
+\end{lemma}
+
+\begin{proof}
+Let $m$ be the midpoint of the gap and $I^+,I^-$ the buyers above and below it. Match each
+buyer to her supported title. Start title $j$ at rate $p_j+(1-2\beta-\sum_l p_l)/k$. At an upper buyer's title
+add $|I^-|(Q-m)/(8k^2)$, and at a lower buyer's title subtract $|I^+|(Q-m)/(8k^2)$. The changes
+cancel in sum and the rates remain nonnegative. Within each part all titles change alike. Across
+the parts buyer $i$ gains $|\int_B Q\,dv_i/v_i(B)-m|/(8k)\ge g/(16k)>4\beta$ in the desired direction.
+\end{proof}
+
+\paragraph{Planning on the cake left after refunds.}
+A bank may already owe refunds. If their rates are
+$a_j$, let $w=1-\sum_j a_j\ge w_*>0$ and $U_i=\int_B w\,dv_i$. We call $w\,dv_i$ the effective measure. To test
+$v_i(D)/U_i$ for a recorded $D$, take statistic $w_*\mathbf{1}_D/w$ in this measure. An effective plan of rates $f_j$
+and spare $T$ translates into physical rates
+$$
+a_j+w f_j+(w-w_*)T/k.
+$$
+They leave constant spare $w_*T$ and the last term cancels in comparisons. Since $w_*v_i(B)\le U_i\le
+v_i(B)$, effective lead $4bU_i$ and error at most $\tau_k w_* b U_i$ give physical parameter $w_*b$.
+
+\paragraph{Separating bank-null buyers.}
+If some effective rows are null, fix those buyers at their assigned
+open favorites and optimize the matching on the remaining buyers and titles. Given entrance
+shortfall at most $1/(100k^3)$, each positive buyer loses at most $1/(100k^2)$ against her former title,
+and the supporting subsidies total at most $1/4$. Give each positive title another $1/(8k)$. A positive
+buyer's former title is still open and still in the positive part. After the supporting subsidies are
+paid, her new title yields at least the former title's original score. Her lead over any open fixed
+title is therefore at least $1/(8k)-1/(100k^3)>1/(10k)$. The plan has zero shortfall within the
+positive part and spare at least $1-1/4-1/8=5/8$. Keep the original matching and promises in
+the unspent account. If all rows are null, place all the bank arbitrarily at the favorite matching.
+
+A \emph{host} is a piece that can move intact to a title. A \emph{crop} is the interval removed from it. When
+a boundary shift in Lemma~\ref{res:C.4} produces a disagreement, the following lemma withdraws two
+crops and compensates their holders fractionally. It then tests whether the bank formed from the
+crops and the available chart is large enough to expose that disagreement.
+
+\begin{lemma}[Refunding two crops]\label{res:A.2}
+Let disjoint crops $R,Q$ lie in distinct movable hosts, with a further
+available chart $C$. Write $R_i=v_i(R)$, $Q_i=v_i(Q)$, $c_i=v_i(C)$ and $D_i=c_i+R_i+Q_i$. Suppose
+$Q_i=w_0R_i>0$ for one reader, where $0<w_0\le1$, and $|Q_i-w_0R_i|>\theta D_i$ for another, where $0<\theta\le1$.
+The crops may be withdrawn and refunded fractionally without increasing any shortfall beyond the cost
+of the two host moves. A fraction $\Delta\ge\theta/2$ of their combined bank $C\sqcup R\sqcup Q$ remains available. If an
+earlier bank has unspent value $s_i$, let $U_i=s_i+\Delta D_i$. For $0<d_*\le1/2$, either $D_i\le2d_*s_i/\Delta$ in every
+positive effective row, or the combined bank, $R$, or $Q$ has effective-share range at least $d_*\theta/8$. The latter
+holds whenever any $\Delta D_i/U_i\ge d_*$.
+\end{lemma}
+
+\begin{proof}
+For $D_i>0$ write $x_i=R_i/D_i$, $y_i=Q_i/D_i$. The range of $y-w_0x$ exceeds $\theta$, so the range
+of $x$ or $y$ is at least $\theta/2$. Move the first host to a title held by a minimizer of $x$ and the second
+to one held by a minimizer of $y$. A single title can receive both hosts. Remove the crops, then
+return the rates $\min x,\min y$ to those titles on $C\sqcup R\sqcup Q$. Each recipient recovers her own loss,
+and no rival values the refund above the withdrawal. Crop-null buyers see no change. Since
+$x_i+y_i\le1$, the fraction $\Delta=1-\min x-\min y$ bounds either coordinate range from above. The
+three effective shares are $z_i=\Delta D_i/U_i$, $z_ix_i$, and $z_iy_i$, taking the products zero on crop-null rows.
+If some $z_i\ge d_*$ and the range of $z$ is less than $d_*\theta/8$, then every $z_i>d_*/2$. Multiplying the
+coordinate of range at least $\theta/2$ by $z_i$ preserves range at least $d_*\theta/4-\operatorname{range}(z)\ge d_*\theta/8$. If all
+$z_i<d_*$, solving $\Delta D_i=z_i(s_i+\Delta D_i)$ gives the stated bound.
+\end{proof}
+
+A payment realizes supporting subsidies with actual cake. Its test either secures the proposed
+comparisons or identifies another reason for a division.
+
+\begin{lemma}[Paying for closed comparisons]\label{res:A.3}
+On a recorded positive bank $B$, fix a title order for the
+grants, and optionally require the tail to lie in one recorded run. Suppose the proposed matching is supported
+by subsidies $(p_j)$ of total at most $1/4$ giving designated edges slack at least $h>0$. Assume also that the
+saved unspent matching satisfies the entrance tolerance on this bank. One grant reading per open incidence
+and $O(k)$ other queries either close every designated comparison with a positive remaining tail of any
+prescribed next tolerance $\tau'>0$, or give a measured division on the saved account.
+\end{lemma}
+
+\begin{proof}
+Choose a reference buyer and a reference tail size $0<b\le\min(h/40,1/40)$. If the tail
+must be in one recorded run, place a largest run in reference value last and decrease $b$ to
+fit. Set $e=\min(\tau',1)b/10$. In the specified title order cut successive grants of reference sizes
+$p_j+(1-b-\sum_l p_l)/k$. Each buyer reads her open grants and the tail. If any reading differs from
+the reference by more than $e$, have everyone read that part. Its indicator has range at least $e$ on $B$.
+The saved table has affordable support by Section~\ref{sec:A.1}, so Lemma~\ref{res:A.1} divides it while preserving
+the unspent account. If every reading passes, the tail value lies in $[b-e,b+e]$ in every row. Every
+open shortfall is at most $2e\le\tau'(b-e)$, and a designated rival trails the matched title by at least
+$h-2e>30(b+e)$. That title certifies its exclusion.
+\end{proof}
+
+\subsection{Finding equal-reference intervals}\label{sec:A.3}
+When a proposed comparison changes under a new reader, we want two actual intervals that the
+original reader values equally and the new reader values differently.
+
+\begin{lemma}[Two interval tests]\label{res:A.4}
+Let $\mu,v$ be two readers of a recorded chart.
+\begin{enumerate}
+\item For lists $L,R$ of intervals measured by the reference $\mu$, counting multiplicities, suppose $\mu(L)\ge\mu(R)$
+and $v(R)>v(L)$. If the lists have $t$ terms in total, $O(t+1)$ queries find disjoint equal-$\mu$ intervals
+whose $v$-values differ by at least $(v(R)-v(L))/(6t+4)$. If the result lies on one host, an equal-reference
+prefix on a separate spare host, when available, gives distinct hosts at a cost of at most a
+further factor two.
+
+\item For $y=m/2^s\in[0,1]$ and a chart $T$ with $\mu(T)>0$, at most $s$ bisections produce a set worth $y\mu(T)$
+to $\mu$ and at most $yv(T)$ to $v$. One can also ask for at least $yv(T)$. For $y=2^{-s}$ the set is a chart
+interval.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Compare any zero-$\mu$ interval of $R$ to the empty interval and discard the zero-$\mu$ terms of $L$.
+Trim $L$ to equal reference mass, which can only increase the excess in $v$. Concatenate each list
+in its own order on a common axis of cumulative $\mu$-value. Split at each join of either list, using
+at most one cut and one read for each new join. Counting the zero terms gives at most $3t+2$
+equal-reference pairs. One has at least the average excess. Cancel the overlap of that pair. Unless
+one interval contains the other, both residuals are intervals. In the containment case the at most
+two residual intervals have zero reference value, so compare the larger in $v$ to the empty interval.
+This costs at most another factor two. When the pair lies in a single host of reference value $F$, its
+common value is at most $F/2$. If an equal-value prefix fits on a separate spare host, comparing it
+with each member preserves at least half their difference and gives distinct hosts.
+
+For the second claim, bisect $T$ in $\mu$ and read both halves in $v$. Call them $L,H$ in increasing
+$v$-value. For $0<y\le1/2$ request the fraction $2y$ of $L$. For $1/2<y<1$ keep $L$ and request the
+fraction $2y-1$ of $H$. In the first case $2yv(L)\le yv(T)$. In the second $v(L)+(2y-1)v(H)\le yv(T)$.
+The denominator halves at each step, and zero and one use the existing ends. Reverse the choices
+for an upper bound. For a reciprocal power of two one keeps descending through a single half
+until it is taken whole.
+\end{proof}
+
+In a trial, let the model be the named representative's valuation in the entrance units. The
+incoming reader supplies the valuation in which the comparison must be verified. Take a prefix $Z$
+on a separate public host with model value $H_Z>0$ and incoming value in $[c,5c]$. The calibration
+in Lemma~\ref{res:C.3} gives the bound $2c$ in each participating row. Use the same representative on both
+hosts. The unused layout keeps both hosts and a spare intact for either test.
+\begin{enumerate}
+\item Suppose an interval worth at least $\varepsilon c$ to the incoming reader is worth less than $uH_Z$ in the
+model, $0<u\le\varepsilon/40$. On $Z$ take a low-incoming-value window of dyadic fraction in $[u,2u)$,
+then trim to the interval's model value. The result is worth at most $10uc$ in the incoming
+row. The two intervals already have distinct hosts and differ by at least $\varepsilon c/8$.
+
+\item Suppose the model gives one list a lead of at least $\lambda H_Z$, but the incoming lead is below $\lambda c/8$,
+$0<\lambda\le1$. Add a high-incoming-value window on $Z$ to the trailing list, at dyadic fraction in
+$(\lambda/4,\lambda/2]$. It costs at most $\lambda H_Z/2$ in the model and adds at least $\lambda c/4$ in the incoming row.
+Lemma~\ref{res:A.4} then aligns the reversed comparisons. Each list term, including this window, is
+on one host. The resulting equal-model arms already lie on distinct hosts or can be separated
+using the spare. If the augmented lists have $t$ terms, Lemma~\ref{res:A.4} loses a factor at most $6t+4$,
+and moving to distinct hosts costs at most another factor two. For any $P\ge6t+4$ this retains
+at least $\lambda c/(32P)$. Section~\ref{sec:F.3} bounds these list lengths by a fixed polynomial at all calls.
+Beyond aligning the lists the two tests use $O(1+\log(1/u)+\log(1/\lambda))$ scalar queries, with
+only the applicable scale needed.
+\end{enumerate}
+
+\subsection{Rounding rates while preserving prescribed integrals}\label{sec:A.4}
+A \emph{color} is a destination for cake, such as a title or a child bank. A \emph{moment} is the integral of a color's
+rate against a specified reader and step weight. Rounding replaces that rate by the indicator of
+the physical piece sent to the color and aims to preserve the integral.
+
+\begin{lemma}[Preserving finitely many moments]\label{res:A.5}
+On a recorded chart, nonnegative step rates for
+finitely many colors sum to one. Each of $D\ge1$ prescribed moments integrates one color rate times a
+recorded step weight in $[0,1]$ against one of $k$ measures, of mass at most one on the chart. Every boundary
+of a rate or weight has readings in all $k$ measures. Measures may be normalized on a larger chart, and a
+zero restriction gives zero moments. For $0<e<1$, $O(kD\log(2kD/e))$ queries assign the chart with
+error at most $e$ in each moment. If each color names at most $k^{1-c}$ readers for a fixed $c>0$ and $D,1/e$ are
+polynomial in $k$, then $O(kD)$ queries and $O(D)$ new public boundaries suffice.
+\end{lemma}
+
+For the log-free bound we let a small group read several successive subdivisions before
+publishing the few boundaries all buyers need. The following finite statement selects these
+boundaries.
+
+\begin{lemma}[Rounding on a private grid]\label{res:A.6}
+Each of finitely many coarse intervals has a distribution
+on allowed colors and is subdivided into leaves. On every leaf each allowed color contributes a specified
+vector in $\mathbb R^d$. The original assignment uses its coarse interval's distribution on each leaf. There exists an
+assignment with the same total vector and at most $2d$ marked leaves. Within each coarse interval every run
+of consecutive unmarked leaves has a single color. Only marked leaves may retain fractions.
+\end{lemma}
+
+\begin{proof}
+Call a choice of color distributions on all leaves a layout. If the probabilities have common
+denominator $2^s$, express the initial layout as the average of $2^s$ integral layouts, each of one color
+per coarse interval. Initially no leaves are marked. Pair the layouts in a pool. For each pair $(A,B)$
+list the leaves in chart order with vector equal to $A$'s contribution minus $B$'s. Concatenate the lists
+as the columns of a $d$-row matrix $A_0$. By the matrix form of the Hobby--Rice theorem~\cite{ref4}, proved
+in Lemma~\ref{res:I.1}, there is a vector $z\in[-1,1]^{\#\text{columns}}$ with $A_0z=0$ and constant sign $+1$ or $-1$ on
+every run between at most $d$ exceptional positions.
+
+Each pair supplies one layout to each of two new pools. At a leaf whose column has coefficient
+$z_l$, use weights $(1+z_l)/2$ and $(1-z_l)/2$ on the two input distributions for the first output, and
+interchange the weights for the second. Summed over all leaves of all pairs, the difference between
+the two new pools' total vectors is $A_0z=0$. Their totals also sum to the old pool's total, because
+the two mixtures together use each input once at each leaf. Each new pool thus has half the old
+total and half the old number of layouts, so its average vector equals the old average. Mark every
+exceptional leaf in both outputs. Elsewhere each input is copied once with its inherited marks.
+Two consecutive unmarked leaves of one coarse interval come from the same input and have the
+same color. Across both pools the total mark count has grown by at most $2d$. Keep the pool with
+fewer marks. A pool with at most $2d$ marks in total thus leaves a half-sized pool with at most $2d$,
+down to a singleton of the required total vector.
+
+For fixed marks and run colors, the possible marked fractions form a product of simplices
+whose image under the total-vector map is compact. The finite union over these choices contains
+all limits of dyadic targets. Enumerating the choices and checking linear feasibility finds a layout
+for any real input.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{res:A.5}]
+Start with the common cells of the rates and weights. Choose a vertex of the
+linear constraints preserving each moment and unit total rate on each cell. Freeze cells with just
+one positive color. If a fractional cell $A$ has $t_A$ remaining colors, the rank of the equations on
+positive variables gives $\sum_A(t_A-1)\le D$. Thus at most $D$ cells remain, with $\sum_A t_A\le2D$. A reader
+is active on a cell if she has a moment for a supported color there. Discard unsupported colors
+permanently. After subdivision the children inherit the support and the old rates remain feasible.
+
+To subdivide, ask each positive active reader for a half-value mark and use a median of the
+marks weighted by their respective cell values. For either child at least half the weight comes
+from readers who value it at most half as much as the parent. Its total active mass is therefore
+at most three quarters of the parent's. Tied marks and plateaus respect this argument. Read the
+child masses in the active rows. A node of zero active mass stays a leaf.
+
+For the general bound bisect every fractional cell once, read the ends in all rows and take a new
+vertex. For the sharper bound first build a private tree of $\ell=\max\{1,\lfloor c\log_2(k)/2\rfloor\}$ bisections
+in each fractional cell. There are at most $2Dk^{1-c}$ active reader--cell incidences at the roots. The
+trees cost $O(Dk^{1-c}2^\ell)=O(kD)$. On every leaf the contribution of each supported color to every
+moment is known, because a missing reader contributes zero to the relevant color coordinates.
+Lemma~\ref{res:A.6} preserves these moment totals. Freeze its unmarked runs and publish both ends of
+every marked leaf, reading each in all rows. This costs $O(kD)$ and $O(D)$ public boundaries. Take
+another vertex on the still-fractional leaves with their surviving supports.
+
+Active readership can only shrink down a path, so after $t$ levels any surviving cell has active
+mass at most $k(3/4)^t$. Once $Dk(3/4)^t\le e$, give each surviving cell any supported color. Their
+combined active mass bounds every error. The first procedure uses $O(kD)$ queries at each of
+$O(\log(2kD/e))$ levels. For polynomial $D,1/e$, the second needs only constantly many blocks of
+depth $\ell$.
+\end{proof}

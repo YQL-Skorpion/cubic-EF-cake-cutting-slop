@@ -1,41 +1,82 @@
-# Tight Deterministic Bounds for Exact Envy-Free Cake Cutting
+### Tight Deterministic Bounds for Exact Envy-Free Cake Cutting
 
 **Contributors**  
 Haris Aziz, Simina Brânzei, Alireza Farhadi, MohammadTaghi Hajiaghayi, Simon Mackenzie, Ariel D. Procaccia, Alexandros Psomas, Prasanna Ramakrishnan, Nisarg Shah, Mashbat Suzuki, and Qilin Ye.
 
-[Read the paper (PDF)](Tight%20Deterministic%20Bounds%20for%20Exact%20Envy-Free%20Cake%20Cutting.pdf) · [LaTeX source](latex/main.tex) · [Lean proof guide](Lean/README.md)
+[Main paper (PDF)](cubic_cake_cutting/cubic_cake_cutting.pdf) · [Simpler protocol (PDF)](almost_cubic_cake_cutting/almost_cubic_cake_cutting.pdf) · [Lean verification](#build-and-check-the-lean-proofs)
 
-The paper proves that the deterministic Robertson–Webb query complexity of complete, exactly envy-free cake cutting among $n$ agents is $\Theta(n^3)$. End-to-end Lean verification of the paper’s deterministic $O(n^3)$ protocol (Theorem 1.1) is in progress. This release contains three completed proofs.
+> [!NOTE]
+> **Update — December 14, 2026**
+>
+> We now have streamlined proofs of both the $O(n^3)$ and $O(n^3\log n)$ deterministic upper bounds. Lean verification of both upper bounds and the matching $\Omega(n^3)$ lower bound is complete!
 
-## Which results are formalized?
+We prove that the deterministic Robertson–Webb query complexity of complete, exactly envy-free cake cutting among $n$ agents is $\Theta(n^3)$. We give a deterministic protocol using $O(n^3)$ queries and prove a matching $\Omega(n^3)$ lower bound.
 
-| Result | Guarantee checked by Lean | Theorem |
-| --- | --- | --- |
-| Deterministic lower bound, $\Omega(n^3)$ | For $n\ge 10$ and every $\varepsilon>0$, some normalized step-density profile with densities strictly between $1-\varepsilon$ and $1+\varepsilon$ forces more than $\lfloor n/10\rfloor^3/2$ queries. This is the step-density version of Theorems 1.2 and 4.1. The paper proves the smooth-density version. | [`CakeCutting.DetLB.det_lower_bound`](Lean/LowerBound/CakeCutting/WIP/DetLB/Main.lean) |
-| Intermediate randomized upper bound, $O(n^3)$ **in expectation** | For $n\ge 2$, the protocol terminates almost surely and every returned allocation is complete and exactly envy-free. The expected query bound holds for every measurable legal reply policy that sees only the current query and past history. | [`Cake.Cubic.cubic_expected_query_bound`](Lean/UpperBounds/Cake/Cubic/CubicResult.lean) |
-| Intermediate deterministic upper bound, $O(n^3\log n)$ **in the worst case** | For every $n\ge 1$, the protocol returns a complete, exactly envy-free allocation within the query bound for every finite nonatomic valuation profile and every legal choice of cut replies. | [`Cake.SingleLog.deterministic_envy_free`](Lean/UpperBounds/Cake/SingleLog/ExactCake.lean) |
+We also give a substantially simpler deterministic protocol using $O(n^3\log n)$ queries and a polynomial number of exact real arithmetic operations and comparisons.
 
-Each bound counts individual cut and evaluation queries. An agent’s share may be a finite union of intervals.
+Both protocols work for arbitrary finite nonnegative nonatomic valuations and every legal choice of answers to cut queries.
 
-## Build and check all three proofs
+### Which results are formalized?
 
-Install Git and [Elan](https://github.com/leanprover/elan), Lean’s toolchain manager. From the repository root, run
+| Result | Guarantee verified in Lean | Main theorem |
+|---|---|---|
+| Deterministic lower bound | $\Omega(n^3)$ worst-case queries | [`cubic_lower_bound`](cubic_cake_cutting/lean/LeanCubic/Results.lean#L29) |
+| Deterministic upper bound | $O(n^3)$ worst-case queries | [`cubic_upper_bound`](cubic_cake_cutting/lean/LeanCubic/Results.lean#L41) |
+| Optimal deterministic query complexity | $\Theta(n^3)$ | [`optimal_query_complexity_theta_cubic`](cubic_cake_cutting/lean/LeanCubic/Results.lean#L71) |
+| Simpler deterministic protocol | $O(n^3\log n)$ queries and $n^{O(1)}$ arithmetic operations and comparisons | [`near_cubic_protocol`](almost_cubic_cake_cutting/lean/LeanAlmostCubic/Results.lean#L36) |
 
-```sh
-sh Lean/check.sh
-```
+The two Lean projects are independent. Each uses Lean 4.36.0 and Mathlib 4.36.0.
 
-The script fetches the Mathlib cache, builds both projects, and audits the theorem statements. The lower-bound project pins Lean and Mathlib 4.35.0. The two intermediate upper bounds share a project pinned to 4.32.0. Elan selects each toolchain automatically. The first run needs internet access and builds the project proofs from source.
+### Build and check the Lean proofs
 
-A successful check ends with `All three query bounds passed their axiom audits.` The [proof guide](Lean/README.md) gives commands for either project and explains what the audits check.
-
-## Rebuild the PDF
-
-With pdfLaTeX, BibTeX, and latexmk installed, run the following from the repository root.
+Install Git and [Elan](https://github.com/leanprover/elan), then run the following command from the repository root.
 
 ```sh
-cd latex
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
+sh check.sh
 ```
 
-The output is `latex/build/main.pdf`. To verify the distributed files against [SHA256SUMS](SHA256SUMS), run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux from the repository root.
+To verify either paper separately, run one of these commands.
+
+```sh
+sh check.sh cubic_cake_cutting
+sh check.sh almost_cubic_cake_cutting
+```
+
+The [verification script](check.sh) downloads the required dependencies, builds each selected Lean project, and replays the proof terms and their transitive dependencies in an empty Lean kernel environment.
+
+Only the three standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound` are permitted. No `sorry` is used.
+
+A successful run ends with
+
+```text
+All requested proof checks passed.
+```
+
+The first build requires an internet connection and several gigabytes of disk space.
+
+### Rebuild the PDFs
+
+Install LuaLaTeX and latexmk. From the repository root, run either or both commands.
+
+```sh
+(cd cubic_cake_cutting/latex && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=build main.tex)
+(cd almost_cubic_cake_cutting/latex && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=build main.tex)
+```
+
+Each command produces `build/main.pdf` in the corresponding `latex` directory. The LaTeX sources are split by section. Line numbers in the Lean comments refer to the original single-file manuscripts.
+
+### Verify file integrity
+
+[SHA256SUMS](SHA256SUMS) contains checksums for the distributed files. Run the appropriate command from the repository root.
+
+**macOS**
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+**Linux**
+
+```sh
+sha256sum -c SHA256SUMS
+```

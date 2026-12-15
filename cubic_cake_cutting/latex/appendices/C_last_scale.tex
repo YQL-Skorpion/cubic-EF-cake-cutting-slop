@@ -1,0 +1,386 @@
+\section{Preparing the pieces and completing the last scale}\label{sec:C}
+
+The protocol assigns small test pieces to titles before cutting the large grants that form the rest of
+the placement table. This appendix first shows how to choose those destinations, then constructs
+the test pieces and their backups. At the last scale a single reader measures the new cake and
+completes each trial slot directly.
+
+\subsection{Selecting destinations before the background grants are known}\label{sec:C.1}
+For a pair of pieces, one bit per buyer can record which side of a threshold her value difference
+occupies. The following purely combinatorial choice determines where to test those bits.
+
+\begin{lemma}[Placing threshold comparisons]\label{res:C.1}
+For each of $m$ nonconstant buyer-bit vectors designate a
+title of the open graph $G$. The designations can be chosen so that, after choosing one bit arbitrarily for each
+vector and deleting that bit's incidences at its designated title, at least $m$ distinct incidences disappear, or
+one nonconstant vector is constant among the remaining readers at every title.
+\end{lemma}
+
+\begin{proof}
+At each title partition its readers by the vectors already designated there, starting with
+one cell if nonempty. For each new vector choose a title where both bits occur in a single cell,
+designate it there, and refine. If no such title exists, place this and all remaining vectors arbitrarily
+and stop. Each successful designation adds at least one cell overall. Surviving readers at a title
+agree on all the bits designated there, so at most one cell survives and each extra cell accounts for
+a distinct lost incidence. If all designations succeed there are $m$ losses. Otherwise the stopping
+vector was constant on every cell and hence is constant on each surviving set of readers.
+\end{proof}
+
+\paragraph{Paying the losing bit.}
+An \emph{arm} is one member of a pair of pieces. For pair $(P_s,Q_s)$ let $z_{is}$ be
+buyer $i$'s value of the first arm minus her value of the second in the placement table. Suppose the
+threshold bit $\mathbf{1}_{z_{is}>y_s}$ takes both values, with $|z_{is}-y_s|\ge\alpha$ in every row. Put one arm at the title
+chosen by Lemma~\ref{res:C.1}, called the \emph{front}. Fix the other title, called the \emph{mate}. Several pairs can share a
+title. Let $e_s=1$ mean that $P_s$ is at its front. Choose a matching and orientations jointly to maximize
+the matching score less $\sum_s e_s y_s$ when only the front affects a score. In the chosen orientation a
+front edge for the losing bit has forcing loss at least $\alpha$. Indeed reversing its orientation would
+improve the adjusted score of every matching through that edge by at least $\alpha$.
+
+If the mate readers' differences lie within $a$ of a reference value $v_s$, use fee $e_s(y_s-v_s)$. For front
+and mate holders $i,u$ the adjusted gain from flipping zero to one is $z_{is}-y_s-(z_{us}-v_s)$. Hence
+every losing front edge has loss at least $\alpha-a$. This includes a common mate ($a=0$) and a nearly
+neutral mate ($v_s=0$, $a\le\alpha/8$). Once orientations are fixed, the fees are constant over matchings.
+
+For a common-reader depot put every mate there. If each pair has score range at least $g$, a
+midpoint of a widest consecutive gap gives $\alpha\ge g/(2k)$. Mixed fronts yield distinct losses as in
+Lemma~\ref{res:C.1}. A constant-bit front has its correct orientation, since otherwise a flip would improve
+the optimum. A maximum matching survives the deletion of losing edges. If every surviving title
+is monochromatic in a nonconstant bit, both bits occur among the matched buyers and the graph
+divides.
+
+\paragraph{What an orientation can force on a cycle.}
+Assign a distinct pair to each of a family of edge-disjoint cycles. Suppose flipping that pair, with the other orientations fixed, changes the alternating
+sum of scores on its cycle by at least $g$ in magnitude. One orientation gives absolute sum at least
+$g/2$. By averaging over independent flips, enumeration finds an orientation in which at least half
+the cycles pass this test. Row and column constants leave the sums unchanged.
+
+On a passing cycle of length at most $2k$, replacing entries by supported slacks changes only
+the sign of the sum. Some slack is therefore at least $g/(4k)$, lower-bounding its edge's forcing
+loss. We will also use the test with a matching of row shortfall $e\le g/(16k)$ before any supporting
+subsidies have been paid. In that case some incidence trails its row's matched title by at least
+$g/(8k)$. Otherwise, after subtracting the matched row scores, all entries lie between $-g/(8k)$ and
+$e$, so the absolute alternating sum is at most $k(g/(8k)+e)<g/2$. Different passing cycles always
+give different incidences.
+
+\begin{lemma}[Placing disagreements]\label{res:C.2}
+Suppose $G$ is elementary and each of $m$ pair differences has range
+at least $g>0$ among the buyers. Put $t=\min\{m,\max_i\deg(i)\}$. Sites for the pairs can be fixed without
+knowing the remaining entries of the placement table. After those entries are known some orientation gives
+$\Omega(t)$ distinct edges of forcing loss at least $g/(1000k^2)$, or deleting edges of that loss splits the graph.
+\end{lemma}
+
+\begin{proof}
+Take $t$ pairs and put $a=g/(20k)$. A mate site for a pair is flat if its readers' differences
+for that pair have diameter at most $a$. If at least half the pairs have flat mates, fix one for each of
+them. Every score is at distance at least $g/(2k)$ from the midpoint $y_s$ of a widest buyer-score gap.
+Choose the fronts by the successive refinements in Lemma~\ref{res:C.1}. A successful front has both bits
+and is distinct from the monochromatic mate. Park any unused arms at a fixed depot. Taking
+any reader's difference as the reference at each mate, the losing-bit calculation gives loss at least
+$g/(2k)-a$. Lemma~\ref{res:C.1} and the surviving maximum matching give the required deletions or
+division.
+
+Otherwise assign the pairs with no flat mate to distinct neighbors of a buyer $r$ of degree at
+least $t$. At each such title a reader differs from $r$ by at least $a/2$. The full-graph conclusion of
+Lemma~\ref{res:E.1} is purely graph-theoretic. It gives $\Omega(t)$ edge-disjoint cycles of total length $O(k)$, each
+passing through one of these designated pairs of incidences. Put the first arm at its designated
+title. Successive differences of reader scores around the cycle sum to zero, so the other arm can go
+at a title with an opposing difference. Its flip changes the alternating sum by at least $a/2$. Park
+unused arms at the depot. The cycle test above gives forcing loss at least $a/(8k)>g/(1000k^2)$ on
+$\Omega(t)$ distinct edges.
+\end{proof}
+
+\subsection{Cutting stock with interchangeable backups}\label{sec:C.2}
+A \emph{slot} is a piece set aside for a specified use. The reference buyer $r$ cuts the slots to equal value.
+Public slots are read by all buyers. Local backups are read by the buyers who may use them at a
+given title. Given $1\le m\le k$, the construction returns one of three kinds of stock. Equal stock has
+the same value vector on every available public slot. Comparable stock has $m$ test pairs drawn
+from a pool with small diameter in each row. Fine stock has a pool with still smaller diameter,
+and each of its $m$ pairs matches an outlier to a slot in that pool. The thresholds are measured
+relative to an actual calibration prefix, whose value can depend on the reader.
+
+First handle a nonelementary graph by Section~\ref{sec:A.1} and mixed or all-null banks by Section~\ref{sec:A.2}. Normalize each remaining row to give the entrance bank value one. If two entry readers
+disagree by more than the indicated inverse-power tolerance on a recorded piece, read it publicly.
+Its indicator gives a measured division by Lemma~\ref{res:A.1} with the original matching kept on the
+unaltered bank.
+
+Set $F=N^{-3}$. Cut in the reference buyer's measure a panel of $1000m+100$ public slots, a
+calibration slot $W_c$, and two local backup slots per label, each of value $F$. This uses less than
+one in total since $m\le k$ and $N=1000k$. Keep the rest for the large base grants. At a genuine
+sparse stage take a minimum-degree title as depot $d$. A grouped trial may instead use a depot
+with a common reader. Every buyer reads each public slot. Each local slot at title $j$ is read by the
+readers of $j$ and of the depot $d$. All users read $W_c$. Test the readings against $F$ to tolerance $\delta_{\rm raw}$
+and use the entry division on a failure. The parameter $\delta_{\rm raw}$ tests full slots in entrance-bank units.
+The parameters $q$ and $\eta$ set the coarse and fine limits on differences in units of the cutoff prefix.
+Section~\ref{sec:G.4} chooses them to satisfy $0<\eta\le q$ and $2\delta_{\rm raw}/\eta<F-\delta_{\rm raw}$.
+
+For each row $i$ let $w_i$ be its median value on the original panel. For each available local reading
+$v_i(V)$ mark targets $|v_i(V)-w_i|/(4q)$ and $|v_i(V)-w_i|/(4\eta)$ on $W_c$. Use the start when a target is
+zero. For each scale and each slot take its latest mark among the readers concerned. Promote the
+$100m$ slots with latest such maxima at that scale, or all if fewer. Read every promoted slot publicly
+and repeat the $F$-test. Let $\mathcal S$ comprise the original panel and the promoted slots. For each $V\in\mathcal S$
+let $x_V$ be its latest mark on $W_c$ of target $|v_i(V)-w_i|/q$ among all buyers. The cutoff is the prefix
+$B$ of $W_c$ ending at the $(|\mathcal S|-20m)$th smallest $x_V$. Write $b_i=v_i(B)$. This same prefix is the original
+cutoff reserve $C_0$. In the calibration and last-scale cases $C=C_0=B$ and $c_i=v_i(C)=b_i$. Only the
+neutral-packet placement of Section~\ref{sec:F.4} sets aside pieces of $C_0$ and then writes $C$ for its unspent
+remainder.
+
+Call $V$ near if $x_V$ is no later than the cutoff. Then $|v_i(V)-w_i|\le qb_i$ in every row. If $B$ is empty,
+these slots have the identical value vector $w$ and furnish equal stock with no foreground pairs.
+Otherwise a cutoff attainer has $0<b_i\le 2\delta_{\rm raw}/q$. Each of the at least $20m+1$ slots with $x_V$ at or
+past the cutoff has a positive deviation at least $qb_i$ in some witnessing row. Name $m$ of them $P_s$
+and save a witness for each.
+
+On $\mathcal S$ maximize the number of disjoint slot pairs having a positive difference at least $\eta b_i$ in
+some row. If there are at least $60m$, discard pairs incident to the at most $20m$ slots strictly beyond
+the cutoff. Use $m$ remaining pairs as the foreground pairs and the other near slots as comparable
+stock. All foreground arms are near and all near values have diameter at most $2qb_i$ in row $i$.
+
+Otherwise remove the matching endpoints and the $P_s$ from the near slots. The remaining near
+set has diameter at most $\eta b_i$ in every row, because a wider pair could be added to the matching.
+For each $P_s$, choose a distinct remaining original-panel mate $Q_s$ on the opposite weak side of its
+witnessing reader's median. At least half the original panel started on that side, and fewer than
+$20m+120m+2m$ choices have been lost to the cutoff, matching, late slots and previously chosen
+mates. Each resulting pair has positive absolute difference at least $qb_i$ in its witnessing row, even if
+$b_i=0$. The unused near slots are the fine stock. A regular backup from this stock differs from any
+chosen $Q_s$ by at most $\eta b_i$. In all three cases more than half the original panel remains in stock.
+
+The local backups that were not promoted satisfy the following bounds in the rows that read
+them. A violation of $|v_i(V)-w_i|\le 4qb_i$ at an unpromoted backup would give $100m$ promoted
+slots whose latest $4q$ marks were strictly later than $B$. Each witnessing deviation is at least $4qb_i$,
+and is positive also when $b_i=0$. All their $q$ marks would be strictly later than $B$, although at
+most $20m$ can be. In fine stock use the same argument with $4\eta$. Pairing those witnesses across
+their respective medians in the original panel would give $100m$ disjoint pairs satisfying the $\eta$
+threshold, contradicting the upper bound $60m$. Thus fine local backups differ from $w_i$ by at most
+$4\eta b_i$. Equal stock gives exact equality by the $4q$ argument. Since $w_i$ lies between the extreme
+remaining original-panel readings, any unpromoted backup differs from an eligible public slot
+by at most $5e_0 b_i$ in the rows that read it, where $e_0=0,q,\eta$ in equal, comparable and fine stock,
+respectively. Replace the at most $200m$ promoted backups from the eligible public stock, using
+each physical slot once. At least $500m+50$ original-panel slots remain for this and the constantly
+many special slots. Every full slot has reference value $F$. Only monotonicity and attained values
+were used, including when a cut has a plateau.
+
+\paragraph{When the reserve can pay for a discrepancy.}
+The calibration test and the one-piece placement
+in Section~\ref{sec:E.4} use the same estimate from the audit in Section~\ref{sec:F.5}. After a successful withdrawal,
+the bank $B'=E\sqcup C\sqcup R$ consists of cake $E$ still held by a trial, a cutoff reserve $C$, and a newly
+withdrawn prefix $R$ called the anchor. Write $B_i'=v_i(B')$, $E_i=v_i(E)$, $c_i=v_i(C)$ and $R_i=v_i(R)$.
+A nonnegative auxiliary demand $p_i$ is covered in every row, $R_i\ge K_{\rm tax}p_i$. If it attained the final
+unextended mark in row $u$, then $R_u=K_{\rm tax}p_u$. Consider the branch where $E_i/B_i'\le 2e_*$ in every
+positive row and the $C$-shares differ by at most $\omega$. Otherwise the audit returns on the held cake
+or its share difference. If $p_w>\alpha c_w$ for some $\alpha>0$, then for every $B_i'>0$,
+$$
+  \frac{c_i}{B_i'}\le(\alpha K_{\rm tax})^{-1}+\omega,\qquad
+  \frac{R_i}{B_i'}\ge 1-2e_*-(\alpha K_{\rm tax})^{-1}-\omega.
+$$
+Indeed $c_w/B_w'<1/(\alpha K_{\rm tax})$ and the other cutoff shares are within $\omega$. The audit pays a demand
+whose normalized magnitude exceeds $t$ times the cutoff share, with $t>0$ fixed for the stock
+type. To see why this happens here, \eqref{eq:F.2} gives $R_u/B_u'\le C_3 K_{\rm tax}g$ for the winning demand,
+where $g$ is its magnitude in bank units and $C_3$ is an absolute constant. If $R_u/B_u'>1/2$, then
+$g>1/(2C_3 K_{\rm tax})>tc_u/B_u'$ since $K_{\rm tax}t\ll 1$. This is the audit's funding threshold. For an auxiliary
+attainer this gives $p_u/B_u'>1/(2K_{\rm tax})$ directly.
+
+\begin{lemma}[One calibration prefix]\label{res:C.3}
+Let $C$ be the cutoff reserve, worth $c_i=v_i(C)>0$ to each
+participating reader including the reference buyer. A public prefix $Z$ of a separate depot slot satisfies
+$c_i\le v_i(Z)\le 2c_i$ in all participating rows, or the trials with fixed placements give a verified return.
+\end{lemma}
+
+\begin{proof}
+The cutoff test of Section~\ref{sec:F.2} ensures that all participating marks fit. The small-tail audit
+of Section~\ref{sec:F.5} permits dropping the held refunds within the return tolerance. Reserve a special
+depot slot solely for $Z$, distinct from working slots, spares, payment shells, cutoff and anchor.
+Neither trial uses it for replacements or quota pools. The cutoff test of Section~\ref{sec:F.2} ensures that the
+participating $c_i$-marks fit on this slot. Read the prefix ending at the latest mark in every incoming
+row. Each participating row reaches $c_i$ and some attainer $a$ has equality. If all participating
+readings are at most $2c_i$, the two working slots can use $H_Z=v_r(Z)$ in Section~\ref{sec:A.3}.
+
+On failure keep the placements and the ordinary reserve $C$. Set $p_i=|v_i(Z)-c_i|$ in every
+incoming row. The statistic $Q=(1+\mathbf{1}_Z-\mathbf{1}_C)/2$ has entrance mean $1/2$ at $a$. A row with
+$p_i>F/(100kK_{\rm tax})$ differs from $a$ by $p_i/2$, already an entrance measurement. Otherwise the
+demand fits the ordinary anchor. An earlier audit exit or a different winning demand gives its
+ordinary return without moving $Z$. If the rebalancing succeeds with small $E$ and no separating
+share range, the failing row $w$ has $p_w>c_w$. The estimate just proved with $\alpha=1$ gives $R_i/B_i'>1/2$
+throughout the positive rows.
+
+If $p_u$ attains, discard the small held refunds as in Section~\ref{sec:F.5} and now withdraw $Z$ from its
+intact host. Since $v_i(Z)\le c_i+R_i/K_{\rm tax}$, null rows remain null. Only the depot holder can lose,
+by at most $v_i(Z)/B_i'\le 2/K_{\rm tax}+\omega$. The resulting shortfall is within Section~\ref{sec:G.2} by the tolerance
+bounds in Section~\ref{sec:G.4}. On $B'\sqcup Z$ the means of $Q$ at $a,u$ differ by
+$$
+  \frac{p_u}{2(B_u'+v_u(Z))}\ge\frac{1}{5K_{\rm tax}}\ge x^{15}/5.
+$$
+Here $2/K_{\rm tax}+\omega\le 1/4$ by Section~\ref{sec:G.4}, so $2(B_u'+v_u(Z))\le(5/2)B_u'$. Also $x=N^{-L}$ is the
+inverse-polynomial unit of Section~\ref{sec:G.4}. This gives a measured division on the unchanged entrance
+graph.
+\end{proof}
+
+\subsection{Moving two arms and supplying the reserve}\label{sec:C.3}
+Suppose two intact eligible public slots at the depot contain arms $X,Y$ of equal reference value.
+Set $z_i=v_i(X)-v_i(Y)$. Exchanging the arms between the slots changes the first by $-z_i$ in row $i$
+and the second by $+z_i$. Deliver these two hosts in either order to distinct targets $j,h$ by exchanging
+full slots with home backups or eligible public replacements. Omit a move if the target is the
+depot. Before the arm exchange, each whole-slot swap would change an affected entry by only
+$O(e_0b_i)$, since both original full slots were read there. Relative to the same baseline the two orders
+thus realize opposite signs of $z_{M^{-1}(j)}-z_{M^{-1}(h)}$ in matching weights, up to those entry errors. At
+the old hosts only whole-slot readings are needed. If the targets are private, only their readers
+need to read the arms.
+
+To distribute the cost of a reserve withdrawal across all titles, shift the boundaries of the
+consecutive grants in a separate slot called the \emph{payment shell}. The shifts make each title bear
+approximately the same cost in each reader's measure. A failed test supplies the two crops for
+Lemma~\ref{res:A.2}.
+
+\begin{lemma}[Withdrawing an anchor by shifting shell boundaries]\label{res:C.4}
+Suppose the nonempty anchor
+$R$ is in its movable depot host and the payment grants lie consecutively in a distinct movable shell, depot
+first. Let $u$ be the reader at whose positive mark the anchor ended. Suppose she values each other grant at
+least $F/(4k)$ and the depot anchor $R$ at most $F/(100k)$. Fix the original reserve value $c_i^0$ in each row and
+$0<\theta\le 1/3$. The protocol can withdraw $R$ at cost $v_i(R)/k+O(\theta)(c_i^0+v_i(R))$ at each open incidence
+while leaving the payment grants consecutive. Alternatively it finds a piece $Q$ disjoint from $R$, a weight
+$0<w\le 1$ and an affected reader $i$ with
+$$
+   v_u(Q)=wv_u(R),\qquad |v_i(Q)-wv_i(R)|>\theta(c_i^0+v_i(R)+v_i(Q)).
+$$
+\end{lemma}
+
+\begin{proof}
+For grant $t\ge 2$ take $w_t=(k-t+1)/k$ and move its prefix $Q_t$ of $u$-value $w_tv_u(R)$ to grant
+$t-1$. The mark fits since $v_u(R)\le F/(100k)<F/(4k)$. Read $Q_t$ at every entrance incidence of
+both affected titles, even an incidence a trial provisionally retired or pruned. If the strict inequality
+in the statement holds, retain $Q_t$ as the witness and undo the transfers. On a pass the error from
+$w_t v_i(R)$ is at most $3\theta(c_i^0+v_i(R))$ since $w_t\le 1$ and $\theta\le 1/3$. Set $w_1=1$ for the depot's anchor
+withdrawal and $w_{k+1}=0$. The net cost at each title has coefficient $w_t-w_{t+1}=1/k$ with at most
+two errors. Its new grant lies between consecutive prefix ends. On failure, the unused source
+layout provides both intact hosts. Its available cutoff $C$ has $v_i(C)\le c_i^0$ (equality outside the packet
+case), so the failed inequality remains strict for this actual $C$. As $v_u(R)>0$, all the hypotheses of
+Lemma~\ref{res:A.2} now hold.
+\end{proof}
+
+\subsection{Completing the two trial allocations at the last scale}\label{sec:C.4}
+The last scale has no child call. In each working slot the reference measures all new cake, although
+the buyers retain individual prices for old holdings. Supporting subsidies and an equal share
+of the surplus therefore give an exact modeled allocation. We must verify that allocation in the
+incoming measures.
+
+\begin{lemma}[Return at the last scale]\label{res:C.5}
+At the entrance and return tolerances in Section~\ref{sec:G.2}, the last scale
+completes the allocation, divides on an unspent account with at most two crop refunds, or pays for a list of
+deletions and leaves a single positive payment tail as in Proposition~\ref{res:3.2.1}. A funded exchange halves the
+degree of a title unless payment gives a division on its saved account. An ordinary placement at a genuine
+entrance deletes $\Omega(\min\{m,\max_i\deg(i)\})$ edges or splits the graph. With an incoming private depot it
+deletes $m$ distinct public incidences or splits. When a private-price error funds the return, it pays the set of
+incidences of reciprocal-degree weight greater than $1/8$ described in Lemma~\ref{res:D.1}.
+\end{lemma}
+
+\begin{proof}
+Use the initial rules for a nonelementary graph, bank-null buyers and an already common
+reader. Otherwise take $m=m_H$, or $m=k$ at bounded population. At a genuine entrance choose
+any reference buyer and a minimum-degree depot. Inside a trial the preceding private depot
+supplies the reference buyer. Appendix~\ref{sec:D} prices the old holdings before substitution. Section~\ref{sec:F.2}'s
+shifted-base test bounds the entrance shortfall on each $W_a$ by $\tau_0 v_r(W_a)$ in unnormalized reference
+units, so its common-reader payment fits. The checks in Sections~\ref{sec:F.4}--\ref{sec:F.5} and the tolerances in
+Sections~\ref{sec:G.2} and~\ref{sec:G.4} require only a modeled slot allocation as input. Here we supply one directly,
+with zero shortfall, empty held chart $E$ and no refunds.
+
+\paragraph{Choosing and checking the ordinary placements.}
+Use the fixed placements of Section~\ref{sec:F.4} for
+equal stock or a cutoff reserve $C$ on which some row is null. They nominate no ordinary deletions.
+For comparable stock all $c_i=v_i(C)>0$. Choose sites by Lemma~\ref{res:C.2}, or by Lemma~\ref{res:C.1} with
+common depot, and complete both slots in fixed orientations. At the calibrated exit choose the
+orientations on the actual table in $C$ units. A witness and the reference buyer give range at least
+$\eta$, so the designated losses are at least $\eta/(1000k^2)$. Reorientation changes entries by $O(mq)c_i$.
+The comparable-stock calculation in Section~\ref{sec:F.5}, here with $E=\varnothing$, bounds the subsidies for the
+optimizing matching on this orientation.
+
+For fine stock, fix the special hosts and slots, then apply Lemma~\ref{res:C.3} to all buyers. A failed
+calibration keeps $C$ in both layouts and follows the lemma's verified exits. If calibration passes,
+put $H_Z=v_r(Z)$. Only the first layout needs to exhibit a batch in the model. A face is one movable
+stock arm. Its debit mark is a prefix of the working slot worth the face's cap less the incoming
+reader's value for that face. Before choosing the sites, give every public face its own mark on
+$W_1$ for the site-independent debit cap $F+\delta_{\rm raw}$. For each far pair (a late outlier and its near-stock
+mate) there is a reader for whom the interval between its two debit marks has value at least $qc_i$.
+Put $u=q/N^6$. If the reference values the interval below $uH_Z$, Section~\ref{sec:A.3}'s low-window test
+yields a pair on distinct intact hosts differing by at least $qc_i/8$. Save this signed discrepancy for
+the anchor test of Section~\ref{sec:F.5} and finish both slots at fixed placements. If it sets the anchor, the
+funded exchange below uses these arms. Otherwise that nominal pair has model score range at
+least $uH_Z$, since its two scores coincide in the reference row.
+
+When this low-window check passes for all pairs, use Lemma~\ref{res:C.2} on the nominal scores of
+$W_1$, or Lemma~\ref{res:C.1} with a common depot. The latter's mate score is constant, since buyers sharing
+an incoming measure reuse their debit marks. In either case the sites are chosen independently
+of the background. Use them in both layouts, fix the slot counts, and cut and test the large
+bases. Enumerate orientations in the first layout and copy its physical choices to the second. In
+both layouts the shifted entrance matching has shortfall at most $\tau_0 v_r(W_a)$. Each face has passed
+the original-bank test, and a sufficiently small fraction of $F\tau_0/k$ covers each face debit and its
+conversion at either site.
+
+The nominated edges have nominal forcing loss at least $uH_Z/(1000k^2)$ in layout one. Raise
+each of their scores by $\ell=uH_Z/N^4$ before supporting the matching. A matching through a
+nominated edge gains at most $k\ell$, so the original optimum remains optimal. Total subsidies are at
+most $k^3(\tau_0 v_r(W_1)+\ell)$ and fit since $H_Z\le v_r(W_1)$. Completing the slot with those subsidies and
+equal surplus gives the matching an exact modeled favorite in every row, ahead of each nominated
+rival by at least $\ell$. Complete the second slot without score increases.
+
+Use the incoming upper table in each class to test both layouts' ordinary shortfalls and the
+first layout's least marked gap. Put $h=u/(32N^4)$. A marked gap below $hc_i$ calls Section~\ref{sec:A.3}'s
+high-window test with $\lambda=u/N^4$, giving a signed discrepancy at least $hc_i/P$ where $P$ bounds the
+signed-list coefficient. Include the row's old-price error $b_i$ in $\widehat D_i=\max(D_i,b_i)$, where $D_i$ bounds
+the discrepancies detected in the two layouts. The fine-branch funding threshold $t$ compares a
+normalized discrepancy to the cutoff share as above and satisfies $t\ll h/(kP)$. At the calibrated
+outcome \eqref{eq:F.4} gives $\widehat D_i/c_i=O(t)$ for both layouts, so neither window check could have failed.
+Undo the anchor withdrawal and the boundary shifts. Use the first layout even if the rebalancing
+was tested on the second, since both have the same intact $C$, no promised fees and no held
+cake. Each marked edge has actual gap at least $h-O(t)$ in $C$ units, and the total raw shortfall
+is $O(kPt)<h/4$. A payment on $C$ can pay all marks at threshold $h/2$ with boosting increment
+$h/(2k)$. In a grouped call these wrong-bit edges occur at titles public at the preceding entrance,
+because a private title has constant score under its common incoming measure. If every surviving
+title is monochromatic for a nonconstant bit, its two buyer sets separate the graph.
+
+\paragraph{Returns when a test finds disagreement.}
+Specialize the decision table in Section~\ref{sec:F.5} to $E=\varnothing$.
+If $C=R=\varnothing$, all $\widehat D_i$ vanish and the signed-list bound makes the completed matching a true
+favorite in every entry row. On a failed rebalancing test, $\Delta D_i^*/U_i=1$ in each positive row, so
+Lemma~\ref{res:A.2} gives the two-crop measurement. On successful rebalancing the bank is $C\sqcup R$ and a
+significant held tail is impossible. Its null, share and private-price tests give the stated divisions
+or weighted deletions. For a funded signed signal, \eqref{eq:F.3} gives inverse-polynomial range $g$. Here
+the reference buyer read both source hosts and every title is an eligible target, which permits the
+stronger degree-halving claim below.
+
+\paragraph{Why a funded exchange can halve a degree.}
+Let $z$ be the signed vector in units of the paying
+bank and put $\zeta=g/(100k^2)$. Compute a candidate subgraph by omitting the entry edges of
+baseline forcing loss at least $\zeta$, measured from the maximum matching weight. Keep the entry
+graph and its holdings in force while choosing a payment. Each surviving edge has a matching of
+loss less than $\zeta$ all of whose edges survive. If the successor is disconnected, pay for these deletions
+and divide. Otherwise along a path between two buyers whose $z$-values differ by $g$, some title $j$
+has two surviving readers at least $g/k$ apart. Choose $y=z$ or $-z$ so the higher reader exceeds at
+least half the original readers of $j$ by $g/(2k)$. In a witnessing matching $M_0$ of this higher reader at
+$j$, let $l$ be the title of a globally lowest $y$-reader. Then $l\ne j$. For competing matchings the signed
+exchange at $j,l$ has a bonus at $j$ and the opposite bonus at $l$. Placing the globally lowest reader at
+$l$ gives $M_0$ the best possible mate term there. Thus the mate term cannot offset the high reader's
+advantage at $j$ (the matching-weight formula \eqref{eq:3.3.1}). Install the exchange by Section~\ref{sec:C.3}. The
+whole-host error between matchings is $o(g/k)$ by the bound following \eqref{eq:F.3}, since $q/t\ll k^{-3}$ for
+comparable stock and $\eta/t\ll k^{-3}$ for fine stock. As $M_0$ started within $\zeta$ of the optimum, each
+indicated low reader now has forcing loss above $\zeta$ at $j$. Its affordable payment therefore halves $j$'s
+degree or supplies a fresh measurement on the saved account. In an enclosed call buyers sharing
+an incoming measure also share their value for these two physical arms and for the paying bank.
+The mixed title $j$ must consequently have been public at the preceding entrance.
+
+Section~\ref{sec:F.5}'s shortfall bounds now have zero inherited error and the crop density is at least
+$\theta/2$. Lemma~\ref{res:A.3} gives the next tail tolerance. If the tail must lie in one of $J$ runs, a largest run
+in the reference measure has share at least $1/J$. Choosing the tail as in Section~\ref{sec:G.4} preserves an
+inverse-polynomial measurement on failed payment, since $J$ is polynomial.
+
+\paragraph{Cost of the last scale.}
+Only the chosen signed pair needs a global reading. There are $O(km)$
+public face marks and readings, and $O(k(m+1)+k\log N)$ terms and window probes in the
+selected signed tests. At a genuine entrance home, depot, shell, quota and individual old-price
+readings cost $O(|G|+km)$ because $k\deg(d_{\rm dep})\le|G|$ for the minimum-degree depot. At an
+enclosed entrance private titles need one incoming reading each. If $e_{\rm pub}$ counts public incidences,
+Appendix~\ref{sec:D} costs $O(e_{\rm pub}+k(d_H+1))$. A genuine rebalancing tests the local audiences and the
+minimum-degree depot for $O(|G|+k\deg(d_{\rm dep}))$ readings. Order the common-reader quotas by
+the inherited blocks. Appendix~\ref{sec:H} counts their enclosing readings. This terminal launch pays for
+its cuts, including later readings of individually visible grants. A new boundary of a quota recut
+is paid by the enclosing launch that makes it. Neither numerical completion creates a further
+trial-tree level.
+\end{proof}

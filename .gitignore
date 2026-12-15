@@ -1,3 +1,21 @@
+# Local Lean dependencies, object files and caches
+.lake/
+*.olean
+*.ilean
+
+# Compile either paper from its latex directory with -outdir=build.
+**/latex/build/
+**/latex/*.pdf
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
 .DS_Store
-**/.lake/
-latex/build/

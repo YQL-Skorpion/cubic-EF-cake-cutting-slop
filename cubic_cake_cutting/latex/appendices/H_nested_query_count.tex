@@ -1,0 +1,168 @@
+\section{Counting queries across nested trials}\label{sec:H}
+
+An enclosing trial can reuse a child's reading only when both use the same measure for that piece.
+We charge the child's cuts and all required ancestor readings to the launch that created them. The
+bound is the local query cost in Lemma~\ref{res:3.4.1} and applies also to discarded trials.
+
+Fix a launch at depth $j$. A \emph{receipt} identifies an actual grant and the measure in which its value
+has been recorded. The audience at a title consists of the incoming measures of buyers with an
+open edge to it. We charge a new grant or boundary to the launch that creates it and include
+every reading it will require in enclosing trials. Our target is $O(B_jA_{j-1})$, where $A_{j-1}=K^2/T_{j-1}$ is
+the incidence budget and $B_j=B_0(j+2)^r$ allows a polynomial in depth.
+
+At a genuine entrance the entire open graph has $O(A_{j-1})$ incidences. At an enclosed launch,
+the titles that were public in the preceding entry partition have total degree $O(A_{j-1})$. Light titles
+and heavy titles in unretained components contribute $O(Kd_{j-1})$ of these incidences. On a title
+already private to a class, one reading in that class's common measure suffices for a common
+grant. The private table needs $O(K(d_j+1))$ entries and row or column remainders, with $d_H$ at
+the bottom. Appendix~\ref{sec:D} reads each on its payer in the two required measures. Each old offset
+contributes at most five chart intervals to a selected comparison. Together with the direct public
+prices, these charges fit $O(A_{j-1})$ at the launch. An ancestor uses its own old-price marks and the
+descendant's physical grants, so intermediate numerical conversions do not multiply the charge.
+
+\subsection{Which grants remain visible to a parent?}\label{sec:H.1}
+
+Use $a$ to index the cutoff $d_a$ at the dense entrance that creates a partition, even when the partition
+is read by the child one level deeper. Group private titles into blocks by their modeled reader.
+An elementary graph with $k>1$ has no degree-one title, since its sole neighbor would have
+to take it in every perfect matching. Thus a private title needs a nonsingleton class.
+By Section~\ref{sec:3.3} each such class at a dense trial comes from a retained component, which
+contains at least $d_a$ buyers. There are at most $K/d_a$ such blocks, and the last
+level needs just one. There is also one public block. Order grants by their deepest
+block, and then by each enclosing block. The intersections of all these partitions comprise at most
+$$
+    B_*=\prod_{a=1}^H(2+cK/d_a),\qquad \log B_*=O\bigl(H(1+\log T_H)\bigr)
+$$
+blocks, for an absolute counting constant $c$. For the payment shell rotate the order so that the
+depot is first. This splits at most one contiguous block of the joint partition.
+
+Use this order on each pass that gives ordinary grants to the titles. When Section~\ref{sec:F.1} pools a
+class's grants from several passes, take the contributing portions of each pass in their recorded
+order and concatenate the passes. Cut consecutive quotas in this pool, ordering their labels by the
+remaining enclosing partitions, deepest first. Process the pools in class order so that each tuple of
+the current class and its enclosing blocks occurs consecutively in the full pass. There is at most
+one new cut per label, hence at most $k$ in all, also for a slot completed in one modeled measure.
+Charge a new quota end to the launch doing the recut. A private title's old grant has now been
+replaced by its quota.
+
+To count the old ends that can require another reading, follow one generating pass through
+these recuts. Within an uninterrupted portion of a private block, joining consecutive grants erases
+their common end. If a quota cuts there, its endpoint is charged as a quota end. Inside the
+public part of a pass, an ordinary grant keeps its title and is read by that title's audience. At a
+break between portions, the quota that spans the break may require the values up to its two ends.
+Consecutive quotas cross a given break at most once per layout. An earlier break keeps its charge
+at the pass that introduced it. Concatenating portions from different passes uses their existing
+ends. A new change of block occurs at most $O(B_*)$ times per pass because in the specified order
+each tuple of block names occurs consecutively, including within each class when the remaining
+partitions order its quotas. The same classification therefore applies at the next enclosing recut.
+Record the physical endpoints of block transitions and special pieces in every required row, using
+prefix evaluations on the original cake. Consecutive quotas then reuse those evaluations when
+they cross a break. At an inherited chart join use the recorded component values in the required
+measure, as in Section~\ref{sec:3.1}. Public faces, promotions and special moves introduce $O(m_{j-1})$ further
+ends. Even reading all block changes and special ends in all $k$ measures costs $O(k(m_{j-1}+B_*))$
+per ancestor for the bounded number of passes of this launch. Descendants' passes have their
+own charges. A one-piece installation uses a bounded number of swaps at home or at the depot
+and just one selected destination. The rejected numerical placements need no physical queries.
+
+In both restoration cases of Section~\ref{sec:G.3}, the launch finishes its working-slot recut before settling
+the reserve $C$. Settlement at depth $a$ adds one ordered pass, at most $k$ new quota ends and one
+check on the frozen entrance graph, including tentatively deleted edges. A failure adds at most
+one selected grant to be read in all rows. Charge these operations to the stopping launch at depth
+$a$ by the same pass count. Old chart boundaries keep their original charges. The new reserve
+grants enter the parent's working-slot pools when that parent stops. An ordinary settlement
+grant that remains individually visible after that stop must therefore have been public at the
+depth-$(a-1)$ entrance.
+
+A level-$j$ layout may also contain $m$ front packets. Their cuts are disjoint and create $O(m)$
+ends, with at most $k$ readings per end per enclosing level. Keep every awarded packet as a public
+receipt. The remaining reserve $C$ can have $m$ extra holes. Consecutive settlement grants still cross
+each seam at most once. A bank retaining these holes is a stopped division account and can travel
+only outward for verification. A continuing tail consists of the original payment's final run or
+the child's continuing tail after settlement. Thus the packet boundaries cost $O(km)$ readings and
+signed-list terms per enclosing level, charged at creation. Later continuations use the recorded
+fixed scores. The holes introduce no additional density values in the held chart.
+
+\subsection{How large can the older audiences be?}\label{sec:H.2}
+
+It remains to count ordinary grants that still require individual readings. Consider an enclosed
+level-$j$ launch. On a title private in the preceding partition, the local check needs only that class's
+common incoming measure. When the level-$(j-1)$ trial stops, it pools the ordinary working-slot
+grant before checking in its own incoming measures. Its new quota belongs to that recut. The
+ordinary grants of the level-$j$ launch still visible beyond this point thus have titles in the public
+part of the level-$(j-1)$ partition. Public packets and other special ends retain their separate
+all-row charge from Section~\ref{sec:H.1}.
+
+Let $S$ be this set of visible titles and $G_a$ the frozen entrance graph of an
+enclosing launch at depth $a$. At the preceding entrance the degree sum on $S$
+is $O(A_{j-1})$. Compare two consecutive entrances on this branch. A parent
+launches a child only while fewer than $A_H$ edges have disappeared from its
+own entrance graph. This bound applies at the start of each child, even if that
+child eventually returns a much larger deletion. Each lost edge contributes to the
+degree of at most one title in $S$. Summing over the consecutive entrances gives
+$$
+    \sum_{l\in S}\deg_{G_a}(l)\le\sum_{l\in S}\deg_{G_{j-1}}(l)+(j-a)A_H=O((j+1)A_{j-1}).
+$$
+Each ordinary pass
+creates a bounded number of grants or new quota ends per title. Base grants, home backups, shell
+grants, private recuts and reserve settlements use a bounded number of such passes per layout. A
+stored reading serves all comparisons using the same grant in the same measure. Summing the
+degree bound over at most $j$ levels therefore costs $O((j+1)^2A_{j-1})$ for these ordinary readings.
+
+Moving a shell boundary adds only its two neighboring titles' audiences. After success there
+is still one consecutive shell grant per label in the same order. An internal boundary in a pooled
+block disappears when the block is recut. Only $O(B_*)$ transitions can remain at block ends.
+After failure at most one selected prefix needs additional public readings. These facts allow any
+available flat depot in a trial and a minimum-degree depot at a genuine entrance for the local
+backup tests. The boundedly many selected tests, including rejected tests of the same payment,
+reuse the actual readings on each receipt.
+
+There are at most $j$ local or enclosing audiences and a bounded number of layouts per audience.
+This gives the polynomial-in-$(j+2)$ multiplier for ordinary grants, shifted boundaries, prices
+and the $km_{j-1}$ term. Count separately the distinct values of the refund vector $(g_l)_l$ and the runs
+on which they occur. The zero vector covers all cake without refunds. A failed rebalancing
+in Section~\ref{sec:F.5} can add one further vector. The two refund rates of Lemma~\ref{res:A.2} are constant
+throughout $C\sqcup R\sqcup Q_b$, disjoint from the inherited $E$. The vector on $E$ is unchanged. Only one
+stopped account travels upward at each level, and a continuation carries no refunds. There are
+consequently $O(H+1)$ distinct vectors, each also determining the density $r=1-\sum_l g_l$.
+
+A carried statistic keeps its values on exactly the same $E$ after settlement in Section~\ref{sec:G.3}. A
+fresh statistic replaces the previous one. It is determined by $r$ and a bounded number of recorded
+indicators, including when Lemma~\ref{res:F.2} converts a failed grant reading to effective units. Hence
+the refund vector and the current statistic together take only $O(H+1)$ values. A given value can
+occur on many runs. Section~\ref{sec:H.1} charges their new ends separately. At an inherited physical join
+where the rate and indicator continue, the stored component values suffice to cross the join.
+
+The signed comparisons of Section~\ref{sec:F.5} use a bounded number of selected lists of each kind per
+incoming reader and layout. Express a disconnected quota as runs in the working chart of that
+comparison. Its first run is charged to its title. Each additional run comes from a join of source
+passes, a change of block, a gap left by a named piece, or an inherited break. Charge that run at
+the corresponding break as in Section~\ref{sec:H.1}. Disjoint quotas cross a given break at most once in a
+pass, so even if every reader selects its quota, the break accounts for $O(k)$ terms per enclosing
+level and layout.
+
+In Lemma~\ref{res:F.1} the part of the query cost linear in the list length consists of aligning the two
+lists at their joins. On the common axis of reference values, each join is the end of a listed term.
+Charge the cut and evaluation on the other list to the term that supplied this join, as in Lemma~\ref{res:A.4}.
+Charge an ordinary grant term to its generating pass at the incident title, and a held-run
+end to the pass where membership in the held chart, the rate, or the selected indicator changes.
+Integer copies of a held run occur with bounded multiplicity. The remaining bisections cost
+$O(1+\log(1/\xi))$ per distinct region and selected comparison. The precision schedule of Section~\ref{sec:G.4}
+makes this logarithmic in $K$. The cuts used only to test a comparison stay local. Each selected
+witness interval that travels outward has only two new chart extremes. Physical joins inside it use
+the stored component readings.
+
+The additive cost of scalar searches and all-row block changes, including enclosing readings,
+is bounded by
+$$
+    KB_*(H+1)^{O(1)}(1+\log K)^{O(1)}=K^{1+o(1)}
+$$
+per launch. This fits even the smallest incidence budget $A_H=\Omega(K^2/\log^5(2K))$. Together with
+the ordinary charges this proves the stated local query bound.
+
+Finally, this accounting also supplies the size assumption used for signed lists in Lemma~\ref{res:F.1}
+and for logical atoms in Section~\ref{sec:B.1}. The limit on child calls in Section~\ref{sec:3.2(a)} and the level-by-level
+count in Section~\ref{sec:3.4(b)} bound the number of launches before using either size assumption. Each
+launch contributes $O(k^2)$ ordinary ends or terms before run and search factors. Restriction inherits
+the old seams and needs a new logical atom only at a change of rate or of a selected indicator.
+Multiplying the launch count by the common-refinement and scalar-search bounds gives $k^{2+o(1)}$
+terms and atoms. A fixed polynomial exponent therefore suffices in both earlier applications.

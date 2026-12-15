@@ -1,0 +1,195 @@
+\section{Passing a verified outcome to the enclosing trial}\label{sec:G}
+
+The parent must use a verified child comparison or measurement at the accuracy required on
+its own bank. A deep slot may be tiny in original-cake units. We bound every error relative to
+the unspent cake on which the parent must act, after allowing for refunds. Throughout, $K$ is the
+phase entrance size, $K/2<k\le K$ is the present population and $N=1000k$.
+
+\subsection{Preparing the fixed table at entry}\label{sec:G.1}
+
+The protocol's initial rules handle singletons, null rows and bounded populations. Section~\ref{sec:B.4}
+realizes any prescribed division. Whenever a working slot is opened, Section~\ref{sec:F.2} shifts every
+large base and its cap by $p_l^0-P^0/k$, where the subsidies support the optimal matching $M$ of the
+normalized fixed table $A$. This prevents its old shortfall $\tau_0=N^{-T}$ from being amplified by the
+change to units of the working slot. Its reference value is $F=N^{-3}$, and the entrance test compares
+each incoming value with $F$. The shifts sum to zero. By Section~\ref{sec:A.1}, $P^0\le k^3\tau_0$, so no base target
+falls by more than $k^2\tau_0$ and all remain positive. The adjusted old score $A_{il}+p_l^0$ is maximal at $M(i)$.
+A private price fit absorbs its known column shift into the column term. Test each cut against the
+shifted target and allow total new base, face, withdrawal and conversion error well below $F\tau_0$. A
+failed entrance test returns its discrepancy on the original bank.
+
+\subsection{The error allowed at each depth}\label{sec:G.2}
+
+A general return at depth $j$ may have row shortfall $a_j/k$ in effective-bank units, where
+$$
+    a_j=8^{-j}N^{-A}, \qquad 1\le j\le H+1.
+$$
+Choose the absolute constant $A$ large enough for the support test. Since $H+1=O(1+\log\log K)$,
+every $a_j$ exceeds $N^{-(A+1)}$ above the size cutoff. Choose $T>A+10$ large enough for the other
+absolute entrance requirements. The sparse bottom tests each unspent row at tolerance $a_{H+1}/k$. A
+continuing payment can meet both $a_j/k$ and $\tau_0$.
+
+A continuation will start another trial. It needs tighter control than a division, so set $\varepsilon_g=
+\tau_0/(100k)$ and $u_j=(H+2-j)\varepsilon_g$. Require a local payment to meet $\varepsilon_g$. We prove below that a
+list lifted from one level to the next adds at most $\varepsilon_g$ to its shortfall. Its shortfall at depth $j$ is
+therefore at most $u_j<\tau_0$, since $H+1<k$ above the cutoff. A graph division, including one at a
+non-elementary entrance, needs only $a_j/k$.
+
+To see how much room there is for new error, write $s_i$ for reader $i$'s effective value of the
+inherited tail. Its old shortfall is at most $\beta s_i$ with $\beta\le a_{j+1}/k$. Write $r_*=\theta/4$ for the lower bound
+on the unspent density, proved in Section~\ref{sec:G.4}. On any unspent account of effective value $U_i\ge s_i$,
+this costs at most $a_jU_i/(8k)$. We can spend fixed small fractions of the remaining allowance on
+transfers and settlement. On graph returns we enforce the tighter continuation budget as well. On
+an effectively null row all these component errors and the covered discrepancy are zero, so the
+assigned title remains an exact favorite.
+
+\subsection{Paying out the parent reserve}\label{sec:G.3}
+
+Section~\ref{sec:F.5} identifies two cases in which the parent can keep the child's outcome. On successful
+rebalancing with a significant held tail, undo the anchor withdrawal and its rebalancing. On a
+failed rebalancing test with small crop shares, undo the two recent crops and their host moves. In
+either case the physical bank is now $B_0=E\sqcup C$. Here $E$ is the child's held tail with its original
+refunds, and $C$ is the remaining reserve of the chosen layout. Any awarded front packets already
+belong to their titles. Put $E_i=v_i(E)$ and $c_i^C=v_i(C)$.
+
+Check Section~\ref{sec:F.1}'s private recuts and individual public grants, with the neutral-front receipts
+and back allowances of Section~\ref{sec:F.4}, on the full entrance graph. We estimate the error on this
+restored table in each case.
+\begin{itemize}
+\item On a successful significant return, before restoration we had $E_i\ge e_*(E_i+c_i^C+R_i)$, where
+$R_i=v_i(R)$ is the value of the anchor. Write $P_{\mathrm{list}}$ for the signed-list coefficient and $\widehat D_i$ for the
+demand recorded in Section~\ref{sec:F.5}. The funding inequality \eqref{eq:F.2} gives $P_{\mathrm{list}}\widehat D_i/E_i\le P_{\mathrm{list}}/(K_{\mathrm{tax}}e_*)$,
+and $c_i^C/E_i\le 1/e_*$. Undoing the rebalancing removes its $O(k\theta)(c_i^C+R_i)$ error too. The
+remaining relative transfer error in $E_i$ units is at most
+$$
+  \nu+\frac{P_{\mathrm{list}}}{K_{\mathrm{tax}}e_*}+\frac{2ke_{\mathrm{back}}}{e_*}.
+$$
+\item On a failed rebalancing test with small crop shares, let $c_i^{\mathrm{src}}$ be the value of the available
+reserve in the source layout and $Q_b$ the failed bite. In the notation of Section~\ref{sec:F.5}, $D_i^*=
+c_i^{\mathrm{src}}+R_i+v_i(Q_b)$ and $\Delta$ is the fraction left on the two-crop bank after refunds. That test
+gives $D_i^*\le 2d_*s_i/\Delta$ and $\Delta\ge\theta/2$. The anchor mark, made before the failed transfer, ensures
+$\widehat D_i\le R_i/K_{\mathrm{tax}}$. Both possible reserves are between half and all of the original reserve in
+the packet case, and coincide otherwise. Hence $c_i^C\le 2c_i^{\mathrm{src}}\le 2D_i^*$. The error $O(e_0)c_i^C$
+from restoring the host, the neutral-back allowance and the transfer error are consequently
+controlled in units of $s_i$, since $s_i\ge r_* E_i$, by the density floor.
+\end{itemize}
+In both cases the shortfall on $B_0$, measured against $s_i$, is at most $a_{j+1}/k$ plus a small fixed fraction
+of $a_j/k$. For a graph record $s_i=E_i$. Section~\ref{sec:G.4} chooses the tolerances so that all new errors
+including settlement cost at most $\varepsilon_g E_i$ on such a record. The null test in Section~\ref{sec:F.5} precedes
+restoration. In a positive row of the significant case, $E_i\ge e_* B_i>0$, so $s_i\ge r_* E_i>0$. In the case of
+a failed rebalancing test with small crops, $s_i=U_i-\Delta D_i^*>(1-d_*)U_i>0$. Conversely, if $s_i=0$,
+the first bound forces $B_i=0$ in the significant case, and the small-crop bound forces $D_i^*=0$ in
+the case of a failed rebalancing test. Thus $R_i=\widehat D_i=0$ in either case. Once the actual nulls are
+handled, every supplying incoming reader is positive on $E$, so the child can have supplied neither
+an empty completion chart nor a modeled null certificate.
+
+Now settle $C$. Choose a positive incoming reader on $C$ and cut $k$ consecutive grants $L_l$ of equal
+value to her, in the grant order used for the recut. If all incoming rows are null on $C$, assign that
+physical set arbitrarily. At every incidence $il$ of the level-$j$ entrance graph test
+$$
+    \bigl|v_i(L_l)-c_i^C/k\bigr|\le\delta v_i(B_0).
+$$
+Use the stored $E,C$ totals and the public holdings, and read the new grant endpoints at the
+corresponding titles. Readers using one incoming measure share its reading. Include every rival
+tentatively removed. A failed grant can be read on every incoming row after it is selected.
+
+If a grant fails, retain the account from before payment. On that bank the statistic $(1+\mathbf{1}_{L_l}-
+\mathbf{1}_C/k)/2$ has mean $1/2$ for the reference and differs by more than $\delta/2$ for the failing reader. The
+former is positive on $B_0$ and a null reader cannot fail. Lemma~\ref{res:F.2} converts this physical range into
+an effective range, losing at most the factor $2/r_*$. Return this statistic, the two readers and their
+converted means on the saved effective bank to the enclosing call.
+
+If every grant passes, equal nominal shares cancel in a comparison and the physical error per
+row is at most $2\delta v_i(B_0)$. In the significant case $v_i(B_0)/s_i\le (1+1/e_*)/r_*$. In the failed small-crop
+case it is at most $1/r_*+4d_*/\Delta$. Choose $\delta$ to fit both $a_j/k$ and the graph budget $\varepsilon_g$ after these
+conversions. The unspent chart is now exactly $E$, with its original refunds and density. For a
+measured return keep the same statistic $Q$. For each of its two witness rows, use the incoming
+reader who supplied that row's modeled valuation on the working slot. The effective mean on $E$ is
+a quotient of two integrals in that valuation, so its working-slot normalization cancels. These two
+incoming readers therefore have the original distinct means. The entry graph is retained. For a
+graph return $E$ has no refunds. A child continuation of shortfall at most $u_{j+1}$ now has true shortfall
+at most $u_{j+1}+\varepsilon_g=u_j$. For either a continuation or a graph division, write $\gamma_j=12+j/(H+2)$
+for the required margin in units of the remaining tail $E_i$. The incoming witness margin in these
+units is at least $\gamma_{j+1}-a_{j+1}/k-\varepsilon_g\ge\gamma_j$, since the loss is less than $1/(H+2)$. Return the matching,
+tail and ordered list. Leave unwitnessed comparisons for the component division.
+
+\paragraph{Which endpoints have to be read?}
+Restoration adjoins a bounded number of slot restrictions to
+$E$. Their chart seams and all front-packet endpoints already carry the readings of Appendix~\ref{sec:A}.
+A failed boundary shift can expose two new extremes, including a shell-grant end. Read these
+once in the required rows. During settlement successive grants cross an old seam at most once.
+Locating a cut by the stored component sums costs at most two new extreme readings per chart
+interval. Only the selected failed grant needs additional public readings. Section~\ref{sec:H.1} charges
+these boundaries and the reserve grants through the parent's stop.
+
+\subsection{One choice of precision for all depths}\label{sec:G.4}
+
+We choose absolute precision exponents that apply at every depth. First fix the combinatorial
+bounds on the trial tree, grant order and signed lists. Section~\ref{sec:3.4} and Appendix~\ref{sec:H} bound the
+number of descendants, runs per slot and scalar searches by $\exp(O((H+1)(1+\log\log(2K))))=
+K^{o(1)}$. A seam creates a new term only where a rate changes, and an old offset uses at most five
+intervals. Hence the coefficient $P_{\mathrm{list}}$ in \eqref{eq:F.1} is bounded by $N^{C_P}$ for an absolute constant $C_P$. A
+scalar search adds $O(\log(1/\nu))=O(\log N)$ terms for each fixed inverse-power tolerance below.
+Absorb its constant by choosing the absolute population cutoff after both $C_P$ and the precision
+power below are fixed.
+
+Put $x=N^{-L}$. Choose the absolute integer $L$ after fixing $C_P$, the list and installation exponents
+$C_2,C_6$, and the exponents in $F,\tau_k,\tau_0$ and the lower bound on $a_j$. An extra power of $x$ can then
+absorb each of these fixed polynomial factors. The table specifies each precision quantity as a
+power of $x$, for example $\theta=x$, $\nu=x^2$ and $d_*=x^3$.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Use & Quantities & Exponents of $x$\\
+\midrule
+Restoring a return & $\theta,\nu,d_*$ & $1,2,3$\\
+Comparable or fixed placement & $e_{*,C},K_{\mathrm{tax},C}^{-1},t_C,q$ & $1,4,5,6$\\
+Neutral fine stock & $e_{*,N},e_{\mathrm{back}}=e_{\mathrm{out}},e_{\mathrm{in}}$ & $7,9,10$\\
+Nonneutral fine stock & $u_D,e_{*,D}$ & $11,12$\\
+All fine trials & $K_{\mathrm{tax},F}^{-1},t_F$ & $15,16$\\
+Stock and return tests & $\eta,\omega,\delta_{\mathrm{raw}},\delta$ & $17,44,100,200$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the last-scale fine calibration use $e_{*,T}=e_{*,C}$ with the fine multiplier and trigger $K_{\mathrm{tax},F},t_F$.
+The small-tail and funded tests use these quantities in their respective branches. To verify the
+density floor $r_*=\theta/4$, observe that a new region has density one or at least $\theta/2$ by Lemma~\ref{res:A.2}.
+An inherited region keeps its old density, so the floor holds at every depth. Both restoration ratios
+$\nu/r_*$ and $d_*/(\theta r_*)$ contain an extra power of $x$. Even after summing errors they fit the smaller of
+$a_j/k$ and $\varepsilon_g$.
+
+For the rebalancing we need $K_{\mathrm{tax}}^{-1}\ll e_*r_*\theta$ after fixed polynomial factors. The exponent
+required on the right is at most $3$ for comparable placements and $14$ for fine placements. Each
+trigger $t$ is smaller by an extra power than both $K_{\mathrm{tax}}^{-1}$ and $e_*$. In the comparable case $q/t_C=x$
+absorbs $N^{C_6}$ for installation. Section~\ref{sec:A.1} supports the changed physical table after the placement
+is chosen, independently of the magnitude of its forcing loss.
+
+For a neutral placement $\alpha=q/[30(k+1)]$ dominates $e_{*,N}$, and $e_{\mathrm{back}}/(e_{*,N}r_*)$ contains an
+extra power. Section~\ref{sec:E.4} gives the one-piece placement, and the final funding check in Section~\ref{sec:F.5}
+verifies its bank and precision. For a nonneutral angle $u_{\mathrm{fee}}\ge e_{\mathrm{in}}/N^6$ and $h_D=u_{\mathrm{fee}}/N^8$.
+Thus $u_D\ll u_{\mathrm{fee}}$ and $e_{*,D}\ll\min(u_D,h_D,u_{\mathrm{fee}}/N^{C_2})$. The error $kP_{\mathrm{list}}t_F$ fits every fine forcing and
+conversion allowance. At the last scale the calibrated gain $q/(32N^{10})$ also dominates $kP_{\mathrm{list}}t_F$. A
+branch without neutral backs incurs no back error.
+
+Finally $\eta/t_F=x$ pays for installation and $\eta$ is below the one-piece loss thresholds. The
+exponents needed for $e_*t/K_{\mathrm{tax}}$ and $e_*^2$ are at most $43$ and $24$ respectively. Thus $\omega=x^{44}$ meets
+both share tests. The stock diameter is fixed before the branch is known. The raw tolerance fits
+$F\eta/\max K_{\mathrm{tax}}$ and $qF\tau_0$, and the settlement tolerance fits even after division by $e_*r_*$. All these
+powers are independent of depth.
+
+To apply these choices to a payment on a smaller bank, recall that the paying part has inverse-polynomial
+share on the saved account in the witnessing rows. Apply Lemma~\ref{res:F.2} there to the
+failed grant or tail. If the tail must stay on one recorded run, place a largest reference run last
+and take a fixed fraction of the smaller of its mass and the allowed tail size. The polynomial run
+bound preserves inverse-polynomial precision. When a significant child measurement is lifted,
+settlement either preserves its gap exactly or produces a new measurement of this same absolute
+precision. Other exits replace the child's proposal. Thus every measured gap arriving at the root,
+including its density conversion, has absolute inverse-polynomial size. The supporting subsidies
+take at most one quarter of the effective bank, leaving room to carry out the separated division in
+Lemma~\ref{res:A.1}. A range $g$ contains a consecutive gap of at least $g/(k-1)$, giving a margin at least
+$r_*g/[1000k(k-1)]$ in physical units. Null and component divisions use their original fixed inverse
+powers. This proves that the atom, next-entrance and margin exponents required in Section~\ref{sec:B.4}
+are absolute. In particular the rounding in Section~\ref{sec:B.1} needs only $O(1)$ private refinement blocks
+per color.

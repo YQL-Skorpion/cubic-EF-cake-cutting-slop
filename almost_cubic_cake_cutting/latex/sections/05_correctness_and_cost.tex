@@ -1,0 +1,43 @@
+\section{Correctness and total cost}\label{cost}
+Start with one evaluation per buyer. Give zero-total buyers empty shares. If all totals
+are zero, give the whole cake to any buyer. A sole remaining buyer takes her label and
+the bank. In a larger group apply any prescribed division immediately, and otherwise
+run an ordinary stage. An all-null group can finish by giving the bank to one matched
+label. Every other step finishes, divides the buyers into smaller groups or deletes at
+least one edge. Each deletion keeps an open matching and every division gives the
+children the stated entrance bounds. The rounding attempts terminate because their
+budgets double and the designated pairs are disjoint. Thus the execution is finite.
+All grants ultimately belong to labels, all banks are exhausted, and the witness argument
+in Section~\ref{invariant} proves exact envy-freeness.
+
+\paragraph{Stages that keep the population together.}
+Sum $\log Z$ over active groups, keeping the original $n$ and label numbers throughout.
+Each retirement decreases this sum by at least $\log(64/63)$. A division deletes the
+crossing edges and factors the remaining determinant. Dropping terminal groups can
+only decrease the sum, since each determinant is at least one. The initial bound in
+Section~\ref{placement} therefore gives $O(n\log(2n))$ retirements. They use
+$O(n^3\log(2n))$ queries altogether. The work outside rounding in the at most $n-1$
+divisions and at most $n$ terminal calls costs $O(n^3)$.
+
+\paragraph{The cost of dividing a group.}
+Sum the cubed group sizes, counting terminal null buyers as singleton leaves. For a
+division into sizes $k_j$ whose largest positive child has size $k-s$, the decrease is
+$$
+ k^3-\sum_j k_j^3\ \ge\ k^3-k(k-s)^2\ \ge\ k^2s .
+$$
+The decreases sum to at most $n^3$. Success on the first attempt costs
+$O(k^2(s+1)\log(2k))$, covered by the current decrease times $O(\log(2n))$ since $s\ge1$.
+After a restart the geometrically increasing budgets give total cost
+$O(k^2u\log(2k))$ for the final number $u$ of designated pairs. The immediate prescribed
+division of $C$ has more than $3u/8$ buyers on each side and $|C|>k/2$. Its decrease
+is therefore $\Omega(k^2u)$. Each division pays at most for its own first attempt and
+the work of its immediate parent. Summing proves the query bound in Theorem~\ref{main}.
+
+\paragraph{Computation and cut replies.}
+The protocol uses polynomially many chart endpoints and retains readings when cells
+are regrouped. The linear reductions, sign flips, maximum-weight assignments, path
+computations and determinant comparisons all take polynomially many exact operations.
+In particular the determinant matrices have order at most $3n$ and polynomially bounded
+integer entries, so their determinants have polynomial bit length. Every physical test
+uses recorded values and the chart conventions of Section~\ref{invariant}. No step
+requires a particular choice of cut point on a plateau.

@@ -1,0 +1,182 @@
+\section{Rounding a division}\label{division}
+A fractional plan specifies a nonnegative rate for each label on the bank. In a positive row $i$,
+the planned value of an addition at rate $f$ is $\int f\,dv_i$ in bank units. The rates are constant
+on each of $O(k)$ recorded cells, each a union of chart intervals, and leave a constant rate $S\ge\beta>0$ unspent. A matching
+and a grouping of its pairs are given. Each positive buyer has planned shortfall at most
+$\tau_k\beta$ inside her group and advantage at least $4\beta$ over every open outside label.
+Buyers null on this bank already hold actual open favorites. We require at least two
+groups after separating the null buyers, unless all buyers are null and we can finish.
+
+\paragraph{The cost of an unbalanced division.}
+Let $C$ be a largest positive group after this separation and $s=k-|C|$. If $s$ is small,
+the division saves only order $k^2s$ in the sum of cubed populations. Rounding every
+piece accurately for all $k$ buyers could cost much more. We first try making most buyers
+in $C$ share one representative. When this fails repeatedly, it exposes many disjoint
+pairs of buyers who disagree. We use those very pairs to prepare another division inside
+$C$, large enough to pay for the extra work.
+
+\paragraph{Leaving room for the new banks.}
+Freeze the null buyers with their labels in one terminal group. Rematch the positive
+buyers within their respective groups by maximum planned value. The new matching
+loses at most $k\tau_k\beta$ per buyer. Add its supporting credits as constant rates, at most
+$k^2\tau_k\beta$ per label, and add $\beta/(8k)$ to each positive label. These additions cost
+less than $\beta/4$. Each positive buyer now holds a planned favorite in her group.
+Against a null label in her old group her margin is at least $\beta/(8k)-(k+1)\tau_k\beta$.
+Against a label in a different old group it is at least
+$4\beta-(k+k^2)\tau_k\beta-\beta/(8k)$. Hence every outgoing margin in a positive row
+is at least $\beta/(20k)$.
+
+Put $P=L(k+2)$ for a sufficiently large absolute integer $L\ge1000$. With $b_0=5100$
+and a fixed integer $D>4b_0+100$, put
+$$
+ \lambda=P^{-D},\qquad \gamma=\beta/P^3,\qquad
+ \eta=\lambda^{10}\gamma,\qquad \xi=\lambda\eta,\qquad \varepsilon=\lambda^5\eta .
+$$
+Ordinary divisions have $\beta\ge P^{-b_0}$ by Section~\ref{stage}. The divisions prescribed
+below have $S\ge3/4$ and $\beta\ge\lambda^{30}$. In both cases $\varepsilon\ge\lambda^{46}$.
+Give each group bank a constant rate $\gamma$. On a restart also set aside the options
+described below. Divide the remaining balance equally among all labels. These are the
+base grants. The outgoing margins exceed $20\gamma$.
+
+\subsection{What a failed rounding attempt tells us}
+Call the $O(k)$ physical destinations \emph{colors}. Their fractions on each cell sum to one.
+Concatenate the intervals of each initial cell before fixing the chart order. Keep this order
+and all its readings across restarts. We maintain disjoint pairs of positive buyers in $C$.
+The budget $w$ limits the number of pairs.
+
+Consider the free cells, those with two or more positive fractions. While two unpaired
+buyers in $C$ differ by more than $\xi$ in the sum of absolute differences of their values on
+these cells, pair them. Stop the attempt if the count exceeds $w$. Otherwise preserve
+each color's value for every positive buyer outside $C$, every paired buyer and one
+unpaired buyer in $C$ if any remain. Keep also each cell's sum of fractions equal to one.
+
+With $m$ free cells these constraints have rank at most $m+O(k(s+w+1))$. Whenever
+the positive columns are dependent, move the fractions along a dependence until one
+vanishes. The cell equations give both signs in every nonzero direction. At independence,
+each remaining fractional cell uses at least one extra variable beyond its first, so only
+$O(k(s+w+1))$ such cells remain. For any unpaired buyer subtract the preserved
+representative's change from her own. The summed difference test bounds her change
+on each color by $\xi$.
+
+Bisect each remaining fractional cell at a weighted median of the positive buyers'
+half-value marks, weighting a mark by the buyer's value of that cell. At least half the
+weight values the left child at most half as much as the parent, and likewise for the right.
+Thus each child has at most three quarters of the parent's value summed over the buyers.
+Assign zero-mass cells immediately. The children inherit the fractions. Each bisection,
+including readings of its retained endpoint, takes $O(k)$ queries.
+
+Repeat the test, reduction and bisection for $J=O(\log(2k))$ rounds, then assign the
+remaining fractional cells arbitrarily. Each has undergone $J$ bisections along its ancestry.
+Together they are worth at most $O(k^3)(3/4)^J$ summed across buyers. Take $J$ large
+enough to make this at most $\varepsilon/2$ and $L$ large enough that $J\xi\le\eta/2$.
+Every color is accurate to $\eta$ in every positive row and to $\varepsilon$ for buyers paired from
+the start. The attempt costs $O(k^2(s+w+1)\log(2k))$ queries. Pairing uses only recorded
+values.
+
+Start with budget $8(s+1)$ and no options. Success gives outside margins above
+$20\gamma-2\eta$, covering every other bank, and shortfalls at most
+$2\eta\le\tau_k(\gamma-\eta)$ inside each positive group. Otherwise we have $u>8(s+1)$
+pairs, so $|C|\ge 2u$ and $|C|>k/2$. Keep the pairs and restart on the same bank with
+budget $2u$. At every restart the pairs present at its start are called \emph{designated}.
+The starting count at least doubles between restarts.
+
+\paragraph{One statistic for all the disagreements.}
+At a restart there are $m=O(k^2 J)$ recorded cells, since the budgets grow geometrically.
+For designated pair $\ell$ let $d_\ell$ be its vector of differences on the current cells.
+Refining the cells cannot decrease its $\ell_1$ norm, which exceeds $\xi$. Normalize
+$z_\ell=d_\ell/\|d_\ell\|_1$. We want a single direction that has a substantial projection
+on every $z_\ell$. Choose signs $\sigma_\ell$ and put $Z=\sum_\ell\sigma_\ell z_\ell$.
+Flip a sign whenever $\sigma_\ell\langle Z,z_\ell\rangle<1/(2m)$. Each flip increases
+$\|Z\|_2^2$ by at least $2/m$ because $\|z_\ell\|_2^2\ge1/m$. The squared norm is at most
+$u^2$, so this takes polynomially many operations. Use the coordinates of $Z/u$ as a
+step function $Q$ on the cells. With $q_i=\int Q\,dv_i$ in normalized units, we have
+$$
+ |Q|\le1,\qquad |q_i-q_j|\ge \xi/(2mu)
+ \quad\text{for every designated pair }(i,j).
+$$
+
+\subsection{Using the median to prepare a second division}
+The statistic $Q$ gives us a way to make two families of pieces, $X$ and $Y$. Buyers with
+high $q_i$ prefer $X$ and those with low $q_i$ prefer $Y$. If we make $p$ copies of each for
+the $p$ positive buyers, everyone can take a favorite, whatever the demand. What should
+we do with the other $p$ pieces?
+
+Giving everyone one of each cancels the very difference we want to exploit. Equal supply
+requires only that the number of $XX$ bundles equal the number of $YY$ bundles. We can
+give two copies of the preferred family to buyers far from the middle and let buyers
+near the middle absorb the imbalance. This is why we center the rates at the median of
+\emph{all} positive buyers, including those outside $C$.
+
+\paragraph{Make the pieces before setting the price.}
+Let $q_0$ be the score at rank $\lceil p/2\rceil$ in increasing order. Round $p$ copies of each
+of the rates $\lambda(1+(Q-q_0)/4)$ and $\lambda(1-(Q-q_0)/4)$, respectively, along with
+the bases and banks. The two rates lie between $\lambda/2$ and $3\lambda/2$. The options
+together use the constant rate $2p\lambda<S/4$. On an overrun restart with all pairs found
+so far. Consider a successful attempt and put $g=\lambda^3\eta$. For each designated pair,
+$$
+  \frac{\lambda}{2}|q_i-q_j|-4\varepsilon
+  \ \ge\ \frac{\lambda^2\eta}{4mu}-4\varepsilon\ >\ pg ,
+$$
+since $m=O(k^2J)$, $u,p\le k$ and $\lambda$ is sufficiently small.
+
+Separately match each family to the $p$ buyers by maximum weight, using subtractive
+supporting prices of minimum zero. Each price is at most $2\eta$ by comparison with a
+free copy. A buyer's best net value in a family lies between the smallest and largest raw
+values in her row. Thus her premium $d_i$, best net value in $X$ minus best net value in $Y$,
+satisfies
+$$
+ \left|d_i-\tfrac{\lambda}{2}(q_i-q_0)\right|\le 2\eta,
+ \qquad \text{with }2\varepsilon\text{ in place of }2\eta\text{ for designated buyers.}
+$$
+The premium at rank $\lceil p/2\rceil$ is within $2\eta$ of zero, since perturbing each entry
+by at most $2\eta$ moves each order statistic by at most $2\eta$. In sorted premium order
+take the maximal block containing this rank with all successive gaps at most $g$. Its width
+is less than $pg$, so its premiums have magnitude at most $3\eta$ and it contains at most
+one member of each designated pair.
+
+\paragraph{The first piece sets the division.}
+Let $a$ buyers lie above the block and $b$ below. Then $a,b\le p/2$ and $a+b\ge u$.
+Choose the gap on the side with more buyers. For $a\ge b$, add
+$c=\max_{\rm block} d_i+g/2$ to every $X$ price. The $a$ buyers above the block take their
+assigned $X$ pieces and the rest their assigned $Y$ pieces. For $b>a$, use
+$c=\min_{\rm block}d_i-g/2$, so just the $b$ buyers below the block take $Y$. In either
+case $|c|\le4\eta$, allowing negative adjustments. Every buyer takes a net favorite with
+advantage at least $g/2$ over every piece of the other family. Both sides contain at least
+$\max(a,b)\ge u/2$ buyers, hence at least $u/2-s>3u/8$ in $C$.
+
+\paragraph{The second piece moves with the base.}
+Give a second $X$ to everyone above the block, a second $Y$ to everyone below, and
+the remaining pieces to the block, one each. When $a\ge b$, the unused supplies are
+$p-a\ge a$ of $X$ and $a\ge b$ of $Y$. When $b>a$, they are $b\ge a$ of $X$ and $p-b\ge b$
+of $Y$. At the original prices the family assigned for this second piece loses at most $3\eta$
+in net value, by the block bound and monotonicity outside it. Every raw copy is within
+$2\eta$ of its family's net maximum. The raw shortfall on the second piece is at most $7\eta$.
+
+This shortfall could easily erase the $g/2$ margin. We therefore attach only the second
+pieces to the current base labels and rematch these augmented bases inside each positive
+group. Before rematching they have shortfalls at most $2\eta+7\eta=9\eta$ and outside margins
+at least $20\gamma-9\eta$. A maximum-weight matching has shortfalls and supporting credits at
+most $9k\eta$. Now attach each buyer's first piece to her new label and subtract its adjusted
+price from the credit. The two supports add. The first piece stayed with its buyer, so the
+entire $g/2$ supported margin across families survives.
+
+The adjusted prices have range at most $2\eta+|c|\le6\eta$. Hence the combined credit range
+and the actual within-group shortfalls are at most $R=(9k+6)\eta$. Physical outside margins
+are at least $20\gamma-(9k+15)\eta>18\gamma$, enough to cover any rival bank. Null labels receive
+no options and null buyers see no change. All these calculations use recorded values.
+
+\paragraph{Changing units just once.}
+The two families prescribe the next division of $C$. In $C$ shift the credits to minimum
+zero and divide by $\gamma$ to obtain rates. These spend at most $kR/\gamma<1/4$. With actual
+bank value $z_i=\gamma\pm\eta$, a comparison in child units differs from the supported one by
+at most
+$$
+ R\left|\frac1\gamma-\frac1{z_i}\right|
+ \le\frac{R\eta}{\gamma(\gamma-\eta)}
+ \le 20k^2\lambda^{20}\le\tau_{|C|}\lambda^{15}.
+$$
+The advantage $g/(2z_i)\ge\lambda^{13}/3$ thus leaves at least $4\lambda^{15}$. This gives
+a prescribed plan with parameter $\beta'=\lambda^{15}\ge\lambda_C^{30}$, where $\lambda_C$
+uses $|C|>k/2$ in place of $k$. Apply it immediately. In every positive group the actual
+pre-grant shortfall is at most $R/(\gamma-\eta)\le\tau_k$. A null group's bank may go to
+any of its labels. The children have all their banks intact and can proceed independently.

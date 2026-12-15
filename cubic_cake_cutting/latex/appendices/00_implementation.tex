@@ -1,0 +1,36 @@
+\clearpage
+\appendix
+\makeatletter
+\@removefromreset{theorem}{subsection}
+\renewcommand{\@seccntformat}[1]{\ifcsname heading@#1\endcsname
+  \csname heading@#1\endcsname\else\csname the#1\endcsname\quad\fi}
+\newcommand{\heading@section}{Appendix~\thesection\quad}
+\makeatother
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}}
+\renewcommand{\theHtheorem}{\theHsection.\arabic{theorem}}
+\pdfbookmark[1]{Implementation of the protocol}{implementation}
+\makeatletter
+\@removefromreset{equation}{subsection}
+\makeatother
+\numberwithin{equation}{section}
+
+
+\section*{Implementation of the protocol}
+
+The constructions below use the return guarantee only for strictly deeper calls. At the last depth
+Appendix~\ref{sec:C} completes each working slot directly.
+\begin{itemize}
+\item Appendix~\ref{sec:A} shows how to pay subsidies with cake, turn different readings into a fractional
+division, and cut sets to prescribed values. Appendix~\ref{sec:B} converts a proposed division into
+actual holdings and new banks, and counts the queries.
+
+\item Appendix~\ref{sec:C} builds pairs of test pieces and places them at the last scale. Appendix~\ref{sec:D} handles
+the costs of the old holdings when a group uses one reader. Appendix~\ref{sec:E} chooses where the
+public test pieces will go at a dense scale.
+
+\item Appendix~\ref{sec:F} constructs the two trial layouts and verifies a child's proposal against the
+incoming valuations. Appendix~\ref{sec:G} proves that the parent can pay for the return without
+exhausting its accuracy allowance. Appendix~\ref{sec:H} counts the queries, including readings by
+enclosing trials. Appendix~\ref{sec:I} proves the finite balancing, pricing and rounding facts used in
+A and B.
+\end{itemize}

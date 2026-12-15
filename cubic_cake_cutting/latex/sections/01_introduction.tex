@@ -1,0 +1,35 @@
+\section{Introduction}\label{sec:1}
+How many queries does it take to divide a cake completely so that each buyer weakly prefers her
+own share to every other share? We study this question in the Robertson--Webb model~\cite{ref1}.
+
+The cake is the interval $[0,1]$. Buyer $i$ has a finite, nonnegative, nonatomic measure $V_i$ on the
+cake. An \emph{evaluation query} specifies an interval $[a,b]$ and returns $V_i([a,b])$. A \emph{cut query} specifies a
+left endpoint $a$ and a target $0\le t\le V_i([a,1])$ and returns an endpoint $b\ge a$ such that $V_i([a,b])=t$.
+A protocol must succeed for every legal sequence of replies, including every choice of cut point on
+an interval of zero value. Each query addresses one buyer. Computation from the replies is free.
+
+An allocation consists of pairwise disjoint bundles $X_1,\ldots,X_n$, each a finite union of intervals,
+with $X_i$ assigned to buyer $i$. The allocation is \emph{complete} if the bundles cover the cake, and \emph{envy-free} if
+$V_i(X_i)\ge V_i(X_j)$ for every $i,j$. Endpoints carry no value, so we assign them by a fixed convention.
+
+\begin{theorem}\label{main}
+The optimal worst-case number of deterministic Robertson--Webb queries for a complete,
+exactly envy-free allocation among $n$ buyers is $\Theta(n^3)$.
+\end{theorem}
+
+The lower bound in Section~\ref{sec:2} starts with buyers who value the cake by length.
+The adversary gradually transfers small amounts of value between intervals, keeping some buyers uniform.
+The uniform buyers all receive pieces of maximum length $L$. If the protocol stops too early,
+their queries force $nL-1$ to lie close to a value determined by an earlier grid of query points.
+Envy-freeness also forces $nL-1$ to lie close to a sum of transfers.
+The adversary chooses each transfer to keep any sum ending with it away from the
+values determined by earlier grids.
+
+The upper bound in Section~\ref{sec:3} builds bundles while leaving some cake unallocated.
+If a buyer prefers one bundle to a rival by more than her value for all the unallocated cake,
+she will still prefer it after the rest is allocated. Aziz and Mackenzie use this domination
+principle in their bounded protocol~\cite{ref2}. Our protocol tries proposed allocations to find
+grants that settle many comparisons or differences in valuations that let it divide the buyers
+into smaller groups. Each trial decides whether to continue after checking a child's return.
+A trial that stops early can identify its own progress. Section~\ref{sec:3.5} counts the queries spent
+on trials, grants and divisions. The appendices implement these steps with actual pieces of cake.

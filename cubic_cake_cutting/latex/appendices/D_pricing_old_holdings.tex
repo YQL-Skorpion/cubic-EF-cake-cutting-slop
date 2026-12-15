@@ -1,0 +1,92 @@
+\section{Pricing old holdings when buyers share a reader on new cake}\label{sec:D}
+In an enclosed trial a group of buyers can use one normalized measure on new cake while
+retaining different values for earlier holdings. Querying all their old entries individually at every
+scale would be too costly. We fit the private entries by one number per row and one per title,
+price the resulting deficits on a working slot, and test the error on the actual bank. A fit that is
+inaccurate gives a set of expensive comparisons we can close.
+
+Let $H$ be a class of $h$ buyers with one normalized measure on the current bank. At a title
+private to $H$, every open reader belongs to $H$. A perfect matching implies that there are at most
+$h$ such titles. Let $A_{il}$ be the fixed score in entrance-bank units, including the entrance subsidy
+shift used when cutting the new bases (Section~\ref{sec:G.1}). The true table in this appendix means these
+scores in this invocation, together with grants valued by its incoming readers. The private fit
+is used when translating old scores to the child's working slot. At a genuine entrance, price
+each entry individually. At an enclosed entrance, price public entries individually and keep the
+private entries at titles of degree below $d$ exact, where $d$ is the current degree cutoff. Let $E$ be the
+remaining private incidences of this class, with weight $1/\deg_G(l)$ for incidence $il$ on the entrance
+graph.
+
+Allow a set of exceptions $S\subseteq E$ of total weight at most $1/8$. Minimize $\max_{il\in E\setminus S}|A_{il}-u_i-p_l|$
+over $S$, row terms $u_i$ and title terms $p_l$. Enumerating $S$ and solving linear programs on the
+recorded table attains a minimum $g$, with $g=0$ if there is nothing to fit. Put $b_H=2g$.
+
+\begin{lemma}[What an inaccurate fit can pay for]\label{res:D.1}
+The private scores admit upper bounds with row
+errors at most $b_H$, preserving open row maxima and the prescribed matching entries. Across all classes the
+private representation uses $O(k(d+1))$ entries and parameters. If $b_H>0$, every optimal support of the
+true table, after row and private-title shifts, has a set of edges in $E$ of slack at least $b_H$ in entrance units and
+total weight greater than $1/8$.
+\end{lemma}
+
+\begin{proof}
+Keep exceptions and prescribed matching entries exact. At any remaining fitted entry take
+$\widehat A_{il}=\min\{M_i,u_i+p_l+g\}$, where $M_i$ is the open row maximum. The fit differs from $A_{il}$ by at
+most $g$, so adding $g$ gives an upper bound. Clipping at the row maximum $M_i$ preserves that
+bound and raises no entry by more than $2g$. The row maximum remains $M_i$. Each exception
+weighs at least $1/h$, so the exceptions, matching entries, row terms, and title terms together use
+$O(h)$ numbers. The low-degree private titles require at most $hd$ more entries.
+
+For the payment guarantee, take an optimal support on the full true entry graph before any
+provisional deletion. Every new grant at a private title, including a moved public piece or an
+integrated refund, has one value throughout $H$. The paying bank also has one common value
+$B_H$. Absorbing the row and title shifts, each nonnegative slack on $E$ has the form $x_i+y_l-A_{il}$ in
+entrance units. Suppose edges of slack at least $2g>0$ have weight at most $1/8$. Omit them and
+let $L<2g$ be the largest remaining slack (if none remain the error is zero). Moving the fit $x_i+y_l$
+down by $L/2$ gives absolute error at most $L/2<g$, contradicting minimality. Slack is a lower
+bound on forcing loss. Read off enough qualifying edges to exceed weight $1/8$ from the recorded
+scores, class readings and true support. At most $\lfloor h/8\rfloor+1$ names suffice. In positive paying-bank
+units the loss bound is $b_H/B_H$.
+\end{proof}
+
+\subsection{Representing a deficit by intervals of the working slot}\label{sec:D.1}
+For use in a modeled working slot $W$, we need a physically measurable version of each deficit
+from its row maximum. Write $\mu$ for the incoming reader, $w=\mu(W)>0$, and $\sigma$ for its modeled
+reader. A prefix of $W$ with $\mu$-value $t$ is denoted $P_t$. Clip deficits at $4w$. For a fitted entry the
+clipped deficit is $\min\{4w,\max\{0,a_i-p_l\}\}$, where $a_i=M_i-u_i-g$.
+
+For a public or individually stored entry, or one at either cap, represent the clipped value $x$ by
+whole copies of $W$ and one residual prefix, empty at zero. Otherwise $0<x=a_i-p_l<4w$. Write
+$a_i=m_iw+r_i$ and $p_l=n_lw+s_l$ with integer quotients and remainders in $[0,w)$. Using $\mu$, mark
+each distinct remainder just once on the ordered chart. On the periodic concatenation of copies of
+$W$, the interval from the column mark in copy $n_l$ to the row mark in copy $m_i$ has value $x$. Since
+$0\le m_i-n_l\le 4$, it projects onto at most five intervals counted with multiplicity. Their total value
+in either reader $v$ is
+$$
+  (m_i-n_l)v(W)+v(P_{r_i})-v(P_{s_l}).
+$$
+Taking $v=\sigma$ gives the modeled price.
+
+Compare the incoming and named representative readings on $W$ and each required prefix,
+in their respective intact-entrance-bank units, to tolerance $\delta/6$. Reuse each value throughout the
+reader class. On failure read the discrepant set publicly and use its indicator in Lemma~\ref{res:A.1} on
+the saved near-favorite account. On success the formula bounds price error by $\delta$, also for the
+individually marked entries. This costs $O(1)$ queries per stored number. Reusing identical marks
+recovers the exact incoming deficit and its modeled price on plateaus too.
+
+\subsection{Testing the error before deleting comparisons}\label{sec:D.2}
+Before choosing the stock, test the fit on the recorded entrance table. Set $b_i=b_H$ in class $H$ and
+$b_i=0$ without compression. Let $\delta_{\rm cap}$ be the smaller of the allowed original-unit discrepancies
+across all branches and $F/(200k\max K_{\rm tax})$, where $F$ is the reference value of a stock slot and $K_{\rm tax}$
+the withdrawal multiplier in Section~\ref{sec:F.5}.
+
+If some $b_i>\delta_{\rm cap}$, apply Lemma~\ref{res:D.1} immediately on this invocation's full entrance graph and
+unspent bank. Use the smaller of $b_i$ and an affordable inverse-polynomial forcing threshold. Keep
+the near-favorite entrance matching on the unspent account. The payment in Lemma~\ref{res:A.3} pays the
+edges on success or gives a measured division on failure.
+
+Otherwise proceed to the stock and the mark comparison of Section~\ref{sec:D.1}. After that comparison
+passes, evaluate the compressed and true scores on the same holders, grants and within-class
+quota recuts. The compressed fixed score exceeds the true score by an amount in $[0,b_i]$, so
+any shortfall or guard worsens by at most $b_i$. Carry this demand into Section~\ref{sec:F.5}. The amount
+$K_{\rm tax}b_i\le F/(200k)$ fits on the anchor parent, worth at least $F/2$ by its stock test. If it determines
+the final anchor, select the payable edges from the true support on that bank by Lemma~\ref{res:D.1}.

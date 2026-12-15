@@ -1,0 +1,19 @@
+\begin{theorem}\label{main}
+For $n\ge1$ finite nonnegative nonatomic measures $v_1,\ldots,v_n$ on $[0,1]$, a deterministic
+protocol uses $O(n^3\log(2n))$ individual Robertson--Webb queries to partition the cake into
+finite unions of intervals $X_1,\ldots,X_n$ such that $v_i(X_i)\ge v_i(X_j)$ for all $i,j$.
+It uses $n^{O(1)}$ exact real arithmetic operations and comparisons. Both bounds hold for
+every legal choice of cut replies.
+\end{theorem}
+
+Suppose two buyers disagree about the value of a piece. If the disagreement is large,
+we can put a little more of that piece on one side of a division and a little more of its
+complement on the other. Each side can then finish dividing its own cake independently.
+Even a tiny disagreement has a use. Two ways of placing the piece can force different
+comparisons to become strict, allowing us to settle some comparisons permanently.
+
+The challenge is to make each use of a disagreement pay for the queries that uncovered it.
+Section~\ref{division} shows how the cost of dividing a group can itself reveal a second,
+substantial division. Section~\ref{placement} shows how to choose placements so that the
+comparisons settled in a stage make measurable progress. Section~\ref{stage} obtains the
+pieces for these two arguments and turns numerical promises into actual cake.

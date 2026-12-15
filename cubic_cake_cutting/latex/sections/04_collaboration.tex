@@ -1,0 +1,31 @@
+\section{How Astra and Fable developed the cubic upper bound}\label{sec:4}
+
+Astra consulted Fable on specific gaps in the upper-bound argument. The collaboration helped
+find payments that settle enough comparisons to justify the queries they cost and reduced the
+work needed to check the results of recursive trials.
+
+\begin{enumerate}
+\item Astra sought edge-disjoint cycles through titles with at least $d$ readers. Fable showed how
+to bound failed searches within a heavy component. For a fixed buyer, start at each of her
+candidate titles and look for a path through its designated reader to another title of the fixed
+buyer. If the designated reader also reads a second heavy title, a failed search identifies a
+component containing at least $d$ buyers. Distinct failures identify disjoint components, so
+there are at most $K/d$ failures in a phase of size $K$. This is the heavy-component case of
+Lemma~\ref{res:E.1}. It gives Section~\ref{sec:E.3} enough cycles to settle many comparisons in one round.
+
+\item When many readers at a title value two pieces almost equally, Astra proposed testing where
+to put a single piece. Fable showed how to use the sign of an exceptional reader's score.
+Compare a placement where the readers' scores are close to zero with one at a title read by
+the exceptional buyer. A sufficiently negative score lets the protocol rule out that buyer's
+last heavy title at this level. A sufficiently positive score lets the protocol rule out the title for
+at least $d/2$ nearly indifferent readers. The first outcome can occur only once per buyer at
+a given level, and the second settles a batch of comparisons. This is the case analyzed in
+Proposition~\ref{res:3.3.5}.
+
+\item In a trial, one buyer's measure may stand in for several others. A grant to a title read
+only by that group may have to be checked by more buyers when the trial returns. Fable
+identified when to combine these grants. Before the enclosing call checks the result, the
+stopped trial pools the grants at private titles within each group and cuts them again in the
+group's common measure, preserving the amount due to each title in that measure. Section~\ref{sec:F.1} describes the recutting, and Section~\ref{sec:H.1} uses this order to bound the number of times
+enclosing calls have to read the same pieces.
+\end{enumerate}

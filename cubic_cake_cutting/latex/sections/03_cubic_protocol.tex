@@ -1,0 +1,776 @@
+% The upper bound numbers results within subsections.
+\makeatletter
+\@addtoreset{theorem}{subsection}
+\makeatother
+\renewcommand{\thetheorem}{\thesubsection.\arabic{theorem}}
+\renewcommand{\theHtheorem}{\theHsubsection.\arabic{theorem}}
+\section{A cubic protocol}\label{sec:3}
+The protocol, denoted by $U$, allocates cake in stages. At each stage it keeps a set of bundles and a
+record of which buyers might still receive each bundle. If a bundle falls far enough behind a rival
+in a buyer's valuation, future additions cannot make it a favorite for that buyer. The protocol can
+then leave that comparison out of later checks.
+
+One round of grants can require every buyer to value every grant. To get enough progress
+from this work, the protocol tries tentative allocations in which one buyer's valuation stands in
+for several others. It checks the affected buyers' actual valuations before it commits to the result.
+Successful checks can eliminate many comparisons at once. A failed check can identify a piece
+that buyers value differently, which offers a way to separate the problem into smaller groups.
+Section~\ref{sec:3.5} bounds the total work, including trials whose proposals are discarded.
+
+\subsection{The allocation invariant and payments}\label{sec:3.1}
+In one call to the protocol, the $k$ participating buyers are the \emph{population}. Each of the $k$ bundles
+has a permanent label, which we call its \emph{title}. The title stays with the bundle when its intended
+recipient changes. The unallocated cake is the \emph{bank} $B$. The bundles and bank are disjoint and
+cover the cake assigned to the call. The \emph{open graph} $G$ is bipartite, with buyers on one side and titles
+on the other. An edge $il$ records an envy comparison against title $l$ that still matters for buyer $i$.
+Write $N(i)$ for these titles. A perfect matching $M$ assigns each buyer $i$ a different title $M(i)$.
+
+The score table has one row per buyer. For each open edge $il$, let $A_{il}$ be the score of the cake
+already held at title $l$ in row $i$. Write $v_i$ for the measure used for row $i$ on the bank. At an actual
+allocation these are the buyer's own values in the units of the call. A tentative allocation can use a
+representative's measure on the bank and scores for the existing holdings supplied by its caller.
+Giving piece $Y_l$ to title $l$ changes the score to $A_{il}+v_i(Y_l)$. Buyer $i$'s \emph{shortfall} under $M$ is
+$$
+ e_i(M)=\max_{l\in N(i)} A_{il}-A_{i,M(i)}.
+$$
+Each invocation starts with a matching of shortfall at most $\tau_0 v_i(B)$ in every row with positive
+bank value. The \emph{entrance tolerance} is $\tau_0=(1000k)^{-T}<k^{-3}$, with the absolute exponent $T\ge 3$
+chosen in Section~\ref{sec:G.2}. A row with zero bank value starts with an exact favorite.
+
+To close edge $il$ for a buyer with positive value on $B$, record another open title $w$ whose lead
+over $l$ exceeds her value for all the cake that can still reach $l$. This strict comparison is a \emph{guard},
+and $w$ is its \emph{witness}. If $w$ itself is later ruled out, its witness continues the chain of comparisons.
+At a split, each group receives a separate bank. The guard against a newly excluded rival allows
+that rival to receive its entire new bank. A buyer whose value for her bank is zero only needs an
+exact favorite.
+
+A matching computation can provisionally \emph{prune} an edge that belongs to no perfect matching.
+If that edge lacks a guard, it remains a comparison to check. A verified continuation commits
+only witnessed deletions. In a component division, the pruned edges cross between the parts, and
+the division guards every such rival. A completion checks all comparisons still owed. Section~\ref{sec:A.1}
+gives the component characterization.
+
+\paragraph{Paying for a numerical comparison.}
+Suppose first that all buyers are positive on $B$ and divide
+each row and its measure by its value for $B$. Let $W$ be the largest total score on a perfect matching.
+The \emph{forcing loss} of $il$ is how far the best matching that assigns $l$ to $i$ falls short of $W$. Set the loss to
+$+\infty$ if there is no such matching. If $M$ attains $W$, there are nonnegative subsidies $p_l$, one per title,
+satisfying
+$$
+ A_{i,M(i)}+p_{M(i)}\ge A_{il}+p_l\qquad(l\in N(i)).
+$$
+The minimum subsidies come from longest paths on the graph of matched titles, as proved in
+Section~\ref{sec:A.1}. The difference in this inequality is the \emph{slack} at $il$. Summing the slacks on any perfect
+matching cancels all subsidies and gives that matching's loss from $W$.
+
+To close all edges with forcing loss at least $h>0$ in one payment, raise the score of each such
+edge by $h/k$. A matching using one of these edges started at least $h$ below optimum and gains at
+most $h$ in total. The original optimum therefore stays optimal. Take its minimum nonnegative
+subsidies in the raised table. In the actual table these subsidies leave slack at least $h/k$ on every
+designated edge. If the entrance matching has row shortfall at most $t$, the subsidies total at most
+$k^3(t+h/k)$ by Section~\ref{sec:A.1}.
+
+The protocol tests a payment once it has verified that its subsidies fit in one quarter of the cake
+available for payment. It asks a reference buyer to cut each title a grant worth its subsidy plus a
+common amount, leaving a small positive remainder, the \emph{tail}. Each buyer values the grants at her
+open titles and the tail. If these readings are close enough to the reference readings, the matched
+title leads each designated rival by more than $30$ times her value of the tail. The test also bounds
+the renewed shortfall by any prescribed positive fraction of the tail's value. Otherwise two buyers
+have measurably different normalized values for a grant or for the tail. The protocol restores the
+holdings from before the test and uses the discrepant piece to separate the buyers. Lemma~\ref{res:A.3}
+gives the thresholds and the query cost. A trial may pay from a reserve carved out of its bank. In
+that case Appendix~\ref{sec:G} converts the measurement to the cake available for division.
+
+If every row uses the same known normalized measure on $B$, we can pay without testing
+the grant values. Replace the entrance matching by a maximum-score matching of the unraised
+table and take its minimum subsidies, with total $P\le k^3\tau_0<1$. Give title $l$ a grant of value
+$p_l+(1-P)/k$ in the common measure. Each matched title is then an exact favorite, even when
+buyers differ in their values for the existing bundles. Section~\ref{sec:3.2} uses this allocation after assigning
+one buyer's measure to several rows.
+
+\paragraph{Implementing cuts on a bank.}
+A Robertson--Webb cut starts at a single point on the cake,
+while a bank or grant may be a union of intervals. A \emph{chart} lists its disjoint intervals in order.
+Record a buyer's value of each interval. To cut a prefix of a requested value, find where the
+successive component sums reach the target. If a sum is exactly the target, use the known endpoint.
+Otherwise ask one cut from the left end of the component containing the target, for the amount
+still needed. Every legal reply lies inside that component. Reuse the reply for the same chart,
+buyer and target. Thus plateaus require only monotonicity and attainment of the requested value.
+Fix deterministic choices wherever the protocol has finitely many equivalent options.
+
+\subsection{Trying a placement and checking its return}\label{sec:3.2}
+A trial lets one buyer make cuts for a group. If the other buyers disagree with her when they
+check those cuts, the protocol must still have unspent cake on which to act on the disagreement.
+
+Call an invocation \emph{genuine} if it acts on the population's actual bank in the buyers' own
+valuations. To test a placement, the invocation reserves a piece of that bank, the \emph{working slot}, and
+calls the protocol on it. This recursive call is \emph{enclosed}. The rows retain their buyers, scores for old
+holdings and open comparisons. On the working slot, several rows may use one buyer's measure.
+That buyer is their \emph{reader}, and the rows that use her measure form a \emph{class}. A title is \emph{private} to a
+class if all its open neighbors lie in that class. Titles with neighbors in more than one class are
+\emph{public}. A trial's guarantees refer to its own incoming measures. The enclosing invocation checks
+the result in its incoming measures before accepting it.
+
+A trial can finish the allocation (a \emph{completion}), return a smaller tail and the comparisons it
+closed (a \emph{continuation}), or provide evidence and unspent cake for separating buyers (a \emph{division}). Its
+proposed division can be checked before any grants are committed.
+
+\subsubsection{Choosing the scale and stopping a trial}\label{sec:3.2(a)}
+We reduce the number of readers as long as many open incidences remain. A \emph{phase} starts with $K$
+buyers. After a division, a child of size greater than $K/2$, if one exists, continues the phase. Each
+other positive child starts a new phase. Thus its current size $k$ satisfies $K/2<k\le K$. At level $j$, $T_j$
+sets the scale, $A_j$ determines how large the open graph must be, $d_j$ is the degree that makes a title
+heavy, and $m_j$ sets the stock size for the next level. Write $H$ for the number of dense levels. For
+the fixed branching parameter $b=128$ set
+$$
+ H=\max\{1,\lceil\log_b\log(2K)\rceil\},\quad T_j=b^{5j},\quad
+ A_j=K^2/T_j,\quad d_j=\lfloor K/T_j\rfloor,\quad m_j=\lceil K/T_j\rceil.
+$$
+At index zero the formulas give $A_0=K^2$ and $m_0=K$. The dense levels are $1,\ldots,H$. At a genuine
+entrance use the first level $j$ at which the graph has more than $500A_j$ edges. If none qualifies, use
+the sparse level $H+1$. Enclosed calls go one level deeper.
+
+At level $j$, a title is \emph{heavy} if its degree is at least $d_j$. The heavy titles and their neighboring
+buyers form a subgraph whose connected components are the \emph{heavy components}.
+We \emph{retain} a component if some buyer in it has more than $100K/T_j$ heavy neighbors.
+Each retained component receives one designated reader, so its heavy titles are private to
+that reader's class. Other components keep their incoming readers. A trial fixes these choices
+at its entrance. The degree test gives us a buyer with many possible destinations for a piece.
+It also ensures that an unretained component can never acquire a retained descendant by
+deleting edges at this cutoff.
+
+Since $H=O(1+\log\log(2K))$ and $T_H=O((\log(2K))^5)$, we can fix a population cutoff $K_0$
+such that for every $K\ge K_0$ and every dense level,
+$$
+ d_H\ge K^{4/5},\qquad K/d_j\le d_j/10^4,\qquad
+ C_* K/d_j^2+1/(2K^2)\le K^{-1/2}.
+$$
+Here $C_*$ dominates the constants in Section~\ref{sec:3.3}'s certificate estimates. The $K^{1+o(1)}$ boundary
+readings of Appendix~\ref{sec:H} fit $A_H$, and Appendix~\ref{sec:B}'s large-population estimates apply throughout
+$K/2<k\le K$. Below the cutoff set $H=0$ and use the last level with $m=k$.
+
+\paragraph{The protocol in order.}
+First evaluate the entire cake in every buyer's measure. If all totals vanish,
+give the cake to one buyer. Otherwise give zero-total buyers empty bundles and start the positive
+buyers with empty holdings, the complete graph, a fixed matching and the full interval as bank.
+
+For a trial, save the entrance holdings, matching, open graph and bank before either layout. A
+proposed division records the unspent cake and any prior promises on it in a form specified in
+Section~\ref{sec:3.2(b)}. Each invocation follows the steps below.
+
+\begin{enumerate}
+\item A graph is \emph{elementary} if it is connected and every edge occurs in a perfect matching. Use
+the completion or division in Sections~\ref{sec:A.1}--\ref{sec:A.2} for a singleton, a bank with buyers of zero
+value on it, or a graph that fails this condition. If a common reader is known, use the exact
+allocation in Section~\ref{sec:3.1}. Otherwise choose the scale as above.
+
+\item Designate the readers of the heavy components as above. A genuine invocation prices its
+old holdings individually. An enclosed invocation has individual fixed scores even where
+a common reader now values new cake. For the working slot, Appendix~\ref{sec:D} represents old
+scores at private titles by a common title term and a buyer term, with selected individual
+corrections. Keep the individual entrance numbers for the return check. These private prices
+come with an error bound. When that error is large, Lemma~\ref{res:D.1} supplies an immediate
+payment test on edges of total weight greater than $1/8$, weighting each by the reciprocal of
+its title degree.
+
+\item Cut a supply of paired pieces and value them in every incoming measure. At dense level $j$
+use $m=\min\{k,m_{j-1}\}$ pairs. This gives $k$ pairs at level one and $m_{j-1}$ at later dense levels,
+and in either case at least $b^5d_j/2$ pairs above the population cutoff. At the last level use $m_H$
+pairs, or $k$ below the cutoff. Reserve cake for checking and paying for the trial. The readings
+determine at most two \emph{layouts}, each specifying the pieces at the titles, the child's working
+slot and the reserve. Both layouts use the saved entrance. Their working slots are disjoint so
+that pieces cut in one layout can still be used intact in the other. Sections~\ref{sec:F.2} and~\ref{sec:F.4} convert
+scores to the child's units and supply a matching at the entrance tolerance, or obtain an
+outcome from a preliminary test.
+
+\item At the last level all buyers use one reader. Complete the slot by the common-reader
+allocation in Section~\ref{sec:3.1}. At a dense level $j$, run successive children in the slot, letting
+each child finish its own checks. A completion or division ends the layout immediately.
+After a continuation, keep the child's ordered record, matching and tail. Compare the
+resulting graph with this trial's entrance graph.
+
+\emph{Local stopping rule.} End the layout after $b^3$ children, or earlier if the graph has at
+most $500A_j$ edges, has lost at least $A_H$ edges, or has changed its heavy structure at
+level $j$. The structure records the heavy titles, the buyer and title sets of their components,
+and which components are retained. If none of these tests stops the layout, run the next
+child on the returned tail.
+
+Use only the graph returned by the child. The child may have examined several
+different graphs before selecting its return. An unwitnessed edge pruned for a matching
+test remains an open comparison as in Section~\ref{sec:3.1}.
+
+\item Check the stopped layouts in the invocation's incoming measures. Reconstruct the
+grants, including the individual holdings represented inside the trial by a common reader.
+Test all relevant comparisons on the full entrance graph. Use the tests of Section~\ref{sec:F.5} in their
+stated order. A discrepancy on the saved bank can give a division immediately. A significant
+remaining child bank allows the trial to settle its reserve and carry up the child's verified
+result. Section~\ref{sec:F.1} explains how to check the witnesses for the entire list.
+
+If the child's remaining bank is small, the check asks whether a discrepancy can fund a local
+payment. With two pieces whose relative values differ, exchange them at two titles chosen
+by Proposition~\ref{res:3.3.4} at a dense level, or by Lemma~\ref{res:C.5} at the last level. An error in private
+prices invokes Lemma~\ref{res:D.1}. The other possible source of funding is a failed calibration test
+from Lemma~\ref{res:C.3} or a single movable piece at a genuine dense entrance. The former gives
+a measured division. For the latter Section~\ref{sec:E.4} and the funding calculation in Section~\ref{sec:F.5}
+supply the choices and budgets for Proposition~\ref{res:3.3.5}. The two layouts ensure that the needed
+pieces are intact in at least one.
+
+If the discrepancy is absent or below the funding threshold, use the reserve. Depending on
+the recorded stock, Section~\ref{sec:F.4} uses pairs with comparable differences, a threshold test with
+an almost indifferent second title, or cycles of buyers who distinguish the pieces. Section~\ref{sec:F.5}
+verifies the resulting losses. If the preliminary readings required a fixed placement, the
+reserve test yields a null or measured division instead. Throughout these cases a failed
+payment yields a measured division on its saved account.
+
+\item An enclosed invocation passes its selected result upward for checking. At a genuine
+return, adopt a continuation on its physical tail, implement a division and continue on
+its children, or finish with the completed assignment. The protocol commits to separate
+physical subproblems only after a genuine division has been verified.
+\end{enumerate}
+
+\paragraph{Why the parent can wait.}
+The stopping conditions are needed when the parent \emph{starts another child}.
+At every child entrance the parent has lost fewer than $A_H$ edges since its own
+entrance and still has the same heavy components and retained classes at its cutoff.
+Thus an enclosed level $j\le H$ starts with more than $500A_{j-1}-A_H>500A_j$ edges.
+It also inherits the parent's private titles with their common readers.
+While this child runs, deleting edges can only shrink the set of readers at a private
+title. Even if the title ceases to be heavy at the parent's cutoff, the child can finish with
+its assigned readers. The parent will see the change before it can start another child.
+Section~\ref{sec:H.2} uses the same bound on losses between consecutive entrances.
+
+With at most $2b^3$ children per call, a direct entrance creates at most
+$(1+2b^3)^{H+1}=(\log(2K))^{O(1)}$ calls. This bounds the number of charts before using any
+precision estimate.
+
+\subsubsection{What the check guarantees}\label{sec:3.2(b)}
+A division records what cake each title may still receive. Its \emph{unspent account} consists of the
+fixed holdings, their matching, and the remaining chart $E$, including any promised refunds. A
+nonnegative step function $g_l$ on $E$ promises title $l$ the value $\int_E g_l\,dv_i$ in row $i$. The \emph{effective bank} left
+in that row has measure $r\,dv_i$, where $r=1-\sum_l g_l$.
+
+There are three ways to divide this account. In a \emph{graph division}, guarded deletions separate
+the feasible matching graph into components. In a \emph{null division}, some buyers value the effective
+bank at zero. To \emph{freeze} them, fix their assignments to current favorite titles and continue only
+on the positive buyers. Their assigned titles are the frozen titles. A \emph{measured division} has a step
+function $Q:E\to[0,1]$ whose normalized means in $r\,dv_i$ differ for two positive buyers. Choose a
+gap between consecutive means. Tilting the fractional allocation rates by $Q$ minus a value in that
+gap benefits the high-mean buyers on one side and the low-mean buyers on the other. Lemma~\ref{res:A.1}
+gives the resulting positive margin between the parts. Appendix~\ref{sec:B} converts a genuine fractional
+division into disjoint physical grants and child banks meeting the entrance tolerance with all
+outside rivals guarded. Section~\ref{sec:B.5} charges this construction to buyers leaving the largest positive
+child and to newly closed comparisons.
+
+\begin{proposition}[Verified returns]\label{res:3.2.1}
+Consider an invocation with its recorded bank, open graph, fixed
+holdings and an entrance matching at the required tolerance. Suppose the fixed scores on the open edges are
+stored or computable from the records. Each invocation produces one of the following outcomes with respect
+to its incoming measures.
+\normalfont
+\begin{enumerate}
+\item A completion allocates the whole input bank and matches every buyer to an exact open favorite.
+\item A continuation has a positive physical tail, a matching at the renewed entrance tolerance
+and an ordered list of certified deletions. In the restored table, the final matched title of a
+positive row leads each individually listed rival by strictly more than her value of the whole
+remaining tail.
+\item A graph, null or measured division returns its unspent account. Against every required rival,
+the matching has the prescribed shortfall in effective-bank units and an exact favorite for each
+null row. The effective-bank density $r$ is bounded below by a fixed inverse power of $1000k$.
+On a measured return the separation in its own units also has an absolute inverse-power
+lower bound. At most $2H+O(1)$ titles carry refunds attached to particular cut pieces.
+\end{enumerate}
+A dense continuation either certifies a local payment or keeps one layout's entire list of
+child continuations. In the latter case the list has length $b^3$ or its final graph satisfies
+one of the current trial's stopping conditions.
+\end{proposition}
+
+\begin{proof}
+Induct backward on the scale. For every modeled row, record the member of its class
+whose incoming measure supplies that row on the working slot. Substitution uses the designated
+member's measure, and an unchanged row can supply its own. Normalization on the slot
+preserves null sets and conditional means there. Lemma~\ref{res:C.5} completes and checks both slots at
+the last scale. At an earlier scale, Sections~\ref{sec:G.1} and~\ref{sec:F.2} put each child at its entrance tolerance by
+shifting subsidies and converting holdings. Apply the induction hypothesis. Grants made after a
+deletion draw only on its then-remaining tail, so Section~\ref{sec:F.1} can follow its witness through later
+rematchings. Section~\ref{sec:F.5} checks both stopped slots against the parent's entrance graph. For a
+significant child tail, Section~\ref{sec:G.3} settles the reserve and restores the same statistic or witnessed list.
+The other exits in step~5 verify a new result on physical cake at this scale. Section~\ref{sec:G.4} supplies the
+uniform shortfall, density and separation bounds.
+
+If the check keeps a list of continuations, it preserves the graph on which the layout stopped.
+A list shorter than $b^3$ therefore still certifies the change that ended the layout in step~4.
+If the check replaces the list, the replacement supplies its own verified outcome.
+\end{proof}
+
+\numberwithin{equation}{subsection}
+\subsection{Choosing where a disagreement will close comparisons}\label{sec:3.3}
+
+With many pairs of pieces whose relative values differ across buyers, Lemma~\ref{res:C.2} and Appendix~\ref{sec:E}
+use thresholds or disjoint cycles to close many comparisons. With a single pair, we can still
+choose the two titles that receive its pieces. An exchange adds the value difference at one title and
+subtracts it at the other. We compute the candidate scores from recorded readings and test only
+the selected exchange. We also treat the case of a single movable piece.
+
+At a fixed dense level $a$, write $t=T_a$ and $d=\lfloor K/t\rfloor$.
+There are at most $Kd$ incidences at light titles. In unretained heavy components,
+each buyer has at most $100K/t$ heavy neighbors, giving at most $100K^2/t$
+more incidences. Since every dense entrance has more than $500K^2/t$ edges by
+Section~\ref{sec:3.2(a)}, at least one component is retained. Its buyer set $\mathcal R$
+contains a buyer with more than $100K/t$ heavy neighbors.
+
+The reader classes are nested across a parent and its child. At the child's entrance
+each retained component of the parent is still intact and retained at the parent's
+cutoff. Lowering the cutoff preserves all its heavy titles and connects its buyers
+inside a single component. Since the parent component is still retained, some buyer
+in it meets the parent's degree test at this entrance. She also meets the child's weaker
+test. Thus the child keeps each inherited class together, possibly merging it with others.
+At the last level all rows use one reader.
+
+\paragraph{What a pair of placements can reveal.}
+Compare two placements differing only at titles $j,h$. A
+cycle through $j$ that avoids $h$ isolates the change at $j$. Alternately add and subtract scores around
+that cycle. Row constants and title subsidies cancel. If every edge on the cycle belongs to a nearly
+optimal assignment in both placements, their alternating sums can change only a little. Thus the
+two buyers meeting $j$ on that cycle must assign nearly the same value to the change. To close
+the cycle at $j$ we need a return path avoiding $j$ itself and also $h$, where the opposite change
+could cancel the first. We want one set of paths to work for every choice of these titles.
+
+\subsubsection{Paths that survive two deletions}\label{sec:3.3(a)}
+
+For ordinary connectivity the equations $x_i=y_l$ on edges suffice. They force one common
+value on each connected component. We also want to test connectivity with one or two titles
+removed, using the same equations for every possible choice. Give title $l$ a distinct indeterminate
+$t_l$. A linear function vanishing at $t_j$ lets us ignore title $j$, and a quadratic vanishing at
+$t_j,t_h$ lets us ignore both. This explains the degree in the following construction.
+
+Associate a polynomial $f_i$ of degree at most two to
+buyer $i$ and a scalar $y_l$ to title $l$. On every open incidence impose $f_i(t_l)=y_l$, a linear equation
+over the field of rational functions in the $t_l$. Call a basis of these equations a \emph{path certificate} if its
+edges contain a perfect matching. Such a basis exists because the rows of a perfect matching are
+independent in the title coordinates and extend to a basis. All certificates can be enumerated by
+rank and matching tests on the graph, without querying a buyer.
+
+\begin{lemma}[Preserving paths]\label{res:3.3.1}
+A path certificate $\mathcal B$ contains at most $4k$ edges. For every set $S$ of at
+most two titles, $\mathcal B-S$ and $G-S$ have the same connected components.
+\end{lemma}
+\begin{proof}
+There are $3k$ polynomial coefficients and $k$ title variables. Suppose an edge of $G-S$ joins
+two components of $\mathcal B-S$. Take $p(x)=\prod_{h\in S}(x-t_h)$. On the component of $\mathcal B-S$ containing the
+edge's buyer, set $f_i=p$ and $y_l=p(t_l)$. Use zero on the other components and at the removed
+titles. Every basis equation holds, including those at $S$, because $p$ vanishes there. Yet the crossing
+edge fails its equation, which should follow from the basis. This proves the claim.
+\end{proof}
+
+\begin{lemma}[Eligible titles with surviving paths]\label{res:3.3.2}
+Among $p$ titles incident to one buyer $r$ of an
+elementary graph on $k$ buyers and $k$ titles, some set $X$ has size at least $p^2/(p+4k)$ and deleting any subset
+of $X$ leaves the graph connected.
+\end{lemma}
+\begin{proof}
+Deleting a single title leaves an elementary graph connected. Indeed, each remaining
+component meets a neighbor of the deleted title. A perfect matching through that neighbor's edge
+to the title shows that the component has one more buyer than title. The total excess is one. The
+same proof works with the sides exchanged.
+
+Let $T$ be the $p$ titles. Each component of $G-T$ other than the one containing $r$ has at least two
+neighbors in $T$, since deleting a single title cannot separate it from $r$. On $T$ mark one pair of such
+neighbors per component. This creates a graph with at most $2k$ edges. For any independent set $X$
+of this graph, each outside component still meets a title of $T\setminus X$. All those titles adjoin $r$. Thus
+$G-X$ is connected, and remains connected upon restoring any subset of the removed titles. Order
+$T$ uniformly at random and keep each title that precedes all its marked neighbors. The kept titles
+form an independent set of expected size $\sum_{l\in T}(1+\deg l)^{-1}\ge p^2/(p+4k)$ by Cauchy--Schwarz.
+We can find such a set by finite search without queries.
+\end{proof}
+
+\begin{lemma}[A surviving cycle bounds disagreement]\label{res:3.3.3}
+In each of two placements suppose the
+physical weight of every matching is its weight in an additive score table plus a placement constant and an
+error of absolute value at most $\rho$. After subtracting row and column constants, suppose the two tables differ
+only at $j,h$, with difference $z_i$ in entry $ij$. If $G-\{j,h\}$ is connected and both placements retain the same
+path certificate, any two common surviving readers $i,u$ at $j$ satisfy
+$$
+    |z_i-z_u|\le 2k(\lambda+2\rho),
+$$
+provided each retained edge has physical forcing loss at most $\lambda$ in its placement.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{res:3.3.1} the certificate gives a simple path joining $i$ to $u$ that avoids $j,h$. Close the
+path with their two edges at $j$. All its edges survive in both placements. In either additive table
+each edge has forcing loss at most $\lambda+2\rho$, by comparison of the optimum with the best matching
+through the edge. Its nonnegative supporting slack is at most this loss. The alternating sum of the
+scores around the cycle equals, up to sign, the alternating sum of its slacks because the row and
+column constants cancel. Each of the two sums of slacks has at most $k$ terms. The alternating sum
+therefore has magnitude at most $k(\lambda+2\rho)$ in each table. Subtract the two sums. The cycle avoids
+$h$ and the changes at $j$ give exactly $z_i-z_u$, up to sign.
+\end{proof}
+
+\subsubsection{Counting the surviving certificates}\label{sec:3.3(b)}
+
+A placement can destroy many path certificates while closing few edges. We need to measure
+this progress even if the rank falls and a previously nonspanning set becomes a basis. We therefore count every independent edge set containing a perfect matching,
+giving the greatest weight to the largest sets. On the same buyers and titles, an edge set of this
+kind survives exactly when every one of its edges survives. Fix the phase size $K$ and put
+$$
+    \Phi(G)=\sum_I (2K)^{3|I|},
+$$
+where the sum is over these independent sets, including the spanning ones. Each has at most $4K$
+edges. The weight makes the spanning sets, which are exactly the path certificates, account for
+almost all of $\Phi(G)$.
+
+Indeed, extend each nonspanning $I$ by one independent edge. Each extension still contains
+a matching and has at most $4K$ preimages. Each preimage weighs $(2K)^{-3}$ times the extension's
+weight. Thus the nonspanning sets have total weight at most $4K(2K)^{-3}\Phi(G)$. All path certificates
+have the same size and weight. If a placement preserves at most a fraction $f$ of them, the surviving
+graph therefore has weight at most $(f+4K(2K)^{-3})\Phi(G)$. At a division, append the fixed matching
+on the other parts to each independent set counted in the continuing child. Its new rows have
+disjoint coordinates from the child's rows, so the enlarged set is independent and contains a full
+matching. This injection can only increase the weight of each set. The potential consequently
+never rises along a continuing phase.
+
+\subsubsection{Selecting the two destinations of an exchange}\label{sec:3.3(c)}
+
+We specify what the physical construction must supply. The entry graph $G$ is elementary. In a
+retained heavy component $\mathcal R$ use distinct private heavy titles $j,h$ as possible destinations. Let
+$P[l]$ denote the buyer assigned to title $l$ by matching $P$, $a(P)$ its score before the exchange and
+$W=\max_P a(P)$. The readings in Sections~\ref{sec:C.3} and~\ref{sec:F.5} give each ordered exchange matching
+weights of the form
+$$
+    a_{jh}(P)=a(P)+z_{P[j]}-z_{P[h]}+c_{jh}+e_{jh}(P),
+    \qquad |e_{jh}(P)|\le\rho.
+$$
+Here $z_i$ is buyer $i$'s value difference for the two pieces and $c_{jh}$ is constant over matchings. Their
+recorded range in $\mathcal R$ is at least $g>0$, and the heavy threshold satisfies $d\ge K/\log^{O(1)}(2K)$. Define
+the batch size and the two score thresholds by
+$$
+    s_0=\lfloor d/1000\rfloor,\qquad
+    R_0=\frac{g}{1600(k+1)},\qquad
+    \lambda=\frac{R_0}{10^7(K+1)^3}.
+$$
+Choose a positive base-payment threshold $\eta\le\lambda/[100(K+1)]$. The graph argument uses two
+guarantees about the cake. First, the physical error obeys $\rho\le\lambda/100$. For a measured $g$ this
+follows from \eqref{eq:F.3} and the stock diameter in Section~\ref{sec:G.4}. Second, the payments can pay for all
+forcing losses at least $\eta$ on the base table, or at least $\lambda$ on the selected exchange. Failure gives
+a division. The individual piece readings already cover $\mathcal R$, the only readers at the two private
+targets. The whole-slot and replacement readings cover the readers at the candidate targets and
+the title holding the stock, called the depot. Changes at any other old host need only its whole-slot
+reading. Hence every candidate's actual table can be computed for the full entrance graph, and
+only the chosen payment is tested. Pruned comparisons still require the component-division
+guards of Section~\ref{sec:A.2}.
+
+\paragraph{Bounding a forcing loss.}
+For either orientation put $y=z$ or $y=-z$. Suppose matching $P$
+has base weight at least $W-\ell$ and $y_{P[h]}$ is within $\delta$ of the lowest $y$-score among readers at $h$. A
+competing matching through $ij$ can start at most $\ell$ ahead, and can gain at most $\delta$ on the subtraction
+at $h$. Comparing its score with $P$ and allowing for both errors proves
+\begin{equation}
+    \text{physical forcing loss at }ij \;\ge\; y_{P[j]}-y_i-\delta-\ell-2\rho.
+    \label{eq:3.3.1}
+\end{equation}
+At the last scale we can always choose $h$ to be the title held by a globally lowest-scoring buyer. In
+a dense call, that buyer may hold a title outside $\mathcal R$. The next proposition finds a paying exchange
+when both destinations must be in $\mathcal R$.
+
+\begin{proposition}[Choosing an exchange]\label{res:3.3.4}
+Let $G$ be elementary and $\mathcal R$ a retained component at a dense
+level. Suppose the two pieces and their recorded placements satisfy the preceding additive-score formula,
+range and error bounds, and payment conditions from Sections~\ref{sec:C.3} and~\ref{sec:F.5}, with $d,g,\eta,\lambda,\rho$ as above. Then
+some recorded placement, upon successful payment, gives a division, changes a monitored heavy group,
+closes $\Omega(d)$ comparisons at heavy titles of $\mathcal R$, or reduces $\Phi$ by a factor at least $K^{1/2}$. A failed payment gives
+a measured division on the saved account.
+\end{proposition}
+\begin{proof}
+Compute the graph $G_0$ that the base payment would retain. Select a test at once if it gives
+a division or changes a monitored heavy-component record. Otherwise $G_0$ is elementary. Each
+remaining edge lies on a matching of base loss below $\eta$, so its own supporting slack is at most $\eta$.
+Summing slacks gives $a(P)\ge W-k\eta$ for every matching $P$ of $G_0$.
+
+First suppose a heavy title $h$ of $\mathcal R$ has reader range below $R_0$ already in $G$. Divide the sorted
+scores on $\mathcal R$ at a gap of at least $g/(|\mathcal R|-1)$. Since the base successor has not changed its monitored
+component record, the surviving heavy titles still connect $\mathcal R$. Thus some heavy title $j$ of the
+component has surviving readers on both sides. Title $h$ has readers only on one side even in $G$.
+Choose the orientation $y$ that favors the smaller side of $j$ in $G$, and a matching $P$ of $G_0$ assigning $j$
+to a surviving reader on that side. At $h$, the score of $P[h]$ is within $R_0$ of the minimum. By \eqref{eq:3.3.1},
+every opposite-side edge at $j$ has loss at least
+$$
+    g/(|\mathcal R|-1)-R_0-k\eta-2\rho>\lambda.
+$$
+The opposite side has at least $d/2$ edges in $G$. In this case the base itself is selected only if it yields
+a structural change.
+
+Now suppose every heavy title of $\mathcal R$ has range at least $R_0$. Accept any successor that drops at
+least $s_0$ incidences at heavy titles of $\mathcal R$, testing the base first. Otherwise fewer than $s_0$ heavy titles
+lost even a single incidence in $G_0$. Some buyer has more than $100K/t$ heavy neighbors in $\mathcal R$. More
+than $99d$ of these titles are untouched by the base. By Lemma~\ref{res:3.3.2} in $G_0$ they contain a set $S$ of
+size $\Omega(d^2/k)$ such that removing any two leaves $G_0$, and therefore $G$, connected.
+
+At each $j\in S$ let $c_j$ be a median of its original reader scores and put $\beta=16(k+1)\lambda$. We can
+orient each pair as $(j,h)$ so that some matching $P$ of $G_0$ satisfies
+$$
+    (z_{P[j]}-c_j)-(z_{P[h]}-c_h)>\beta.
+$$
+Otherwise the weights $z_{P[j]}-z_{P[h]}$ on $G_0$ lie in an interval of length $2\beta$. Every edge belongs to a
+matching there, so in this two-column table every forcing loss is at most $2\beta$. Compare the table
+with the zero table and keep the whole graph in both. Lemma~\ref{res:3.3.3} with zero approximation error
+bounds the range at $j$ by $4k\beta<R_0$, contradicting that $j$ was untouched. Orient every pair in the
+indicated way and compute its proposed deletions.
+
+Fix one path certificate $\mathcal B$ of the entrance graph $G$ and a perfect matching $M$ in this certificate.
+For a placement retaining $\mathcal B$, all edges of $M$ survive. Each has forcing loss at most $\lambda+2\rho$ in the
+additive table, by comparing two matching scores. Sum their supporting slacks to bound the
+additive loss of $M$ by $k(\lambda+2\rho)$. Its physical loss is therefore at most $L=k(\lambda+2\rho)+2\rho$. The
+favorable matching $P$ above had base loss at most $k\eta$. Comparing its physical score with that of
+$M$ gives, with $D_{\mathrm{cyc}}=2k(\lambda+2\rho)$,
+$$
+    (z_{M[j]}-c_j)-(z_{M[h]}-c_h)>\beta-k\eta-L-2\rho>2D_{\mathrm{cyc}}.
+$$
+Make a bipartite graph on two copies of $S$, with an edge $(j,h)$ for each placement retaining $\mathcal B$ and
+its positive destination on the left. If two edges share their right endpoint $h$, their ideal tables
+differ only at their left endpoints $j,j'$. By Lemma~\ref{res:3.3.3}, all common surviving readers at $j$ have
+scores in an interval of length at most $D_{\mathrm{cyc}}$. These readers include $M[j]$ and a strict majority of the
+original readers, since the two tests together lost fewer than $2s_0$ such edges. The interval contains
+$c_j$, so $|z_{M[j]}-c_j|\le D_{\mathrm{cyc}}$. If two edges share their left endpoint, the same reasoning bounds the
+absolute centered score at their right endpoints by $D_{\mathrm{cyc}}$.
+
+The strict inequality above rules out an edge that shares each endpoint with some other edge.
+Every edge therefore has an endpoint of degree one. There are at most $2|S|$ such endpoints, so
+$\mathcal B$ survives at most $2|S|$ of the $\binom{|S|}{2}$ placements. Averaging over certificates finds a placement
+retaining an $O(1/|S|)=O(k/d^2)$ fraction. Section~\ref{sec:3.3(b)} bounds its potential ratio by $O(k/d^2)+
+4K(2K)^{-3}\le K^{-1/2}$ above the fixed size cutoff. The payment realizes this decrease or gives a
+measured division.
+\end{proof}
+
+\subsubsection{Selecting the destination of one piece}\label{sec:3.3(d)}
+
+When just one piece can move, its destination affects only one column of the matching scores. A
+reader who is nearly indifferent there provides a comparison with a reader who would gain or
+lose substantially.
+
+\begin{proposition}[Choosing one title]\label{res:3.3.5}
+Let $G$ be elementary at a genuine dense entrance. Sections~\ref{sec:E.4}
+and~F.5 supply $10d$ candidate titles adjacent to one buyer. Placing the piece at $j$ gives matching $M$ weight
+$a(M)+z_{M[j]}+c_j$ up to error $\rho$, with a common base $a$. Let $g=\max_i|z_i|\ge g_0>0$ over the candidates'
+readers. At least $d/2$ readers at each candidate are neutral, meaning $|z_i|\le e$. Each other reader has
+that title as her only heavy neighbor at this scale. Call this incidence protected. Put $\lambda=g_0/(10^4k)$ and
+$s=\lfloor d/100\rfloor$, and assume $\rho\le\lambda/100$, $e\le g_0/1000$. The recorded tables identify a placement whose
+payment divides the graph, deletes a protected edge or at least $s$ edges, or lowers $\Phi$ by a factor of at least
+$K^{1/2}$. Only that payment is tested. Failure gives a measured division on the saved account.
+\end{proposition}
+\begin{proof}
+For each offer at $h$, form $G_h$ by removing every edge of physical forcing loss at least $\lambda$. An
+edge of smaller loss lies on a matching of loss below $\lambda$, all of whose edges remain. A disconnected
+successor thus gives a division after payment. Select any such offer or one deleting a protected
+edge or at least $s$ edges. Suppose that every candidate has failed all three tests.
+
+Suppose a candidate $f$ has $|z_i|\le g/20$ for every reader. Choose a candidate $j$ with a reader of
+absolute score $g$. This reader is protected since $g\ge g_0>e$. In $G_f$ both her edge at $j$ and some
+neutral reader's edge there extend to matchings, since $G_f$ lost no protected edge and fewer than
+$s$ neutral edges. Choose, for each edge, a matching of physical $f$-loss below $\lambda$. This is exactly
+what it means for the edge to survive. The error at $f$ changes a matching's loss by at most $2\rho$,
+and the additive contribution of its holder at $f$ has range at most $g/10$. Thus both matchings
+have common-base loss at most $L_f=\lambda+2\rho+g/10$. If the protected score is $g$, her matching at $j$
+now beats every matching with a neutral holder at $j$ by at least $g-e-L_f-2\rho>\lambda$. This pays at
+least $d/2$ edges. If the score is $-g$, the matching through a neutral reader beats every matching
+through the protected edge by the same margin. Either outcome contradicts the assumed failure
+of the tests at $j$.
+
+Otherwise every candidate has a protected reader of absolute score greater than $g/20$. By
+Lemma~\ref{res:3.3.2} the $10d$ titles contain a set $S$ of size $\Omega(d^2/k)$ such that any two can be deleted
+while preserving connectivity. Suppose two offers $h,j\in S$ retain the same certificate. At $h$ they
+retain its protected reader and at least one common neutral reader, since together they lose fewer
+than $2s<d/2$ edges. Their ideal tables differ only at $h,j$. By Lemma~\ref{res:3.3.3} the score difference
+at $h$ is at most $2k(\lambda+2\rho)<g/20-e$, a contradiction. Each certificate thus survives at most
+one offer in $S$, and some offer retains at most a $1/|S|$ fraction. Its potential ratio is at most
+$1/|S|+4K(2K)^{-3}\le K^{-1/2}$ by Section~\ref{sec:3.3(b)}. Testing the payment gives that decrease or the
+measured division.
+\end{proof}
+
+\subsection{Charging the trials and proving termination}\label{sec:3.4}
+A trial can spend queries on two layouts and keep only one of them. We first bound the
+cost of the entire trial tree. We then charge this cost using only the outcome the protocol
+verifies. The same outcomes establish termination and exact envy-freeness.
+
+\subsubsection{The number of queries attributable to one call}\label{sec:3.4(a)}
+
+\begin{lemma}[Local query cost]\label{res:3.4.1}
+For absolute constants $B_0,r$, the queries charged to a level-$j$ trial launch,
+including later readings of its pieces by enclosing trials, number at most $B_0(j+2)^r A_{j-1}$. Each descendant
+launch has its own charge. The separate cost of implementing a verified division at a genuine return is
+counted in Section~\ref{sec:B.5}.
+\end{lemma}
+
+Appendix~\ref{sec:H} proves this bound by assigning each new boundary to the call that generated
+it. Every buyer may have to read a publicly placed piece. The grants at a private title can first
+be measured in the common reader's units. Before an enclosing trial goes back to the individual
+buyers, the protocol pools grants at titles that were private. This limits how many individual
+readings each old boundary can require. The bound in the lemma does not include generating
+work already attributed to a different call.
+
+\subsubsection{Who pays for discarded layouts}\label{sec:3.4(b)}
+A direct entrance at depth $j$ attempts at most $(2b^3)^h$ calls at depth $j+h$, including every discarded
+alternative. Since $A_{j+h-1}=A_{j-1}b^{-5h}$, their total cost over all depths is at most
+$$
+ B_0 A_{j-1}\sum_{h\ge 0}(j+h+2)^r(2/b^2)^h\le w_j,
+ \qquad w_j=CK^2/b^{3(j-1)}.
+$$
+Here $C$ is absolute since $b^{2(j-1)}$ absorbs the polynomial dependence on $j$.
+
+Charge $w_j$ to the verified result. A division, completion or local payment takes
+the whole charge, even when it replaces a long list of child outcomes. For a retained list of
+continuations, Proposition~\ref{res:3.2.1} leaves just two cases.
+\begin{itemize}
+\item A full list has $b^3$ children. Divide the charge equally among them and apply the same
+rule to each. Each child receives $w_j/b^3=w_{j+1}$.
+\item A shorter list ended because the trial itself crossed its edge threshold, lost at least
+$A_H$ edges or saw a change in its heavy structure. Charge $w_j$ to that event.
+\end{itemize}
+In both cases the charge already covers the discarded layout. It also covers any work
+done between the first change in the parent's graph and the return of the child that
+reports it. At any fixed level, the charged lists occupy disjoint intervals of the verified
+sequence, since calls at that level occur successively and only retained lists pass charges down.
+
+\subsubsection{Termination and correctness}\label{sec:3.4(c)}
+Start with empty holdings and no closed comparisons. Each genuine invocation has a finite trial
+tree by Section~\ref{sec:3.2(a)}. A dense payment closes a batch, a set of private-price edges or a buyer's
+last heavy incidence, changes a heavy component or title, or decreases $\Phi$
+(Appendices~\ref{sec:D} and~\ref{sec:E} and Propositions~\ref{res:3.3.4}--\ref{res:3.3.5}). A last-scale payment closes a batch,
+pays for a private-price error or halves a title's degree (Section~\ref{sec:C.4}). Each outcome deletes an
+edge. In particular $\Phi$ cannot fall on an unchanged graph. A local stopping event also
+requires an edge loss. A full list consists of continuations at the next level, so induction
+from the last level shows that every verified continuation removes an edge.
+There are only finitely many such continuations before a split or completion.
+At every proper split each continuing population strictly shrinks.
+
+Proposition~\ref{res:3.2.1} preserves the matching and its witnesses through every verified continuation.
+At a division the fixed grants and disjoint child banks partition the remaining cake. Every outside
+rival is guarded against its future bank, including titles that had no edge in a perfect matching.
+On termination each assigned title beats or ties every open rival. A closed rival also cannot win,
+by following its surviving witness through any rematchings. The finitely many grants exhaust
+the cake. We have proved completeness and exact envy-freeness for every legal sequence of cut
+replies.
+
+\subsection{Query complexity}\label{sec:3.5}
+
+\begin{lemma}[Worst-case query count]\label{res:3.5.1}
+For every profile and every legal sequence of replies, protocol $U$ uses $O(n^3)$ individual Robertson--Webb queries.
+\end{lemma}
+
+\begin{proof}
+The initial total readings cost $n$ queries. Consider a phase with $K$ entrants above the
+absolute population cutoff. It follows the unique child of size greater than $K/2$, if one exists. The
+verified graphs on this chain only lose incidences, so at most $K^2$ distinct incidences can disappear.
+By Section~\ref{sec:3.4(b)}, a verified level-$j$ event receives a charge of at most
+$$
+ w_j=O(K^2b^{-3(j-1)}).
+$$
+Those charges already include discarded layouts and the readings by enclosing calls. A genuine
+division or completion can receive the entire $O(K^2)$ charge of its entrance. The work of physically
+dividing the bank is counted separately below.
+
+\paragraph{Ordinary batches.}
+For level $j\ge 2$ set $d'=d_{j-1}$. The first genuine entrance at level $j$ has at most
+$500A_{j-1}=O(Kd')$ edges, since the preceding level did not qualify. Later genuine entrances at this
+level use only those edges. For enclosed calls, ordinary batches charge incidences only at titles
+that were public at the preceding cutoff. To see this for the losing-bit test of Lemma~\ref{res:C.1}, observe
+that the private depot of Section~\ref{sec:E.2} supplies a neutral back. Its common reader gives the two
+arms equal value. The nonneutral cycle and one-piece tests of Sections~\ref{sec:E.3} and~\ref{sec:E.4} are needed
+only at genuine entrances. At an enclosed front, both bits require different incoming readers.
+This also holds in the last-scale fine test, since buyers with the same incoming reader have the
+same debit mark on each arm. For a funded dense exchange in Proposition~\ref{res:3.3.4}, the charged
+title straddles the score gap, or every candidate heavy title has positive score range. Again a
+charged title had different incoming readings. A title private at the parent's entrance could
+only have lost readers since then, so the charged title was public there.
+
+Count these public incidences at the preceding cutoff. From the first time a title is light,
+it contributes at most $d'$ incidences. A public heavy title belongs to an unretained component,
+so each of its buyers has at most $100K/T_{j-1}$ heavy neighbors. For each buyer, count her
+remaining heavy incidences the first time her heavy degree is at most this bound. Deletions
+can only shrink that set. Thus over the whole phase at most $O(Kd')$ distinct incidences can
+be charged at this level. At level one use the full $K^2$ incidences as the bound.
+An ordinary dense batch removes $\Omega(d_j)$ eligible incidences by Appendix~\ref{sec:E} and
+Proposition~\ref{res:3.3.4}, and an enclosed bottom batch removes $\Omega(d_H)$ by Section~\ref{sec:C.4}.
+Consecutive cutoffs have bounded ratio, so there are $O(K)$ such batches per level.
+Their total charge is $O(K\sum_j w_j)=O(K^3)$.
+
+\paragraph{Certificates and private prices.}
+The potential $\Phi$ of Section~\ref{sec:3.3(b)} counts weighted sets of at most
+$4K$ incidences drawn from at most $K^2$. It starts at $\exp(O(K\log(2K)))$, is at least one because there
+is a perfect matching, and does not increase along the phase, including at divisions. A factor-$K^{1/2}$
+decrease can therefore occur only $O(K)$ times. Each costs at most $w_1=O(K^2)$.
+
+In a private-price payment, Lemma~\ref{res:D.1} charges the deleted incidences using weights $1/D$,
+where $D$ is the title degree just before the batch in the verified sequence. Each such payment
+deletes weight greater than $1/8$. If $b'$ of the charged incidences disappear from a title of degree $D$,
+then $b'/D\le \sum_{r=D-b'+1}^{D}1/r$. For a fixed title and level these degree intervals are disjoint. The last
+batch that takes the degree below the cutoff contributes at most one, and all others contribute at
+most $\sum_{r=d}^{K}1/r$ where $d=d_j$ at a dense level or $d=d_H$ at the bottom. This is $O(1+j)$ per title.
+Multiplying by $O(w_j)$ per unit weight and summing gives $O(K\sum_j(1+j)w_j)=O(K^3)$.
+
+\paragraph{Stopping events.}
+At a fixed cutoff, a title loses heaviness at most once. A buyer's heavy degree can fall
+to one at most once and she can lose her last heavy edge at most once. To count changes in the heavy components, keep all $2K$ original vertices,
+making departed vertices isolated. Each split increases the number of components,
+and each vertex can depart only once. This gives $O(K)$ changes. A component that loses retained status
+without a split or departure loses its last buyer above the degree threshold $100K/T_j$.
+Each buyer crosses that threshold at most once. The graph crosses $500A_j$ at most once as well.
+These events cost $O(K\sum_j w_j)=O(K^3)$.
+
+At any one level, the verified stops for cumulative loss consume disjoint intervals of
+at least $A_H$ lost incidences by Section~\ref{sec:3.4(b)}. Their total charge over the levels is
+$O((K^2/A_H)\sum_j w_j)=O(K^2 T_H)=O(K^3)$, since $T_H=O(\log^5(2K))$.
+There are at most $K$ genuine divisions and one completion along the phase, with
+$O(K^2)$ charged to each before physical compilation.
+
+\paragraph{The sparse bottom.}
+Each title can halve its degree $O(\log(2K))$ times. The first genuine sparse
+entrance has at most $500A_H$ incidences. Let $e$ and $\Delta$ be its current graph's edge count and largest
+buyer degree during a subsequent test, and let $m_H=\lceil K/T_H\rceil$. By Lemma~\ref{res:C.2} and Lemma~\ref{res:C.5}, a
+genuine sparse batch deletes $\Omega(\min\{m_H,\Delta\})$ edges. There are $O(A_H/m_H)=O(K)$ such batches
+with $\Delta\ge m_H$. If $\Delta<m_H$, the batch deletes $\Omega(\Delta)=\Omega(e/K)$ edges. Since all other operations also
+preserve or reduce $e$, there can be only $O(K\log(2K))$ such batches. Together with the halvings
+these charges fit $O(K^3)$, since $w_{H+1}=O(K^2/\log^3(2K))$.
+
+\paragraph{Summing the phases.}
+The preceding charges total $O(K^3)$ in a phase. Charge $O(K^2)$ to each
+entrant. The successive phases containing any buyer have sizes decreasing by at least a factor of
+two, so her total is $O(n^2\sum_{r\ge 0}4^{-r})=O(n^2)$. Summed over all buyers, this is $O(n^3)$.
+
+\paragraph{Small populations.}
+Consider a maximal subtree below the fixed population cutoff $K_0$. There are
+at most $k^2$ continuations on each fixed population and each proper split partitions its buyers, so
+the number of calls in the subtree is bounded in terms of $K_0$ alone. The bank at its root can contain
+arbitrarily many intervals. The division that supplied this bank also supplied its fixed-title scores.
+The rounding in Section~\ref{sec:B.4} reads new grant boundaries publicly. In Section~\ref{sec:B.3} the reserve
+boundaries are already public, and reading the at most $k$ final proportional cuts in all surviving
+measures costs $O(k^2)$ at that division. These readings, together with the old chart records, give
+the value of every child-bank component in its buyers' measures. Prefixes on the concatenated
+chart use these old sums and at most one new cut, and an interval uses at most two new endpoint
+readings. A genuine launch begins with unweighted cake on this chart. It goes directly to the
+last level, creates only its bounded stock of new pieces, and its continuing tail is a restriction of
+the recorded chart (Section~\ref{sec:H.1}). For a division, the direct rounding of Section~\ref{sec:B.4} preserves all
+previous witnesses and prescribed parts of the division plan. In Lemma~\ref{res:A.5} the number of new
+queries depends on $k$, the number $O(k^2)$ of moments and the prescribed accuracy, even when the
+input chart has many already recorded cells. These parameters are bounded in terms of $K_0$. The
+cost below each such entrance is therefore bounded, and the disjoint subtrees together cost $O(n)$.
+
+\paragraph{Implementing the divisions.}
+For a division of $u$ buyers in a phase with $K\ge K_0$, write $s=u-\max_l u_l$
+for the number outside the largest positive child, and $e_+$ for the distinct new comparisons
+settled by the triples of Section~\ref{sec:B.3}. Section~\ref{sec:B.5} bounds the amortized cost by $O(u^2(1+s)+ue_+)$,
+including any work inherited from the immediate parent. There are $O(H+1)=o(u^{0.05})$ refund
+labels because each trial level adds at most two and $K/2<u\le K$, as required by Section~\ref{sec:B.1}. At
+every proper division $s\ge 1$, and the positive child sizes satisfy
+$$
+ u^3-\sum_l u_l^3\ge u^3-u(u-s)^2\ge u^2 s.
+$$
+Thus the $u^2(1+s)$ terms sum to $O(n^3)$ over the division tree. A child inherits its buyers, title
+names and surviving comparisons. The auxiliary matching graphs used in rounding leave these
+names and the earlier guards in force. Every comparison counted in $e_+$ is permanently closed at
+that division, so the sum of the $ue_+$ terms is at most $n\cdot n^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{lb:thm} gives the lower bound. The protocol of Section~\ref{sec:3} returns a
+complete, exactly envy-free allocation for every legal sequence of replies and uses $O(n^3)$ queries
+by Lemma~\ref{res:3.5.1}.
+\end{proof}

@@ -1,0 +1,106 @@
+\section{Three finite facts used in the allocation}\label{sec:I}
+
+Section~\ref{sec:A.4} uses the first lemma to round fractional rates while preserving prescribed moments.
+Section~\ref{sec:B.2} uses the two market lemmas to price cells, control utility changes as cells are added,
+and allocate each cell whole.
+
+\begin{lemma}[Balancing ordered columns]\label{res:I.1}
+Let $A$ be a real $d$-by-$m$ matrix with its columns in a prescribed
+order. There is a vector $z\in[-1,1]^m$ with $Az=0$ for which at most $d$ positions can be marked so that, on
+each consecutive run of unmarked positions, $z$ is identically $+1$ or identically $-1$.
+\end{lemma}
+
+\begin{proof}
+For $d=0$ take $z$ identically one. For $d\ge1$, put the columns of $A$ in order on the unit cells
+of $[0,m]$ as constant vector densities. We seek a sign function whose integral against this density
+vanishes and whose sign changes at most $d$ times. Given $x=(x_0,\ldots,x_d)$ on the unit sphere $S^d$,
+cut $[0,m]$ into segments of lengths $mx_0^2,\ldots,mx_d^2$. On each nonempty segment use the sign of its
+coordinate. The resulting signed vector integral $F(x)$ is continuous because the endpoints move
+continuously and a coordinate changes sign only as its segment shrinks to length zero. Also
+$F(-x)=-F(x)$.
+
+A zero of $F$ will give the desired vector. Here is a parity argument for its existence. If $F$ never
+vanishes, normalizing it gives a continuous odd map $f:S^d\to S^{d-1}$. Triangulate $S^d$ by radially
+projecting the boundary of the convex hull of the signed unit coordinate vectors. In the first
+$j+1$ coordinate directions let $H_j$ be the closed hemisphere of $S^j$ with nonnegative last coordinate.
+Subdivide the flat faces barycentrically, then project. Continue subdividing before projection until
+the images under $f$ of neighboring vertices are less than $2/\sqrt d$ apart. This follows by uniform
+continuity, since each subdivision shrinks face diameters before projection by a factor at most
+$d/(d+1)$. Label a vertex by the index and sign of a largest absolute coordinate of its image. Break
+ties with the same index at antipodal vertices. Two vertices in one simplex cannot have opposite
+labels of the same index, since that coordinate would differ by at least $2/\sqrt d$.
+
+Call a simplex alternating when its labels have distinct absolute indices and alternate in sign
+after sorting by absolute index. In a $j$-simplex, $j\ge1$, count its alternating facets whose sorted
+labels start positive. In an alternating list, exactly the two end deletions leave an alternating list,
+and one of those starts positive. In a nonalternating list, a single equal-sign adjacency can be
+repaired by deleting either member, giving the same sign pattern both times. Any repetition of
+an index must then occur within that pair. With two or more equal-sign adjacencies no single
+deletion repairs them all. Thus the count is odd exactly for alternating simplices.
+
+Sum this parity over the top simplices of $H_j$. Interior facets occur twice. On the boundary $S^{j-1}$,
+alternating facets pair antipodally, one member in $H_{j-1}$ and one positive-starting member per pair.
+Hence the number of alternating top simplices has the same parity in $H_j$ as in $H_{j-1}$. There is one
+in $H_0$. There must then be an alternating $d$-simplex, which would need $d+1$ distinct indices from
+the $d$ coordinates of $f$. This contradiction gives a zero of $F$.
+
+Set $z_l$ to the integral of the sign on the $l$th unit cell at that zero. Then $Az=0$. For each interior
+dividing point mark one incident cell. There are at most $d$ marks, and an unmarked run cannot
+cross a sign change.
+\end{proof}
+
+\begin{lemma}[Fractional prices and adding a good]\label{res:I.2}
+Consider finitely many buyers with budget one
+and additive nonnegative values $v_{ig}$ for goods of unit supply. Each buyer has a private good that she alone
+values positively. There is a divisible allocation with utilities $u_i>0$ and prices $p_g=\max_i v_{ig}/u_i$. Each
+buyer spends one. Every positive-price good is exhausted and goes only to buyers attaining the maximum.
+The utility vector in an allocation satisfying these conditions is unique, and adding a good can only increase
+them weakly in every row.
+\end{lemma}
+
+\begin{proof}
+Maximize the product of the utilities on the compact feasible set. The private goods give a
+feasible positive product, so every maximizing utility is positive. Set the prices as in the statement.
+Unsold quantity of a positive-price good could raise some utility. Likewise, if a holder did not
+attain the maximum, transferring a small positive fraction to a maximizing buyer would increase
+$\sum_i\log u_i$. Thus every positive-price good sells to maximizing buyers, and buyer $i$ spends $u_i/u_i=1$.
+
+Conversely, suppose these price and allocation tests pass. For any feasible utilities $w_i$ the price
+inequalities give $\sum_i w_i/u_i\le\sum_g p_g=k$ where $k$ is the number of buyers. The arithmetic--geometric
+mean inequality gives $\prod_i w_i\le\prod_i u_i$, with equality only if $w_i=u_i$ for every $i$. This proves
+uniqueness and justifies checking support and spending in the finite computation of Section~\ref{sec:B.2}.
+
+Let $u_i'$ be the new optimal utilities after adding a good and put $r=\max_i u_i/u_i'$. Suppose $r>1$
+and let $S$ be the buyers attaining it. Every old positive-price good formerly held in part by a buyer
+in $S$ now has price exactly $r$ times its old price. This follows because its maximizing holder's
+ratio rose by $r$ and each outside buyer's ratio was multiplied by a smaller factor. Only $S$ can now
+hold it. These goods formerly returned at least $|S|$, the amount spent by $S$. At the new prices $S$
+would have to spend at least $r|S|$, exceeding its budget. Hence $r\le 1$. Zero-price goods contribute
+nothing to these expenditures.
+\end{proof}
+
+\begin{lemma}[Assigning whole goods]\label{res:I.3}
+Take the fractional allocation of the preceding lemma and keep its
+prices. If $\Delta$ is the largest price, one can give each good whole to a maximizing buyer so that every buyer
+spends between $1-\Delta$ and $1+\Delta$.
+\end{lemma}
+
+\begin{proof}
+Ignore zero-price goods for now. Draw an edge from buyer to good when she holds a
+positive fraction, and give the edge weight equal to her spending on it. On a cycle add and
+subtract equal amounts alternately until one weight becomes zero. This preserves every buyer's
+spending and every good's price. Repeating leaves a forest on edges of the original support.
+
+Give each degree-one good to its unique buyer and subtract its price from her target of one.
+Root each remaining tree at a buyer. Process the buyers from root to leaves. A buyer may already
+have received her parent good. Give her child goods until she reaches her remaining target or
+exhausts them. Assign every other child good to one of its own child buyers, which exists since the
+remaining goods have degree at least two. The degree-one goods alone cannot exceed a buyer's
+original target, since those goods were already hers in the fractional allocation. If she reaches her
+remaining target with the parent good or a child good, the overshoot is at most that good's price.
+If she falls short, she received every child good, so her loss relative to the fractional allocation is at
+most her former share of the parent good. Each error is at most $\Delta$. All assigned goods used edges
+of the original maximizing support. Zero-price goods have zero value to everyone and can be
+assigned arbitrarily. In the market of Section~\ref{sec:B.2} a positive private good therefore stays with its
+owner. Discarding it subtracts precisely its price.
+\end{proof}

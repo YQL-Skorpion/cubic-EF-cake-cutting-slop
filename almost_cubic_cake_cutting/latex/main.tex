@@ -1,0 +1,32 @@
+% Compile twice with LuaLaTeX. No external figures or bibliography files are needed.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo,enumitem,booktabs}
+\usepackage[final,protrusion=true,expansion=true]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={A deterministic O(n cubed log n) protocol for exact envy-free cake cutting},
+  pdfauthor={Cake division research project},
+  pdfsubject={Deterministic Robertson--Webb query complexity}}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\alt}{\operatorname{alt}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\begin{center}
+{\LARGE A deterministic $O(n^3\log n)$ protocol for\\[3pt]
+exact envy-free cake cutting}
+\end{center}
+
+\input{sections/00_main_result}
+\input{sections/01_banks_labels_and_comparisons}
+\input{sections/02_rounding_a_division}
+\input{sections/03_placing_a_disagreement}
+\input{sections/04_ordinary_stage}
+\input{sections/05_correctness_and_cost}%
+\end{document}

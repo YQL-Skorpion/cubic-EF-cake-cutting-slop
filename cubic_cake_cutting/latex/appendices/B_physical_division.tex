@@ -1,0 +1,485 @@
+\section{Turning a fractional division into physical pieces}\label{sec:B}
+A fractional division gives each group a rate for its future bank and a lead over titles outside the
+group. This appendix turns those rates into disjoint physical pieces and preserves a lead large
+enough to cover every future grant to a rival. We round using representative readers and test the
+resulting grants in all relevant measures. Each failed test distinguishes two readers that previously
+shared a representative. If enough such differences accumulate, we use them to construct a
+division directly.
+
+\subsection{Testing a rounded grant in every reader's measure}\label{sec:B.1}
+Consider $m=O(k)$ destinations, called colors, with recorded step rates $f_j$ summing to one. Apart
+from $h$ identified exceptional colors, suppose the rates span a space of dimension at most $d_0$.
+Process the exceptional colors first. In the application $d_0$ is bounded, and there are $h=O(H+1)$
+exceptional refund colors, where $H$ is the last trial level and $h+1=o(k^{0.05})$. A budget bounds
+the number of ordinary representative classes in one attempt. Section~\ref{sec:B.4} begins another attempt
+when this count exceeds the budget and at least doubles that budget. Each ordinary reader
+needs all color values within $\eta$ of their targets. Some designated readers need the finer tolerance
+$\delta\le\eta$. Maintain a partition of ordinary readers with one representative per class, and include the
+designated readers individually in the calculations.
+
+The grants are made one color at a time. If $J$ is the set of waiting colors, $c\in J$ is next, and $C$ is
+the remaining cake, put
+$$
+F_J=\sum_{j\in J} f_j,\qquad p=f_c/F_J,\qquad \phi_j=f_j/F_{J\setminus\{c\}}\quad (j\in J\setminus\{c\}).
+$$
+At a zero denominator use equal fractions of the relevant color set. In the identity $(1-p)\phi_j=f_j/F_J$,
+both sides are then $1/|J|$ when $F_J=0$, and both sides are zero when $F_J>0$ and $F_{J\setminus\{c\}}=0$. The
+last color takes the remainder. Select a basis from $1,\phi_j$ in which each of these functions has
+coefficients of magnitude at most one. Represent the functions by a matrix, with one row per
+interval on which they are all constant, and choose a maximal independent set of rows. Among
+column subsets of the same size choose a largest absolute determinant on those rows. Cramer's
+rule gives the coefficient bound. A common positive denominator preserves dimension, and the
+values on its zero set and the constant add at most two dimensions. Thus at most $d_0+h+2$ basis
+functions suffice, and at most $d_0+2$ after all exceptional colors have been granted.
+
+For a physical grant $Y\subset C$ to $c$, test $\int_C g(\mathbf{1}_Y-p)\,dv_i$ for each basis function $g$. Removing $Y$
+makes $\phi_j$ the new target on $C\setminus Y$. Test error $e$ changes the intended total for any waiting color by
+at most $(d_0+h+2)e$ and also controls the granted mass via the constant. Across $m$ grants this
+gives thresholds $e_o=\eta/[2m(d_0+h+2)]$ and $e_f=\delta/[2m(d_0+h+2)]$ for ordinary and designated
+readers.
+
+For $R$ representatives in total, including designated readers, the binary decision whether cake
+goes to $c$ has $D=O((d_0+h+2)R)$ moments, falling to $O((d_0+2)R)$ after the exceptional colors.
+Require error $e_f/4$ for them. While $R<k^{0.95}$, Lemma~\ref{res:A.5} gives $O(kD)$ queries and $O(D)$ new
+public ends. Their public readings test the grant in every row. If an ordinary reader fails, her test
+and her representative's differ by at least $e_o/2$. Extend the test integrand by zero to the original
+chart. It is a recorded step function of absolute value at most one. Its maximal constant chart
+intervals are the logical atoms for this test. Adjacent chart components belong to the same atom
+when the integrand agrees across their join. With at most $M$ atoms, summation by parts bounds
+the test difference by $2M$ times the largest difference of normalized prefix readings. Read a prefix
+with difference at least $e_o/(4M)$ publicly. An empty gap of width at least $e_o/(4Mk)$ between the
+two values separates these readers. Split every class at the midpoint and retry this color on the
+same available cake, keeping the grants already accepted in this attempt. The partition persists
+across attempts, so there are at most $k-1$ failures on the original bank.
+
+Each attempt accepts $O(k)$ colors. The budget-doubling rule of Section~\ref{sec:B.4} permits $O(\log(2k))$
+attempts. Let $b\ge0$ bound the precision exponent, so that the inverse of the smallest requested
+error is $k^{O(b+1)}$. The logical-atom count grows by $O((d_0+2)(b+1)k^2\log(2k))$ beyond the input
+count. The input has polynomially many atoms by Appendix~\ref{sec:H}. The moment-rounding depth
+depends logarithmically on inverse accuracy. Changing a fixed precision exponent therefore
+changes the constant in the atom count, while a common polynomial degree still bounds $M$.
+Consequently every separating prefix gap is at least $\eta/P_0^{a_0}$, with an absolute $a_0$ and $P_0=L_0(k+2)$
+for a sufficiently large fixed integer $L_0$. Section~\ref{sec:G.4} verifies the accuracy exponents at the calls.
+
+There are $O((h+1)R)$ moments per exceptional step and $O(R)$ afterward. Successful grants
+in one attempt cost $O(hk(h+1)R+k^2 R)=O(k^2 R)$. These costs sum geometrically over the
+doubled budgets. Up to a last budget of order $R$ there have been $O(R)$ failures. Even charging
+$O(k(h+1)R)$ per failure gives $O(k^2 R)$ since $R<k^{0.95}$ and $h+1=o(k^{0.05})$. This includes the last
+test that crosses the threshold.
+
+\subsection{Allocating a bank accurately around existing holdings}\label{sec:B.2}
+The direct division will offer different pieces to buyers on opposite sides. It also needs to allocate
+the rest of the working bank while keeping the holders close to their favorite titles. This is where
+we use a price grid.
+
+\begin{lemma}[Accurate allocation with fixed holdings]\label{res:B.1}
+Suppose at most $k$ positive buyers have a
+recorded bank $V$ and an open matching with row shortfall at most $3(1000k)^{-8}v_i(V)$. Given $b>0$, one
+can allocate all of $V$ and assign the titles by an open matching, with open shortfall at most $k^{-b}v_i(V)$.
+For sufficiently large $k$ this costs $O((b+1)k^{45/16}\log(2k))$ queries. Each final holder gains at least
+$v_i(V)/(2k)-k^{-b}v_i(V)$ over her initial assigned value. For the accuracy conclusion alone it also suffices
+that, in the first grid-utility units defined in the proof, the input matching has supporting subsidies of range
+at most $a/20$, where $a=10^{-5}k^{-1/16}$.
+\end{lemma}
+
+\begin{proof}
+In each round, divide the bank into cells with small equilibrium prices and assign whole
+cells to buyers. Reserve some cells to set the following round's price units and withhold others to
+correct the sizes of the current grants. First consider an arbitrary grid price bound $0<P<1$.
+
+\paragraph{Constructing the grid.}
+If the number $p\le k$ of active buyers is zero, finish at the null matching.
+If $p=1$, give the bank to its sole title. Otherwise let $V_{\mathrm{grid}}$ be the bank now being priced and
+normalize each active measure to one on it for the grid construction. This bank will be $V$ in the first
+round and $B_t$ at round $t$. Regard a cut cell as one divisible good of unit supply. Buyer $i$ has income
+one and a private fictitious good worth $\delta_0=P/(4k)$ only to her. Use the finite equal-income
+equilibrium of Lemma~\ref{res:I.2}. Its utilities $u_i$ maximize $\sum_i\log u_i$. Adding a cell weakly increases
+each buyer's equilibrium utility~\cite[Proposition~2(ii)]{ref5}. The price of good $S$ is $p_S=\max_i v_i(S)/u_i$.
+Positive-price goods go only to maximizing buyers, and everyone spends one. Before any real cell
+is added, each buyer obtains only her private good and has utility $u_i=\delta_0>0$. To compute the
+equilibrium from a recorded table enumerate spending supports on positive-price goods. Along a
+support edge $u_i p_S=v_i(S)$ fixes ratios within its connected component. The component income
+fixes the price scale. An expenditure flow and the inequalities $v_i(S)\le u_i p_S$ verify the candidate.
+
+Advance along the chart to its next prescribed join or its end. Every buyer with sufficient
+value remaining before that boundary marks $Pu_i/2$ from the current start. End the new cell at
+the earliest mark, or the prescribed boundary if no mark fits. A cell stopped by a mark raises
+$\sum_i\log u_i$ by at least $\log(1+P/2)$ because its attainer can keep her bundle and take this cell. Since
+$\delta_0\le u_i\le1+\delta_0$, there are $O(p\log(2k/P)/P)$ such cells at $O(p)$ queries each. A prescribed join
+adds at most one other stop. The cell costs at most $P/2$ when cut, and utility monotonicity
+preserves this bound at the final prices.
+
+At the final grid $1=\sum_{S\ \mathrm{real}}v_i(S)\le pu_i$, since total spending is $p$. The private good's price
+$\delta_0/u_i$ is at most $P/4$. Lemma~\ref{res:I.3} assigns whole goods to maximizing buyers at the same prices
+with every buyer's spending differing from one by at most the price of the most expensive
+good~\cite{ref6}. Enumeration suffices on the known table. Removing the private good from its owner
+leaves a real stack $Z_i$ of price $g_i\in[1-3P/4,1+P/2]\subset[1-P,1+P]$. Place zero-price cells
+arbitrarily. Then $v_i(Z_i)=g_iu_i$, $v_h(Z_i)\le g_iu_h$ for all $h$, and, on returning to original units,
+$v_i(V_{\mathrm{grid}})/k\le u_i\le(1+\delta_0)v_i(V_{\mathrm{grid}})$.
+
+\paragraph{Withdrawing whole cells.}
+We will use this operation twice in a round. Take any disjoint stacks,
+including stack remainders, each of price $g_i\le2$, with individual cells of price at most $P$. For
+$0\le\lambda_i\le z\le1$ we can withdraw whole cells of price in $[\lambda_i g_i-2P,\lambda_i g_i]$ from each stack, so their
+union is worth at most $12z\log(2k)v_h(V_{\mathrm{grid}})$ in every row. Ignore zero-price cells. Arrange the cells
+on a circle with their prices as lengths. Start a window of length $\lambda_i g_i$ at a uniform offset and
+take the whole cells it contains. Only the two endpoint cells can be lost. Each cell is kept with
+probability at most $\lambda_i$, so the expected total in row $h$ is at most $zv_h(V_{\mathrm{grid}})$. A stack contributes at
+most $4zv_h(V_{\mathrm{grid}})$ since $v_h(S)\le u_hp_S$ and $u_h\le2v_h(V_{\mathrm{grid}})$. Take independent offsets. In units of
+$4zv_h(V_{\mathrm{grid}})$ the contributions $X_i\in[0,1]$ have $\sum_i\mathbb E X_i\le1/4$, whence
+$$
+\mathbb E\exp\Big(\sum_i X_i\Big)\le\exp((\mathrm e-1)/4)
+$$
+by $\mathrm e^x\le1+(\mathrm e-1)x$ on this interval. A union bound over the rows gives the asserted constant.
+Zero rows or withdrawals need no test. The outcomes change only at cell boundaries, so we can
+select one that passes from the stored readings.
+
+\paragraph{One round.}
+Keep the initial $k$ for all rounds and put
+$$
+J=\lceil k^{1/4}\rceil,\quad a=10^{-5}k^{-1/16},\quad s=\frac{a}{10^4J^2},\quad
+P=\frac{a}{10^6J\sqrt k},\quad \pi=2P,\quad \gamma=\frac{a}{10^6k^{10}}.
+$$
+At round $t$ the available cake is $B_t\sqcup L_{t-1}$, initially $B_0=V$, $L_{-1}=\varnothing$. The grid on $B_t$ supplies
+utilities $u_i$. The entrance condition requires that the current fixed matching $M$ have supporting
+subsidies $q_l$ of minimum zero and range at most $a/20$ in these utility units. Optimizing the initial
+matching gives this because its summed shortfall in grid units is at most $3k^2(1000k)^{-8}$, which
+bounds the supporting range by Section~\ref{sec:A.1}.
+
+Withdraw fraction $a$ of every stack by the whole-cell rule. Call the union $R$. Each owner's
+entitlement $R\cap Z_i$ is worth at least $(ag_i-2P)u_i\ge au_i/2$. Build the next grid on $B_{t+1}=R\sqcup L_{t-1}$
+in stack order on $R$, with a join at each stack change and $L_{t-1}$ appended as one chart. Write $u_i^*$ for
+its grid utilities and $r_i=u_i/u_i^*$. These disjoint entitlements are unions of next-grid cells whose
+prices sum to at most $k$, so $\sum_i r_i\le2k/a$.
+
+The desired price of the grant to $M(i)$ in the old grid is $1-4a+q_{M(i)}+b_i$, with $b_i=sr_i$ for
+$r_i\le J$ and $b_i=sJ+3\pi$ otherwise. The remaining stack has price in $[1-2a,1+a]$. The withdrawal
+that would leave the desired price is a fraction in $[0,7a]$. On stacks with $r_i\le J$ use the whole-cell
+rule. On the other at most $2k/(aJ)$ stacks use Lemma~\ref{res:A.5} to round that uniform fraction to
+accuracy $\gamma$ in every positive reader's units on that stack. Let $L_t$ be the union withdrawn.
+
+Write the nominal grant as $1-4a+q_{M(i)}+d_i$. For a whole-cell grant, $b_i\le d_i\le b_i+\pi$, since
+at most two endpoint cells were omitted from the withdrawal. For a rounded uniform split take
+$d_i=b_i$. In her $u_i$ units the holder gets at least the nominal amount minus $O(\gamma)$, and in her $u_h$
+units any reader $h$ values it at most the nominal amount plus $O(\gamma)$. These statements follow from
+maximizing ownership for whole cells and $v_h(Z_i)\le g_i u_h$ for the rounded fraction. In particular
+every $r_i>J$ has the same maximal $d_i$.
+
+\paragraph{Why the next round starts supported.}
+In $u_i^*$ units the grant and the old support give buyer $i$ an
+advantage over $M(j)$ of at least $r_i(d_i-d_j)-O(\gamma r_i)$. Temporarily subtract $\Phi(d_j)=d_j^2/(2s)$ from
+column $M(j)$. For $r_i\le J$ use the identity
+$$
+r_i(d_i-d_j)-\Phi(d_i)+\Phi(d_j)=\frac{(d_j-sr_i)^2-(d_i-sr_i)^2}{2s}.
+$$
+For $r_i>J$ replacing $r_i$ on the left by $J$ gives a lower bound, because $d_i$ is maximal. Thus the sum
+of row shortfalls on the corrected table is at most $5k\pi^2/s+O(\gamma\sum_i r_i)<a/1000$, and the range of
+$\Phi$ is at most $(sJ+3\pi)^2/(2s)<a/1000$. Support an optimal matching on that table. Its subsidy
+range is at most the summed shortfall. Subtract the column corrections $\Phi$ from the subsidies and
+shift their minimum to zero. This supports the actual table with range below $a/20$.
+
+In the first round $i$'s then-matched title receives at least $(1-4a-O(\gamma))u_i$, after a preliminary
+rematch that cost her at most $3k^2(1000k)^{-8}u_i$. That title remains open and keeps its grant. Since
+$u_i\ge v_i(V)/k$, the final shortfall bound against this title implies the claimed gain. Give the round's
+grants to their fixed labels. The remaining cake is exactly $B_{t+1}\sqcup L_t$ and the support is already
+expressed in the next-grid units. Each buyer is positive on $B_{t+1}$ by her entitlement.
+
+For a fixed reader write $y_t=v_i(B_t)$ and $y_{-1}=0$. The whole-cell bound applies to $R$ and the
+whole-cell part of $L_t$, while the uniform withdrawals in $L_t$ together cost at most $(7a+\gamma)y_t$. Thus
+$v_i(R),v_i(L_t)\le\xi y_t$ for $\xi=C'a\log(2k)$, an absolute $C'$. We have
+$$
+y_{t+1}\le\xi(y_t+y_{t-1}),\qquad y_t\le(2\sqrt{\xi})^t y_0
+$$
+by induction for $\xi\le1$. To finish, keep the supported matching and give the whole remaining bank
+to one assigned title. The regret is at most $(1+a/10)y_t+\xi y_{t-1}$. For sufficiently large $k$, $2\sqrt{\xi}\le
+k^{-1/50}$, so $\lceil50(b+1)\rceil$ rounds suffice. Per round the grid costs $O(k^2\log(2k)/P)$ including $O(k^2)$
+readings at stack joins. The uniform splits cost $O((k/(aJ))k^2\log(2k))$. Both are $O(k^{45/16}\log(2k))$.
+\end{proof}
+
+\subsection{Using a measured gap to divide the buyers}\label{sec:B.3}
+Suppose a step function $Q:U\to[0,1]$ with $O(k)$ recorded breakpoints has an inverse-polynomial
+gap $\Gamma$ between the normalized means of two groups of positive buyers. Section~\ref{sec:B.4} obtains such
+a statistic by repeatedly distinguishing readers. The other input is the saved unspent account
+of the trial. It has at most $2H+O(1)$ refund titles, residual density $w\ge r_*>0$ with an inverse-polynomial
+lower bound, positive-row shortfall at most $N^{-8}$ in residual-bank units for $N=1000k$,
+and an actual favorite in every null row, as required in Section~\ref{sec:3}. A title is mixed if it still has open
+readers on both sides. We remove these conflicts by offering pieces whose rankings differ across
+the gap. The offer must leave enough physical cake to complete the division after the conflict has
+been settled.
+
+\paragraph{Preparing the three portions.}
+Put $\alpha=N^{-30}$, $h=\alpha\Gamma/(100k^2)$, and $\rho=hN^{-10}$. Choose inverse-polynomial
+$e\ll\rho N^{-20}\min\{\Gamma,\tau_{\mathrm{next}},N^{-12}\}$, where $\tau_{\mathrm{next}}$ is the shortfall allowed in the children. In
+the first round pay the refunds while rounding two disjoint sets $T,R$. The option pairs will come
+from $T$ and the next round will use $R$. If $w\ge r_*>0$ is the residual density after refunds, take
+rates $\lambda\alpha,\lambda\rho$ with $\lambda=r_*/8$ and use units $s_i=\lambda v_i(U)$. In every later round the working bank is
+the preceding $R$, its value is now $s_i$, and the new $T,R$ have rates $\alpha,\rho$. Call the remainder of the
+working cake $L$.
+
+Use Lemma~\ref{res:A.5} to round both mass and $Q$-integral of each reserve to error $es_i$ per row. For
+the initial refunds divide this tolerance among the refund labels so total error is at most $es_i$. Read
+each new $T,R$ boundary publicly. If there are $O(H+1)$ refund labels as in Section~\ref{sec:B.4}, their total
+values require one moment per label per reader, and the two reserve masses and means contribute
+only $O(k)$ more moments. Lemma~\ref{res:A.5} therefore gives initial cost $O(k^2(H+1)\log(2k))$, including
+public readings. Subsequent rounds cost $O(k^2\log(2k))$ each for these steps. On either reserve
+the change in conditional mean is at most $2e/(\rho-e)$ after dividing by its mass. Our tolerance
+preserves a gap above $\Gamma/2$ through $k^2$ rounds, more than the $O(\log(2k))$ rounds proved below.
+Fix the null buyers at their favorite titles.
+
+\paragraph{Choosing which readers compare.}
+At each mixed title start a quota of one for each side. For
+sizes $s\le t$, assign to every smaller-side reader $d=\min\{q,\lfloor t/s\rfloor\}$ opposite readers, with disjoint
+target sets at that title, where $q$ is the smaller side's current quota. Double it if $d=q$. Each pairing
+specifies a triple consisting of the title and its two readers. There are $M\le k^2$ triples per round.
+
+\paragraph{Offering the choices.}
+For a triple let $m$ be the midpoint of its readers' $Q$-means on $T$. Make
+two pieces there with rates $(1+Q-m)/(2M)$ and $(1-Q+m)/(2M)$. The rates over all $M$ pairs
+sum to one. Before rounding, the two readers prefer opposite pieces with differences at least
+$(\alpha-e)\Gamma s_i/(4M)$. Use Lemma~\ref{res:A.5} with just these two readers named for each pair, at accuracy
+$hs_i/4$. This costs $O(kM)$ including public readings and each named preference still exceeds $hs_i$.
+If no title is mixed in the first round, return the whole of $T$ to $L$ and proceed with empty offers.
+Then $L\sqcup R$ exhausts the cake left after the refunds.
+
+At each title post a score for each buyer equal to its old holding plus her larger value in each
+of its option pairs. Initially $L$ retains over three quarters of each residual value, the old regret was
+at most $N^{-8}$ in residual units, and the options add at most $v_i(T)\le(\alpha+e)s_i$ to regret. With the
+refunds' errors this is below $3N^{-8}v_i(L)$. In a later round $L$ retains at least $0.9s_i$ and the incoming
+regret is below $N^{-12}s_i$.
+
+Use Lemma~\ref{res:B.1} with the posted scores on the positive titles to allocate $L$ to accuracy $es_i$.
+This is inverse-polynomial relative accuracy since $s_i/v_i(L)\ge\lambda$ even in the first round. At each
+title give the holder her preferred arm in every pair. She realizes her posted score while each
+rival title realizes at most its posted score in her row. Consequently her regret is at most $es_i$. In
+every triple, a reader whose preferred arm was lost trails at that title by at least $(h-e)s_i$. Close
+these incidences and save the unused arms separately. Only $R$ funds later working grants. Since
+$v_i(R)/s_i\in[\rho-e,\rho+e]$, the next entrance regret is at most $e/(\rho-e)<N^{-12}$ in its bank units.
+In the first round the gain guarantee of Lemma~\ref{res:B.1} and the nonnegative posted options raise
+each positive holder's score by at least $v_i(L)/(2k)-es_i$ over her entry holding. This covers every
+frozen title with margin $N^{-9}s_i$. Later losses against her previous matched title total less than $2e$
+times her first unit.
+
+\paragraph{Counting the triples.}
+A smaller-side reader who survives a round closes every one of her
+assigned opponents. Charge her triples to those departures. A departing reader can charge her
+last $d\le q$ triples to herself and the $q-1$ opponents removed in her side's previous doublings.
+Targets within a round were disjoint, so each closure pays at most twice. A quota doubles
+$O(\log(2k))$ times. In any other round half the smaller side leaves, or its survivors remove at least
+$(s/2)\lfloor t/s\rfloor\ge t/4$ opponents. Each title thus finishes in $O(\log(2k))$ rounds, and the titles proceed
+together. Including the first allocation with possibly empty offers, the total is $t_0=O(\log(2k))$.
+
+\paragraph{Allocating the unchosen arms.}
+Let $Z$ be their union and $S$ the last $R$. Concatenate the components
+of $Z$ as a chart using the public option and $T$ endpoints. We have $v_i(S)\ge\lambda(\rho/2)^{t_0}v_i(U)$,
+so $b=O(\log(2k))$ suffices for $k^{-b}v_i(Z)\le ev_i(S)$. Run Lemma~\ref{res:B.1} on $Z$ with empty holdings,
+positive readers and all comparisons open. Attach each buyer's grant to her final matched title.
+Readers null on $Z$ get empty grants. If all are null, give $Z$ to any positive title. Each buyer's added
+value is within $ev_i(S)$ of her largest added rival grant.
+
+Before attachment each rival closed by an option trails its witness by at least $(h-\rho-2e)$
+times the unit in that round. A maximum among her initially open positive titles remains open,
+since each closed title has a strictly better witness among them. The final matched title is within
+$ev_i(S)/(\rho-e)$ of that maximum. After attachment it beats every such rival and every frozen title
+by more than $v_i(S)$. The earlier guards already covered all $U$. Every remaining positive title is
+now read only by buyers on its holder's side. To divide $S$ proportionally, with $j$ buyers left ask
+each for a $1/j$-mark on the remaining chart. Give the earliest marker that prefix. Each other buyer
+retains at least $(j-1)/j$ of her remaining value, so every final share is worth at least $v_i(S)/k$ to its
+recipient. Pool the shares on each side to form its child bank. The final regret $[e/(\rho-e)+e]v_i(S)$
+therefore meets the next entrance tolerance. If $e_{\mathrm{cl}}$ comparisons close, the triples cost $O(ke_{\mathrm{cl}})$.
+The initial $O(k^2(H+1)\log(2k))$ reserve preparation and the subsequent $O(k^2\log(2k))$ per round
+both fit $O(k^{45/16}\log^2(2k))$, since $H+1=O(1+\log\log k)$ here. The repeated allocations and
+the final allocation on $Z$ at cost $O((b+1)k^{45/16}\log(2k))$ fit the same term. Thus the total is
+$O(ke_{\mathrm{cl}}+k^{45/16}\log^2(2k))$.
+
+\subsection{Choosing between the proposed division and a measured one}\label{sec:B.4}
+An ordinary plan comes from a measured gap, a component split, or a null row. If its largest
+group must supply extra representatives for rounding, we prepare a second division inside that
+group to account for the extra readings. The receiving child starts with a prescribed plan, in which
+its two sides are already specified. Both kinds of plan use the same rounding procedure.
+
+Start with a fractional division on $U$ of parameter $\beta$ and spare $S\ge\beta$. Freeze the null buyers at
+their assigned titles. Optimize the planned matching in each positive part. By Section~\ref{sec:A.1} a buyer
+loses at most $k\tau_k\beta$ against her previous title, and the subsidies supporting the new matchings
+total less than $\beta/8$ over all parts. Add these subsidies and $\beta/(8k)$ at each positive title. All
+within-part comparisons are now supported, and every open outside title trails by at least $\beta/(20k)$
+in a positive row. Indeed previously separated parts lose at most $O(k^2\tau_k\beta)$ in rematching and
+supporting. A formerly within-part null title is covered by the positive-title bonus. Null rows see
+no change.
+
+With $P_0=L_0(k+2)$ from Section~\ref{sec:B.1} choose
+$$
+\Lambda=P_0^{-D_0},\qquad
+\gamma_0=\beta/P_0^3,\qquad
+\eta=\Lambda^{10}\gamma_0,\qquad
+\delta=\Lambda^5\eta.
+$$
+Give each part a bank at rate $\gamma_0$. A frozen title can receive the null group's bank. An ordinary plan
+has $\beta\ge P_0^{-b_0}$ for an absolute $b_0$. For a prescribed plan we require $S\ge3/4$ and $\beta\ge\Lambda^{30}$. First fix the
+exponent $a_0$ from the common polynomial degree in the atom count of Section~\ref{sec:B.1}, using the
+tolerances $\eta,\delta$. A fixed precision exponent affects only the multiplicative atom bound. Then choose $D_0>\max(a_0+12,b_0+8,T_0+8)$, where
+$N^{-T_0}$ is the strongest required next true entrance tolerance. Take $L_0$ and, if necessary, the absolute
+population cutoff large enough to absorb the resulting fixed factors. On a first attempt
+divide the available balance equally among the titles. After a restart, first set aside the two
+families of options described below, then divide the remaining balance equally. Cross margins exceed $20\gamma_0$
+before rounding.
+
+The rounding test in Section~\ref{sec:B.1} treats crop refunds as exceptional colors. A measured plan
+releases the current fees and gives each title its refund, its effective allocation times the residual
+density $w$, and a common balancing rate. Apart from the $2H+O(1)$ crop-refund titles, label and
+bank rates lie in the span of the constant, the common functions, $w$, and $wQ_E$, where $Q_E$ is the
+separating statistic on the effective bank. Graph and null plans add only constants to the common
+functions, and the optional families below add only one statistic. Each refund contributes just its
+total value in a row as one moment. This proves the initial $O(k(H+1))$ moment count used in
+Section~\ref{sec:B.3}.
+
+\paragraph{How disagreements change the budget.}
+Take a largest positive part $C$, and let $s=k-|C|$. The
+ordinary readers are the $p$ buyers positive on $U$. Begin with these buyers in one representative
+class and budget $8(s+1)$. Round label and bank rates by Section~\ref{sec:B.1}, with accuracies $\eta$ and $\delta$.
+Keep the same order of the original chart through all attempts. Within an attempt keep fixed the
+designated readers and the statistic for their option pieces. Process exceptional refund labels first,
+leaving a bounded span after they are gone.
+
+Let $r$ be the number of ordinary classes and $t$ the number of designated buyers. Before another
+cut, stop if $r+t\ge k^{0.95}$. Otherwise, if $r$ has exceeded the budget, designate one member of $C$
+from every class meeting $C$, retaining an existing designated buyer when possible. Restart with
+budget $2r$. There are $t\ge r-s$ designated buyers. Since $r>8(s+1)$ at a restart and $r\le k$, we
+have $s<k/8$ and hence $|C|>k/2$. A prefix test splits each class into at most two, so $r$ is at most
+twice the previous budget and successive budgets at least double. Designated readers stay in
+distinct ordinary classes as those classes only refine.
+
+The failed tests now supply a statistic that separates these classes. Let $m_0$ be the number of
+recorded separating prefixes. For $m_0>0$, average their indicators after giving each a coefficient
+from a grid of $P_0^6$ equally spaced values in $[0,1]$. For any two buyers from different classes a
+prefix has mean difference at least $\eta/P_0^{a_0}$. With all other coefficients fixed, the proportion of grid
+values for that prefix giving an absolute difference below $d=\eta/P_0^{a_0+7}$ in the average is at most
+$2m_0dP_0^{a_0}/\eta+2/P_0^6$. Since $m_0\le k-1$ and there are at most $k^2$ pairs, a union bound is less than
+one. Enumerating coefficients yields a $Q:U\to[0,1]$ separating every pair of distinct classes by at
+least $d$ in normalized physical means. Readings at its breakpoints are already recorded.
+
+If $r+t\ge k^{0.95}$, restore $U$ and its unspent account. There are $r\ge k^{0.95}/2$ ordinary classes. Take
+a representative of each class and a central gap between their $Q$-means. Among all positive buyers
+it contains a consecutive subgap of width at least $d/(k+1)$, with $\Omega(k^{0.95})$ buyers on each side.
+Apply Section~\ref{sec:B.3}. Section~\ref{sec:B.5} charges that work to the two sides of the division.
+
+\paragraph{Why center the options at the median?}
+If rounding succeeds after a restart, we must still pay for distinguishing the $t$ designated
+buyers. We will give $C$ a prescribed division with many buyers on each side. Use two families
+of pieces, $X$ and $Y$, whose rates add to a constant. Giving everyone one of each would cancel
+the difference in their rates. Instead, let buyers who strongly prefer $X$ take two copies of $X$,
+and likewise for $Y$. With equal supplies we need equally many $XX$ and $YY$ bundles. Buyers
+near the median can take the remaining pieces at small loss. This inventory calculation concerns
+all $p$ positive buyers, even though only $C$ needs the next division.
+
+At a restart use the separating prefixes recorded so far to fix $Q$ for the attempt. Write
+$q_i=\int_U Q\,dv_i/v_i(U)$ and let $c_0$ be the score at rank $\lceil p/2\rceil$ among all $p$ positive buyers in increasing order.
+For $X$ and $Y$ respectively, round $p$ copies of $\Lambda(1+(Q-c_0)/4)$ and $\Lambda(1-(Q-c_0)/4)$ along
+with the base grants and banks. The options together cost $2p\Lambda<S/4$ before the equal
+balancing grants. Process exceptional refund titles first, as in Section~\ref{sec:B.1}. If instead
+the stopping threshold is reached, compute $Q$ afresh using all the separating prefixes.
+
+On success each bank is worth $\gamma_0\pm\eta$ in every positive row. The bases alone have
+within-part shortfalls at most $2\eta$ and outside margins above $20\gamma_0-2\eta$. This suffices
+when there are no options. With options, keep all values in parent bank units until the last step.
+
+\paragraph{One piece separates the buyers.}
+In each family separately, take a maximum-weight assignment to the $p$ buyers and supporting
+subtractive prices of minimum zero. Every price is at most $2\eta$ by comparison with a free copy.
+Write $\theta_i$ for buyer $i$'s best net value in $X$ minus her best net value in $Y$. A family's net
+maximum lies between its smallest and largest raw values. Thus
+$$
+  \left|\theta_i-\tfrac12\Lambda(q_i-c_0)\right|\le 2\eta,
+  \qquad\text{with }2\delta\text{ in place of }2\eta\text{ for designated buyers.}
+$$
+Put $g=\Lambda d/(8p)$. Two designated premiums differ by at least $\Lambda d/2-4\delta>pg$.
+The premium at rank $\lceil p/2\rceil$ is within $2\eta$ of zero, since every order statistic changes
+by at most the largest perturbation. In sorted order, take the maximal block containing this
+rank whose successive gaps are at most $g$. Its width is less than $pg$, so it contains at most
+one designated buyer and every premium in it has magnitude at most $3\eta$.
+
+Let $a$ buyers lie above the block and $b$ below. Both counts are at most $p/2$ and their sum
+is at least $t-1$. For $a\ge b$, add $x=\max_{\rm block}\theta_i+g/2$ to all $X$ prices.
+The $a$ buyers above the block take their assigned $X$ pieces and all others their assigned $Y$
+pieces. For $b>a$, use $x=\min_{\rm block}\theta_i-g/2$, so just the $b$ buyers below the block
+take $Y$. The adjustment can have either sign and $|x|\le4\eta$. Each buyer now holds a
+\emph{primary} net favorite with advantage at least $g/2$ over the opposite family. The smaller
+side has $\max(a,b)$ buyers. Each side therefore contains at least $(t-1)/2-s>t/3$ members
+of $C$, since $t\ge r-s>7s+8$ at the restart.
+
+\paragraph{The second piece can move with the base.}
+Give everyone above the block a second $X$, everyone below a second $Y$, and the block
+whatever remains, one each. For $a\ge b$ the unused quantities are $p-a\ge a$ of $X$ and
+$a\ge b$ of $Y$. For $b>a$ they are $b\ge a$ of $X$ and $p-b\ge b$ of $Y$. At the original
+prices the assigned family loses at most $3\eta$ in net value, by the bound on the block and
+monotonicity outside it. Any copy is within $2\eta$ of its family's net maximum in raw value.
+Thus the raw shortfall on the second piece is at most $7\eta$.
+
+This error can exceed the entire separating margin. Attach only the second pieces to the
+current base titles and rematch these augmented bases within each positive part. Before
+rematching their shortfalls are at most $9\eta$ and outside margins at least $20\gamma_0-9\eta$.
+Section~\ref{sec:A.1} gives a maximum-weight matching with shortfalls and supporting subsidies at most
+$9k\eta$. Now attach each buyer's primary piece to her new title and subtract its adjusted price
+from the subsidy. The adjusted prices have range at most $2\eta+|x|\le6\eta$. The supports add, preserving the full $g/2$ advantage across families. The
+combined subsidy range and actual within-part shortfalls are at most $R=(9k+6)\eta$.
+The physical outside margins exceed $20\gamma_0-(9k+15)\eta>18\gamma_0$, enough to cover
+any one outside bank. Frozen titles receive no options and null buyers see no change.
+
+\paragraph{Passing the division to the child.}
+In $C$ shift the combined subsidies to minimum zero and divide them by $\gamma_0$ to obtain
+constant rates. These spend at most $kR/\gamma_0<1/4$. A buyer values her new bank at
+$z_i=\gamma_0\pm\eta$. In child units the comparison error from this change of units is at most
+$$
+   \frac{R\eta}{\gamma_0(\gamma_0-\eta)}
+      \le 20k^2\Lambda^{20}\le\tau_{|C|}\Lambda^{15}.
+$$
+Since $d>\Lambda\eta$, the advantage $g/(2z_i)>\Lambda^{12}/(32p)$ leaves more than
+$4\Lambda^{15}$ after this error. The two primary families therefore prescribe a division of
+parameter $\Lambda^{15}\ge\Lambda_C^{30}$, where $\Lambda_C$ is evaluated at $|C|>k/2$.
+The actual pre-grant shortfall is at most $R/(\gamma_0-\eta)$ and meets the next entrance tolerance as well.
+
+The parent has paid the crop refunds to the prescribed accuracy. No crop-refund titles remain
+on the receiving bank. If $|C|$ is at most half the current phase entrance size, open its new phase
+on this bank. Apply the prescribed division immediately. Every buyer in $C$ values the bank at
+least $\gamma_0-\eta>0$ in her parent units. Below the absolute size cutoff apply Lemma~\ref{res:A.5}
+directly to the base titles and banks with $O(k^2)$ moments at accuracy $\eta$, also in a prescribed
+division.
+
+\subsection{What each division costs}\label{sec:B.5}
+If all rows are null, finish. Otherwise freeze the null buyers at their favorites. If a frozen part
+receives a bank, the outside guards of Section~\ref{sec:B.4} allow one of its titles to take the whole bank.
+Let $p$ be the number of positive buyers at entry and let $s=k-\max_l k_l$ count the buyers outside
+the largest actual positive child. The triples in Section~\ref{sec:B.3} pair readers from the two positive sides.
+Let $e_+$ count their distinct charged comparisons, with $e_+=0$ on an ordinary rounded return.
+Including work inherited from an immediate parent, a division costs
+$$
+O\bigl(k^2(1+\min\{p,s\})+ke_+\bigr).
+$$
+
+Each child records the actual scores of its fixed holdings. Section~\ref{sec:B.1} reads the selected grant
+ends in every row. For the allocations on $L$ and on the unused arms $Z$ in Section~\ref{sec:B.3}, read each
+selected grid end and each new end of a uniform withdrawal in all participating rows. A round of
+Section~\ref{sec:B.2} has $O(k\log(2k)/P+k)$ grid ends. It rounds at most $2k/(aJ)$ stacks, with $O(k\log(2k))$
+new ends per stack by Lemma~\ref{res:A.5}. Their readings fit the round's $O(k^{45/16}\log(2k))$ cost. Old chart
+seams keep their readings when stacks are reordered. Whole-cell assignments and the last grant
+of the remaining bank need only sums of these readings. A buyer null on $Z$ values every part of
+it at zero. The final proportional cuts on $S$ add at most $O(k^2)$ readings. Thus the approximate
+targets certify the allocation's margins, while the published values supply its exact child tables.
+
+First consider a division that keeps its planned parts. Until the first restart or success, Section~\ref{sec:B.1}
+uses at most $p$ ordinary representatives and at most twice the initial budget $8(s+1)$. If $p\le s$
+no restart is possible. After a restart, the doubled budgets sum to a constant times the last one.
+The extra work on a bank that succeeds with $t$ designated readers is $O(k^2t)$ and is charged to
+the prescribed division of its largest child. The budgets cannot double indefinitely, and each
+prescribed division concerns fewer buyers.
+
+At a large-rank stop the counts before the last refinement were below $k^{0.95}$. By Section~\ref{sec:B.1} and
+doubling, preparation has cost $O(k^{2.95})$. There are at least $k^{0.95}/2$ positive representatives, and
+each side of the replacement contains $\Omega(k^{0.95})$ buyers. Thus both $p$ and the actual $s$ pay for the
+$O(k^{2.95})$ term, while the triples in Section~\ref{sec:B.3} cost $O(ke_+)$.
+
+It remains to pay an inherited charge $O(v^2t)$ from a parent of size $v$. The receiving child has
+$k>v/2$ and immediately divides its positive bank, so $p=k$. If it keeps its prescribed parts, each
+contains more than $t/3$ buyers by the median calculation in Section~\ref{sec:B.4}. If a large-rank stop replaces the plan, then $t<v^{0.95}$ and
+the actual smaller side contains $\Omega(k^{0.95})$ buyers. In either case the displayed charge pays for the
+parent. This work is charged at the receiving division even when the child starts a new phase.
+Section~\ref{sec:3.5} sums the charges.

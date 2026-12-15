@@ -1,0 +1,206 @@
+\section{Choosing where to place public pieces in a dense call}\label{sec:E}
+
+At a dense entrance, choose the destinations of the stock pairs from Appendix~\ref{sec:C} before cutting
+the two trial layouts. If a pair has a nearly indifferent back, its front can certify the disagreement
+on its own. Otherwise alternating cycles can isolate the change at one destination. A final case
+uses the trial checks to choose the destination of a single piece.
+
+Let $K$ be the phase entrance size and $k$ the current population, with $K/2<k\le K$. At level
+$j$, write $t=T_j$, $d=\lfloor K/t\rfloor$ for the heavy-title threshold, and $G$ for the open graph at entry. An
+entrance fixes $G$ for its proposed payments. Only verified deletions change the committed graph.
+At a genuine dense entrance $|G|>500K^2/t$, where $|G|$ counts incidences. Write $\mathcal R$ for the buyer
+set of a heavy component. The scale choice of Section~\ref{sec:3.2(a)} gives $K/d=o(d)$ uniformly for
+sufficiently large $K$.
+
+The reference buyer cuts the stock slots. Each slot has value $F=(1000k)^{-3}$ to the reference
+buyer. The \emph{depot} is the title holding the spare slots. The \emph{foreground} consists of the $m$ pairs used to
+test placements, where $d\le m\le k$. A front holds the arm used to distinguish readers, and its back
+holds the other arm. The foreground pairs are read in every incoming measure. For the current
+assignment of readers, a title is private to a class if all its open neighbors use that class's reader.
+Other titles are public. Section~\ref{sec:F.2} uses the selected destinations to construct the two disjoint
+working slots.
+
+\subsection{Packing cycles through designated titles}\label{sec:E.1}
+
+Fix a buyer $r$ and call each of her neighboring titles a \emph{head}. A disagreement we want to place at a
+head $j$ comes from $r$ and a second reader $i_j$ of that title. A cycle using their two incidences $rj$ and
+$i_jj$ will compare their values at $j$. We call this specified pair of incidences an \emph{angle}. Lemma~\ref{res:C.2}
+uses the full-graph conclusion below. Section~\ref{sec:E.3} will use its heavy-component conclusion.
+
+\begin{lemma}[Packing cycles through chosen titles]\label{res:E.1}
+Designate $m$ angles at different heads of $r$, with
+$i_j\ne r$ for each. The full elementary open graph contains $\Omega(m)$ edge-disjoint simple cycles of total
+length $O(k)$, each using a different designated angle. In the subgraph of a heavy component $\mathcal R$ and its
+neighboring titles, suppose every designated $i_j$ has a second heavy incidence. Then the number of cycles is
+$\Omega(\max\{m-K/d,0\})$ with the same total-length bound.
+\end{lemma}
+\begin{proof}
+We first find a way out from each designated head. Call $j$ usable if a path can start with $ji_j$
+and end at a different head $h(j)$ without visiting $r$ or another head internally. In the full graph,
+removing $j$ still leaves $i_j$ connected to $r$ by Lemma~\ref{res:3.3.2}. The first head on such a path supplies the
+exit. In the heavy-component graph, remove $r$ and all its heads. If $j$ fails the test, the component of
+$i_j$ has no edge to another head. Its second heavy incidence must therefore lead to a surviving title,
+all of whose at least $d$ readers belong to that component. Two failed heads cannot give the same
+component, since it would then furnish a path between them. There are at most $K/d$ failures.
+
+Color the heads independently red or blue with equal probabilities. Each usable head is red
+with its chosen exit blue with probability $1/4$. Choose a coloring that realizes at least this fraction.
+Keep those red heads, leaving each attached only by its designated edge. Delete the other red
+heads and $r$. Every component containing a selected red leaf still contains a blue head, because
+the path chosen to its exit has no internal heads.
+
+In each such component make the selected leaves terminals. If their number is odd, choose one
+blue head as an additional terminal. Take a spanning tree and pair the terminals by edge-disjoint
+paths. Indeed, proceeding from its leaves to the root, pair the unpaired terminals arriving at
+a vertex and send at most one unpaired terminal on to the parent. Each completed path has a
+selected leaf at one end and uses its designated edge. Close it through $r$ by its two terminal heads.
+This gives a simple cycle. Its two new edges are distinct from the closing edges of every other path
+since each terminal was paired only once. There are at least half as many cycles as selected leaves.
+Their total length is at most the number of edges of the forest plus two per cycle, hence $O(k)$.
+\end{proof}
+
+\paragraph{What a packed cycle can certify.}
+Assign each cycle one of its designated angles and a distinct
+piece pair. At most $O(1)$ packed cycles meet every title, since their total length is $O(k)$. Discard
+these and place each first arm at its designated head and its mate outside the cycle. The flip then
+changes the alternating sum by the disagreement at the angle. Later common-reader grants add
+only column constants. If each change has magnitude at least $g$ and the modeled row shortfall is
+at most $g/(16k)$, the cycle test of Section~\ref{sec:C.1} nominates distinct gaps of at least $g/(8k)$ on at least
+half the cycles. The incoming readers will check those nominations on actual cake.
+
+\subsection{Choosing a reference buyer and the destinations of the pairs}\label{sec:E.2}
+
+At a genuine dense entrance, choose a buyer $r$ with more than $100K/t$ heavy
+neighbors in a retained component, as guaranteed by Section~\ref{sec:3.3}. Use her as the
+reference buyer and as the designated reader of that component.
+
+A reader with just one open heavy incidence at this scale is called \emph{pendant}. Protect that
+incidence. As the entry graph shrinks, a buyer reaches heavy degree one at most once, including
+buyers at degree one when this scale is first used. There are thus at most $K$ newly protected
+incidences in a phase at this scale. At most $2K/d$ heads have more than $d/2$ pendant readers, since
+each such reader accounts for only one head. Omit those heads. Among the other heavy neighbors
+of $r$ choose $12d$ distinct heads. These are the candidate heads for the remaining placements. This
+is possible since $2K/d=o(d)$. At each chosen head at least $d/2$ readers have a second heavy
+incidence, and every reader of that head belongs to $\mathcal R$.
+
+Use the cutoff $C$ of Section~\ref{sec:C.2} and set $c_i=v_i(C)$. Section~\ref{sec:F.4} handles null readers before we
+divide by these values. Equal stock needs no foreground pairs.
+
+\paragraph{A private back in an enclosed call.}
+At the parent's entrance choose a heavy title in a retained component. By the local
+rule in Section~\ref{sec:3.2(a)}, that title is still heavy and private to the same class when
+the child starts. Use the title as depot and the class's incoming reader as reference
+buyer. Every open reader at the depot then sees zero difference between arms of equal
+reference value. This remains true as incidences disappear during the call.
+
+For comparable stock this supplies the common back in the threshold construction preceding
+Lemma~\ref{res:C.2}. At the exit where the trial checks certify the proposed scores, the construction pays
+for $m$ deletions or separates the graph. Every marked front there is mixed, meaning its readers
+differ on their bit for a pair. It must have been public at the preceding cutoff, where readers of any
+private title used one measure. For fine stock the same depot supplies a back with zero difference
+for every pair, so the neutral-back test below also succeeds.
+
+\paragraph{Comparable stock at a genuine entrance.}
+Here a private depot is unnecessary. Each comparable
+pair has a buyer range of at least $\eta$ in $C$ units, since its difference is zero for the reference
+buyer and has magnitude at least $\eta$ for some other buyer. Some buyer has degree at least
+$|G|/k>500K^2/(tk)\ge 500d$, and Section~\ref{sec:3.2(a)} supplies $m\ge b^5d/2$ pairs at the dense entrance,
+with $b=128$. Lemma~\ref{res:C.2} therefore gives a placement for $\Omega(d)$ distinct incidences or a split.
+Fix its two sites per pair before cutting the bases. Run both trials and their checks with fixed
+orientations. Choose the final orientations on the true table at the calibrated exit of Section~\ref{sec:F.5},
+where the reserve can support their payment. Each flip changes a row-$i$ entry by at most $2qc_i$.
+All the flips together change its shortfall by $O(mq)c_i$. The precision bounds of Section~\ref{sec:G.4} leave
+enough reserve for the supporting payment. Its physical test pays the comparisons or produces
+the measured alternative. All these sites are eligible at a genuine entrance. The full graph had
+$O(A_{j-1})$ incidences when the preceding scale failed, the audience bound used at level $j$.
+
+\paragraph{Fine stock with a neutral back.}
+Section~\ref{sec:G.4} fixes the back tolerance $e_{\mathrm{back}}$. Say a title is a neutral
+back for a pair if every open reader $i$ of that title values its two whole slots within $e_{\mathrm{back}}c_i$ of
+each other. If at least $m/4$ of the fine pairs admit such a back, use those pairs in the threshold
+construction of Lemma~\ref{res:C.1}. A successful front has readers with both bits, so it differs from its
+neutral back. Leave the other faces fixed. Section~\ref{sec:F.4} supplies a piece of the reserve that stays at
+each awarded front with one of its arms. At the calibrated exit the resulting gaps pay for $\Omega(m)$
+distinct front incidences or give a division. In an enclosed call every paid front was public at the
+preceding cutoff since two of its readers differ on an actual pair. The private depot already gave
+every enclosed pair a neutral back. Hence the case still to treat occurs only at a genuine entrance.
+
+\subsection{Fine pairs whose two destinations matter}\label{sec:E.3}
+
+Write the fine pairs as $(P_s,Q_s)$. In Section~\ref{sec:C.2}, $P_s$ was the late outlier and $Q_s$ came from the near
+panel. Both slots have the same reference value $F$, so the difference read by $r$ is exactly zero.
+Any reader witnessing a nonzero difference is therefore distinct from $r$. Besides the ordinary
+replacements and the special slots, the near panel supplies a distinct publicly read backup at
+each of the $12d$ chosen heads. Use $e_{\mathrm{out}}=e_{\mathrm{back}}$ for a neutral back. Use the smaller $e_{\mathrm{in}}$ to detect
+differences at readers with a second heavy incidence. Section~\ref{sec:G.4} fixes these tolerances before the
+stock is cut, with $e_{\mathrm{in}}\ll k^{-4}e_{\mathrm{out}}$. The threshold gap of Section~\ref{sec:F.4} exceeds $e_{\mathrm{out}}$.
+
+At least $3m/4$ pairs have no neutral back. Public faces can share a title, so every one of the
+$12d$ heads is an admissible back for each pair. Consequently each of these pairs has a reader with
+absolute difference greater than $e_{\mathrm{out}}c_i$ at \emph{each} chosen head. Which of these differences can we use
+on cycles? Make a bipartite graph of these pairs and the chosen heads. Join a pair to a head if a
+nonpendant reader $i$ there sees absolute difference greater than $e_{\mathrm{in}}c_i$.
+
+If this graph has a matching of size at least $d/8$, assign its distinct pairs to its distinct heads.
+The nonpendant witness at each head and the reference buyer $r$ give the designated angle. Each
+witness has a second heavy incidence, so Lemma~\ref{res:E.1} gives $\Omega(d)$ edge-disjoint cycles of total
+length $O(k)$ in the component and its neighboring titles, using $K/d=o(d)$. Use the placements of
+Section~\ref{sec:E.1}. Section~\ref{sec:F.4} converts the angles into working-slot units with tolerance $e_{\mathrm{in}}$. For a small
+held tail, Sections~\ref{sec:F.4} and~\ref{sec:F.5} verify the resulting nominations on actual cake or find a discrepant
+pair for the audit.
+
+If a maximum matching has size below $d/8$, remove both endpoints of each of its edges. These
+endpoints cover all edges, since an uncovered edge could be added to the matching. Since $d\le m$,
+at least $5m/8$ pairs and at least $10d$ heads remain. Choose one remaining pair $(P,Q)$ and a set
+$J$ of $10d$ remaining heads. At each $h\in J$ there are at least $d/2$ nonpendant readers. Every such
+reader sees difference at most $e_{\mathrm{in}}c_i$. Yet $h$ is an admissible back and is not neutral, so at that same
+head some reader sees difference greater than $e_{\mathrm{out}}c_i$. This reader must be pendant. Her incidence
+is the only heavy one through which she can see that difference. The next construction uses this
+fact to choose a destination for just $P$ after the trial checks.
+
+\subsection{Paying for the placement of one piece}\label{sec:E.4}
+
+Initially place $P$ at one head $h_0\in J$. Place a different public near-stock backup $D_h$ at every other
+$h\in J$. Park $Q$ with the unused faces at the depot, as in Section~\ref{sec:F.2}. Its recorded readings will
+be the numerical reference for all candidates. Section~\ref{sec:C.2} guarantees $|v_i(D_h)-v_i(Q)|\le\eta c_i$ for
+each of their readers. Fix all other faces and orientations, then cut both layouts' bases for these
+slot counts. Keep $P$ and its backups at those sites while comparing the two trials. Only if their
+disagreement is used to make a payment will a piece move.
+
+\paragraph{What the trial check must supply.}
+With the incoming measures normalized on the entrance
+bank, put $p_i=|v_i(P)-v_i(Q)|$ for each reader of a title in $J$, and $p_i=0$ elsewhere. These demands
+tell the trial how much payment it might need for the swap. Section~\ref{sec:F.5} checks them along with
+its other demands. All other outcomes of that check use the pieces in the fixed placement just
+described.
+
+We need three guarantees only in the outcome that pays for this one-piece placement. The
+trial must return an unspent bank $B$ in whose units the placement scores can be compared. Put
+$B_i=v_i(B)$, write $K_{\mathrm{tax}}$ for the trial's fixed funding multiplier, and set $g_0=1/(2K_{\mathrm{tax}})$. For every
+candidate reader with $B_i>0$, let $z_i=(v_i(P)-v_i(Q))/B_i$ be her signed gain from replacing the
+near piece by the outlier. The first guarantee is that some candidate has $|z_i|\ge g_0$ and all have
+$|z_i|\le K_{\mathrm{tax}}^{-1}$. The second is that every nonpendant reader at a candidate head has $|z_i|\le g_0/1000$.
+The third is that the bank can pay for the comparison selected below, including the backup errors.
+Section~\ref{sec:F.5} proves these guarantees when it checks the demands and handles null rows before this
+normalization.
+
+\paragraph{Testing only the selected placement.}
+For $h=h_0$ retain the current placement. For any other $h$,
+the candidate exchanges the whole pieces $P$ and $D_h$ and leaves $B$ intact. To compare all candidates,
+take the fixed table in $B$ units and replace $P$ numerically by $Q$ at $h_0$. Write $a(M)$ for the resulting
+weight of a matching $M$ and $M[h]$ for the buyer to whom it assigns $h$. Placement $h$ has weight
+$a(M)+z_{M[h]}$ up to $2\eta$, because only the two changed columns can contribute backup error. In
+row $i$ each backup error in the normalized table is at most $\eta c_i/B_i\le\eta$, since the reserve $C$ is part
+of $B$. At the threshold $\lambda=g_0/(10^4k)$ the error satisfies $2\eta\le\lambda/100$, as checked in Section~\ref{sec:F.5}.
+Proposition~\ref{res:3.3.5} now applies. Every candidate has at least $d/2$ nearly indifferent readers. Each
+reader who exceeds their score tolerance is pendant and thus has a protected edge. Together with
+the reader of magnitude at least $g_0$, these are precisely the score and incidence conditions that let
+the proposition select one head.
+
+The fixed table has $O(A_{j-1})$ genuine-entrance incidences. Read it using the grants and the
+pooled pieces recorded in Section~\ref{sec:F.1} and Appendix~\ref{sec:H}, charging constituent grants to the calls that
+generated or redivided them. The public readings of $P,Q,D_h$ and $B$ give both changed columns
+for every candidate. Make the payment test only for the selected candidate. Success realizes the
+progress in Proposition~\ref{res:3.3.5}. Failure uses the discrepant grant or tail on the saved account before
+the swap, with the same unspent $B$. The earlier witnesses cover either placement of the entrance
+bank.

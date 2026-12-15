@@ -1,0 +1,151 @@
+\section{A cubic lower bound}\label{lb:section}\label{sec:2}
+
+\begin{theorem}\label{lb:thm}
+For $n\ge 10$, every deterministic Robertson--Webb protocol that always returns a complete, exactly envy-free allocation uses more than $\lfloor n/10\rfloor^3/2$ queries on some input.
+\end{theorem}
+
+We work with \emph{prefix queries}. Write $V_a(x)=V_a([0,x])$ for buyer $a$'s cumulative value. A prefix query either evaluates $V_a$ at $x$ or inverts it at a given value. Its \emph{query point} is $x$ in the first case and the returned point in the second. Positive densities make the inverse unique. Two prefix queries suffice to evaluate an interval, by taking the difference of its endpoint values. Two also suffice for a cut from $x$ of value $t$, by evaluating $V_a(x)$ and inverting at $V_a(x)+t$. We show that a correct deterministic prefix protocol cannot always finish within $Q=k^3$ queries, where $k=\lfloor n/10\rfloor$.
+
+\subsection{Ties and query grids}\label{sec:2.1}
+
+We disregard ownership of isolated endpoints. A \emph{boundary} of a piece is an interior coordinate where its indicator has different values immediately to the left and right. Two buyers with identical valuations must value their own pieces equally in that measure, by envy-freeness in both directions. A buyer is \emph{uniform} if she values cake by length. Every uniform buyer must receive a piece of maximum length. If $U$ is a nonempty set of uniform buyers, their pieces thus have a common length $L$ with
+\begin{equation}\label{lb:length}
+    1/n\le L\le 1/|U|.
+\end{equation}
+
+\begin{lemma}\label{lb:ties}
+On a run with strictly positive piecewise constant densities, suppose buyer $a$ values her piece $A_a$ and another piece $A_b$ equally in the output of a correct deterministic protocol. Every boundary of either piece is a query point of $a$.
+\end{lemma}
+
+\begin{proof}
+If a boundary were missing, take a neighborhood of it containing no query point of $a$ and no other boundary. The difference $\mathbf{1}_{A_b}-\mathbf{1}_{A_a}$ takes distinct constant values on the two sides. In $a$'s measure move a small amount of value from a subinterval on the side with the smaller difference to a subinterval on the other side. Choose both subintervals where the density is constant and keep it positive. This preserves all queried prefix values, including those at points returned by inverse queries. Determinism gives the same output, in which $a$ now envies $b$.
+\end{proof}
+
+A \emph{grid} is a finite set of points containing $0$ and $1$. Its cells are the intervals between consecutive points. Let $\mathcal{L}(P)$ be the set of lengths of unions of cells of a grid $P$ and put
+$$
+    \mathcal{X}(P)=\{n\ell-1:\ell\in\mathcal{L}(P)\}.
+$$
+The quantity $X=nL-1$ measures the total shortfall of the pieces from length $L$. We will estimate it in two ways. The query points of a uniform buyer will put $X$ close to a member of $\mathcal{X}(P)$ for an earlier grid $P$. Envy-freeness will put $X$ close to a sum of small changes in value made by the adversary. Each time the adversary makes a change, it avoids every amount that could complete an earlier sum to a target on the current grid.
+
+\subsection{The transcript}\label{sec:2.2}
+
+Divide the $Q$ queries into $k$ blocks of $k^2$ queries. If the protocol stops, keep its output and pad the transcript through $Q$ with prefix evaluations at $0$ addressed to a fixed buyer. Let $P_g$ consist of $0,1$ and all query points through block $g$, with $P_0=\{0,1\}$. Answer by length for each buyer until she is selected. At the end of block $g$, select the five buyers who received the fewest queries in that block among those never selected, breaking ties by a fixed rule. These five form group $g$. Give two of them sign $+1$, two sign $-1$, and the fifth sign $0$. The four signed buyers form two pairs, one for each nonzero sign. We call the members of a pair \emph{twins}. The fifth is the group's \emph{observer}. The observers and unselected buyers stay uniform. Write $U$ for their set, of final size $n-4k\ge 6k$.
+
+The pairs and the observer will use the same grid. Each pair's tie forces the boundaries of its two pieces onto this grid. The observer's ties force the boundaries of \emph{all} uniform pieces onto it. Selecting buyers with few recent queries lets us say more about where those boundaries can lie.
+
+The initial grid $G_g$ of group $g$ consists of $0,1$ and all previous query points of its five members. At selection there are at least $n-5(g-1)\ge 5k$ eligible buyers, so the five selected account for at most $5k^2/(5k)=k$ queries in block $g$. In particular,
+\begin{equation}\label{lb:few}
+    |G_g\setminus P_{g-1}|\le k.
+\end{equation}
+
+Thereafter maintain a shared grid for the group. Each cell $C$ has a name and a balance $\beta(C)$, and its value to a member of sign $\sigma$ is $|C|+\sigma\beta(C)$. The initial balances are zero. If a member's query point is already on the grid, leave the cells unchanged. A point inside a cell splits it. Give one side $J$ a fresh name and balance $h>0$. The other side keeps the old name and its balance decreases by $h$. Call this a \emph{transfer} of $h$ from the old name to the new one. The balances sum to the original balance, preserving all earlier prefix values of all five buyers. Each name persists on exactly one cell as the grid is refined.
+
+For an evaluation, make the shorter side the new cell $J$ and let $s$ be its length. For an inversion, locate the cell containing the target in cumulative value. Make the side with the smaller requested value the new cell and let $s$ be that value. If the querying buyer has sign $\sigma$, place the returned point so that $|J|=s-\sigma h$. Its value is then $s$, as required. Fix all ties deterministically. We always take $0<h<\eta s$, where $\eta=4^{-(Q+2)}$, so in either case
+\begin{equation}\label{lb:new}
+    |J|\le (1+\eta)s\le 2s.
+\end{equation}
+
+\paragraph{Choosing a transfer.}
+Let $P$ consist of $0,1$ and all query points strictly before the current query, across all buyers. For each earlier transfer $\tau$ write $h_\tau$ for its amount. Form the set of distances
+$$
+   F=\left\{\left|y-\sum_{\tau}c_\tau h_\tau\right|:
+        y\in\mathcal{X}(P)\cup\{0\},\quad c_\tau\in\{0,1,2\}\right\}.
+$$
+To see why these distances matter, suppose we later find that a transfer of amount $h$ contributes once or twice to the total shortfall, as it can benefit one buyer at each end. If adding this contribution to a sum of earlier transfers brings the sum close to a target $y$, some distance in $F$ must be close to $h$ or $2h$. We choose $h$ to rule this out. Including $0$ among the targets puts every earlier transfer amount in $F$ as well, so the same rule separates the sizes of transfers.
+
+For two transfers in the same group $g<k$ we need extra separation. We will use the smaller amount to bound the \emph{lengths} of new cells in group $g+1$. We set the parameters backwards so that the conversion from value to length in that next group is already known. Put
+$$
+   D=100n(Q+1),\qquad M=(2^{Q+1}+1)3^Q+1,\qquad \alpha_{k+1}=1.
+$$
+For $g=k,\ldots,1$ set $R_g=D/\alpha_{g+1}$ and $\alpha_g=\eta R_g^{-3M}$. For a split in group $g$ choose $h$ satisfying
+\begin{equation}\label{lb:avoid}
+   \alpha_g s\le h<\eta s,\qquad [h/R_g,R_g h]\cap F=\varnothing.
+\end{equation}
+Indeed, $P$ has at most $Q+1$ cells and there are at most $Q$ earlier transfers, so $|F|<M$. Try $h_j=\eta s R_g^{-3j}$ for $j=1,\ldots,M$. Their intervals in \eqref{lb:avoid} are disjoint, so some candidate works. Use the first such candidate.
+
+Any two amounts now differ by a factor greater than $D$, and two in group $g$ differ by a factor greater than $R_g$. Moreover, by \eqref{lb:new} and \eqref{lb:avoid}, a transfer in group $g$ creates a cell of length
+\begin{equation}\label{lb:size}
+    |J|\le 2h/\alpha_g.
+\end{equation}
+
+\begin{lemma}\label{lb:real}
+The replies through any prefix of at most $Q$ queries are realized by normalized, strictly positive piecewise constant densities. The two buyers in each selected pair have identical measures, and the buyers in $U$ are uniform.
+\end{lemma}
+
+\begin{proof}
+Suppose before a split that $|\beta(C)|/|C|\le a<1/4$ in every cell. Write $d$ for the length of the cell to be split. Then $s>0$ and $s\le d/2$ for an evaluation, while $s\le (1+a)d/2<5d/8$ for an inversion. The new cell has length between $(1-\eta)s$ and $(1+\eta)s$, hence positive and less than $3d/4$. Its balance ratio is at most $\eta/(1-\eta)<2\eta$. The retained side has length greater than $d/4$ and absolute balance at most $ad+h$, so its ratio is at most $4(a+\eta)$. Starting at zero, the maximum ratio through $Q$ splits is bounded by
+$$
+    \eta\sum_{j=1}^Q 4^j < 4^{Q+1}\eta/3=1/12.
+$$
+This proves the induction and ensures strict increase of the cumulative values on every grid. For a member of sign $\sigma$, give each current cell $C$ constant density $1+\sigma\beta(C)/|C|$. It is positive, integrates over the cake to one by conservation of balances, and realizes all preceding replies. Each pair shares a sign and grid. Observers and unselected buyers have density one.
+\end{proof}
+
+\subsection{Recovering the uniform length}\label{sec:2.3}
+
+Suppose the protocol returned an allocation $(A_a)_{a=1}^n$ within $Q$ queries. It must be complete and envy-free on the input of Lemma~\ref{lb:real} for the padded transcript. In particular,
+\begin{equation}\label{lb:deficit}
+    X=nL-1=\sum_{a=1}^n (L-|A_a|),
+\end{equation}
+with every summand nonnegative.
+
+Fix a group. Lemma~\ref{lb:ties} applied to each identical pair puts the boundaries of their pieces on the final shared grid. The observer ties her own piece with every other uniform piece, so her query points include all boundaries of all uniform pieces. Label each final cell by its owner if it lies in the piece of one of the four signed members or of a buyer in $U$. Give the remaining cells the label $*$.
+
+For a transfer $\tau$ of this group let $r_\tau^+$ and $r_\tau^-$ be the final labels of the cells bearing the recipient and donor names. Write $\chi_\tau(r)=\mathbf{1}_{r=r_\tau^+}-\mathbf{1}_{r=r_\tau^-}$. Summing the changes in balance over the names with label $r$ gives, for each signed member $a$ and each buyer $r$ among the four signed members or in $U$,
+\begin{equation}\label{lb:valuation}
+    V_a(A_r)=|A_r|+\sigma_a\sum_{\tau}h_\tau\chi_\tau(r).
+\end{equation}
+Here the sum is over transfers of this group. A transfer is \emph{effective} if its two labels differ. All other transfers vanish from \eqref{lb:valuation}.
+
+\begin{lemma}\label{lb:color}
+If all but at most one effective transfer of group $g$ create cells of length at most $z$, there is an $\ell\in\mathcal{L}(P_{g-1})$ with $|L-\ell|\le Qz$.
+\end{lemma}
+
+\begin{proof}
+At every time from selection onward, color each cell by the final label of its name. A split changes colors only on the new cell, and only for an effective transfer. At selection the at most $k$ points of \eqref{lb:few} are adjacent to cells of at most $2k$ colors. The exceptional transfer, if present, has at most two colors at its ends. Since $|U|\ge 6k>2k+2$, choose a uniform buyer whose color avoids both lists. At selection every cell of her color has endpoints in $P_{g-1}$, so their union has length $\ell\in\mathcal{L}(P_{g-1})$. The exceptional transfer leaves her color's region unchanged. The other transfers together change its length by at most $Qz$. At the end the region is her piece, of length $L$.
+\end{proof}
+
+\subsection{Two estimates of the same shortfall}\label{sec:2.4}
+
+Group $1$ must have at least two effective transfers. Otherwise Lemma~\ref{lb:color} with $z=0$ gives $L\in\mathcal{L}(P_0)=\{0,1\}$, contrary to \eqref{lb:length} and $|U|\ge 6$. Group $k$ is selected after the last query and makes no transfers. This already gives a contradiction if $k=1$.
+
+Order all effective transfers by \emph{decreasing amount}. Stop at the first transfer whose group has appeared before. Write $i<k$ for that group and $H>H'$ for its first two amounts. Every group has at most one effective transfer larger than $H'$. Retain the set $T$ of effective transfers of amount at least $H$. There is at most one retained transfer per group. Each discarded effective transfer is smaller than $H/D$, so together they have amount at most $t=QH/D$.
+
+The two thresholds serve different purposes. At scale $H$ we can estimate the effect of each retained transfer in isolation, since it is the only one retained from its group. The much smaller threshold $H'$ will let us bound the lengths of the cells created in the next group, with a single possible exception.
+
+\begin{lemma}\label{lb:sum}
+There are coefficients $c_\tau\in\{1,2\}$ for $\tau\in T$ such that $S=\sum_{\tau\in T}c_\tau h_\tau$ satisfies $|X-S|\le 2nQH/D$.
+\end{lemma}
+
+\begin{proof}
+For group $g$ let $\mu_g$ and $\chi_g$ be the amount and label indicator of its retained transfer, taking both to be zero if there is none. For the buyers in \eqref{lb:valuation} we have
+\begin{equation}\label{lb:one}
+    V_a(A_r)=|A_r|+\sigma_a\mu_g\chi_g(r)+e_{a,r},\qquad |e_{a,r}|\le t.
+\end{equation}
+For either pair the middle term is positive on at most one label. Thus at least one twin values her own piece at most $L+t$. The twins tie, so this bound holds for both. Conversely, some uniform piece of length $L$ avoids both endpoints of the retained transfer, if present. Each twin values that piece at least $L-t$. Envy-freeness therefore puts each twin's own value in $[L-t,L+t]$.
+
+If $\mu_g>0$, then $\mu_g\ge H>2t$. Neither endpoint can be a uniform buyer, since the pair favored at that endpoint would value the uniform piece at least $L+\mu_g-t>L+t$. A signed member of this group cannot hold the endpoint unfavorable to her either, since her own value would be at most $L-\mu_g+t<L-t$. The endpoints differ and at most one is $*$. Thus one or two signed members of this group hold endpoints, each favorable to its holder.
+
+For each such holder $a$ put $b_a=\mu_g$, and put $b_a=0$ for all remaining buyers. Each signed buyer's own value is within $t$ of $L$ by the tie argument and within $t$ of $|A_a|+b_a$ by \eqref{lb:one}. Thus $\bigl|L-|A_a|-b_a\bigr|\le 2t$ for every buyer, with zero error for uniform buyers. Summing in \eqref{lb:deficit} gives $|X-\sum_a b_a|\le 2nt$. Each retained transfer occurs once or twice in this sum.
+\end{proof}
+
+\begin{lemma}\label{lb:grid}
+There is a $y\in\mathcal{X}(P_i)$ with $|X-y|\le 2nQH/D$.
+\end{lemma}
+
+\begin{proof}
+In group $i+1$ all but at most one effective transfer have amount at most $H'$. By \eqref{lb:size} their new cells have length at most
+$$
+     z=2H'/\alpha_{i+1}<2H/(R_i\alpha_{i+1})=2H/D,
+$$
+where we used the separation of $H$ and $H'$ within group $i$. Lemma~\ref{lb:color} for group $i+1$ gives $\ell\in\mathcal{L}(P_i)$ with $|L-\ell|\le Qz$. Take $y=n\ell-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lb:thm}]
+The order by size gave us the two estimates. Now return to \emph{query order} to see what the adversary knew when it made the last transfer in $T$. Write $h$ for its amount and $c$ for its coefficient in $S$. Its group need not be $i$. Still, it comes after block $i$, since $T$ includes the transfer of amount $H$ made by group $i$ after its selection. The grid $P$ just before the last transfer thus contains $P_i$, and $y\in\mathcal{X}(P_i)\subseteq\mathcal{X}(P)$. All amounts in $S-ch$ were already available. Although the adversary did not yet know which amounts would count, it considered every choice of coefficients. Thus $|y-(S-ch)|$ belonged to $F$ at that query.
+
+On the other hand, combining Lemmas~\ref{lb:sum} and~\ref{lb:grid} with $h\ge H$ gives
+$$
+    \bigl|\,|y-(S-ch)|-ch\,\bigr|\le |y-S|\le 4nQH/D<h/2.
+$$
+Since $c$ is $1$ or $2$, the forbidden distance lies between $h/2$ and $3h$. Every $R_g$ is at least $D>3$, so this contradicts \eqref{lb:avoid}. The protocol therefore continues past $Q$ prefix queries. Lemma~\ref{lb:real} realizes those replies on an actual profile, on which the original protocol uses more than $Q/2$ Robertson--Webb queries.
+\end{proof}
