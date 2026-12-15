@@ -1,0 +1,234 @@
+\section{Model and basic tools}\label{sec:2}
+
+\subsection{Cake cutting in the Robertson--Webb model}\label{sec:model}
+
+The cake is the interval $[0,1]$. Each buyer $i\in[n]$ has a valuation $V_i$, a finite
+nonnegative nonatomic Borel measure on $[0,1]$. A \emph{piece} is a finite union of
+intervals. A \emph{complete allocation} partitions the cake into pieces $X_1,\ldots,X_n$,
+giving buyer $i$ the bundle $X_i$. Endpoints have value zero, so we assign them
+by a fixed convention. An allocation is \emph{envy-free} if
+
+$$
+              V_i(X_i)\ge V_i(X_j)\qquad\text{for all }i,j\in[n].
+$$
+
+\noindent A partial allocation leaves some cake unallocated. We call this residue the \emph{bank} $B$.
+
+\paragraph{Queries.}
+An evaluation query $\operatorname{Eval}_i(x,y)$ returns $V_i([x,y])$. A cut query
+$\operatorname{Cut}_i(x,t)$, for $0\le t\le V_i([x,1])$, returns some $y\ge x$ with $V_i([x,y])=t$.
+Such a point exists by nonatomicity. Where $V_i$ vanishes on an interval, there
+may be many legal answers. The protocol must work for \emph{every} choice. Each
+query addresses one buyer and costs one unit. Arithmetic and finite searches
+are free. We break ties in these searches deterministically.
+
+\paragraph{Ordered pieces.}
+To cut a prefix from a disconnected bank, keep a \emph{chart} listing its disjoint
+intervals in order, with the buyer's value of each. If the target equals a partial
+sum, use the corresponding endpoint, taking the starting point for a zero target.
+Otherwise it falls strictly between two successive sums. Cut the difference from
+the smaller sum starting at the left endpoint of the intervening interval. Every
+legal reply lies inside it. Reuse that reply for the same buyer, chart and target.
+It takes at most one new cut. Each additional buyer who knows the component
+values can read the new endpoint with one evaluation.
+
+For example, suppose the three components have values $0.2$, $0$ and $0.5$.
+A prefix of value $0.2$ can end at the first component's right endpoint. For a
+prefix of value $0.3$ we ask the buyer to cut off $0.1$ starting at the left endpoint
+of the third component.
+
+\subsection{Labels, comparisons, and domination}\label{sec:domination}
+
+A \emph{population} of $k$ buyers, initially all $n$, has $k$ bundles and a bank $B$. Each
+bundle carries a permanent label $\ell$, its \emph{title}. Cake added to a title stays there
+even when the holder changes. An edge $i\ell$ of the bipartite \emph{comparison graph} $G$
+is an \emph{open comparison}. Buyer $i$ must still compare her eventual bundle with
+that of title $\ell$. Write $N(i)$ for her open titles and $A_{i\ell}$ for her value of the
+cake at $\ell$.
+
+A perfect matching $M$ assigns each buyer $i$ a different open title $M(i)$. Her
+\emph{shortfall} is the amount by which she prefers her favorite open title to $M(i)$,
+
+$$
+                e_i(M)=\max_{\ell\in N(i)} A_{i\ell}-A_{i,M(i)}.
+$$
+
+\begin{definition}[Closing a comparison]\label{def:guard}
+Let $B_\ell$ contain all the cake that can still be added to title $\ell$.
+Buyer $i$ can \emph{close} the comparison $i\ell$ if another title $w$ that remains open for her
+satisfies
+
+$$
+                      A_{iw}\ge A_{i\ell}+V_i(B_\ell).
+$$
+
+\noindent We call $w$ a \emph{witness}. A strict inequality gives a \emph{guard}.
+\end{definition}
+
+Usually $B_\ell=B$. A \emph{division} splits the population into groups, each keeping
+its own titles and receiving its own bank. To close a comparison against a title
+in another group, take $B_\ell$ to be that group's bank. The protocol requires strict
+guards for buyers with positive bank value. A buyer who values her bank at zero
+can keep an exact favorite.
+
+\begin{lemma}[Domination, following Aziz and Mackenzie~\cite{ref2}]\label{lem:domination}
+Suppose every closed comparison has a witness. If every buyer receives a title
+she weakly prefers in the final allocation to all her open titles, the allocation
+is envy-free.
+\end{lemma}
+
+\begin{proof}
+Fix a buyer $i$ and a comparison $i\ell$ closed with witness $w$. Let $F_j$ be the final
+bundle of title $j$. Using the values at the time of closure, we have
+
+$$
+        V_i(F_\ell)\le A_{i\ell}+V_i(B_\ell)\le A_{iw}\le V_i(F_w).
+$$
+
+\noindent If $w$ is still open we are done. Otherwise follow its own witness. Closure times
+strictly increase along this chain, so it ends at an open title. Buyer $i$ weakly
+prefers her assigned title to that title and hence to $\ell$.
+\end{proof}
+
+\newpage
+\subsection{Supporting prices and assignment loss}\label{sec:prices}
+
+Suppose the entries of a real table $a$ give the scores of the open titles in each
+buyer's row. For a perfect matching $M$ put
+
+$$
+          a(M)=\sum_i a_{i,M(i)},\qquad W(a)=\max_M a(M).
+$$
+
+\noindent A price $p_\ell$ is a subsidy added to title $\ell$ in every row. The prices \emph{support} $M$
+if each buyer weakly prefers her matched title after the subsidies are added.
+
+\begin{lemma}[Supporting prices~\cite{HS19}]\label{lem:prices}
+Every optimal matching $M$ has a componentwise least nonnegative vector $p$ of
+supporting prices. Its smallest coordinate is zero. For every open edge $i\ell$ the
+\emph{slack}
+
+$$
+           s_{i\ell}=a_{i,M(i)}+p_{M(i)}-a_{i\ell}-p_\ell
+$$
+
+\noindent is nonnegative, and for every perfect matching $M'$ we have
+$\sum_i s_{i,M'(i)}=W(a)-a(M')$.
+\end{lemma}
+
+\begin{proof}
+Put an arc $M(i)\to\ell$ of weight $a_{i\ell}-a_{i,M(i)}$ at every open edge $i\ell$.
+There is no positive cycle, since rotating the assignment along one would improve
+$M$. Take $p_j$ to be the maximum weight of a simple path starting at $j$, allowing
+the empty path. Prepending the arc $M(i)\to\ell$ to a maximizing path from $\ell$
+and deleting any cycle shows that $p_{M(i)}\ge a_{i\ell}-a_{i,M(i)}+p_\ell$.
+
+Conversely, summing the support inequalities along any path shows that every
+nonnegative supporting vector dominates $p$. Its minimum is zero, since otherwise
+we could subtract the minimum throughout. Summing slacks along $M'$ cancels
+the prices, as each title occurs once in each matching.
+\end{proof}
+
+The \emph{forcing loss} of $i\ell$ is $W(a)-\max_{M':M'(i)=\ell}a(M')$, taken to be $+\infty$
+if no such matching exists. Thus the slack of an edge is at most its forcing loss.
+The two quantities can differ even for two buyers.
+
+For example, let the rows of $a$ be $(4,1)$ and $(4,3)$. The diagonal matching
+scores $7$ and the other matching scores $5$. Both off-diagonal edges have forcing
+loss $2$. The least supporting prices $(0,1)$ leave the second buyer indifferent.
+Can we make \emph{both} buyers strictly prefer their matched title? Prices $(0,2)$
+give each a lead of $1$. The following lemma gives the same guarantee of
+a $1/k$ fraction of the loss threshold for any number of buyers.
+
+\begin{lemma}[Price bound and forcing slack]\label{lem:raise}
+Suppose some perfect matching has all shortfalls at most $t$. For an optimal
+matching, each shortfall and each coordinate of the least supporting vector is at most
+$kt$. Its coordinates sum to at most $k^2t$. For any $h>0$ there are nonnegative supporting prices
+of sum at most $k^2(t+h/k)$ giving slack at least $h/k$ on every edge of forcing
+loss at least $h$.
+\end{lemma}
+
+\begin{proof}
+The sum of the shortfalls is the sum of the row maxima less the matching score.
+An optimal matching therefore has total shortfall at most $kt$. Each arc of a
+simple path gains at most the corresponding buyer's shortfall, and the buyers on
+the path are distinct. Lemma~\ref{lem:prices} gives the price bound.
+
+Raise every entry of forcing loss at least $h$ by $h/k$. Any matching using a raised
+entry started at least $h$ below optimum and gains at most $h$ altogether. Thus the
+original optimum remains optimal. The given matching now has shortfalls at most
+$t+h/k$. Take the least supporting prices for the optimum in the raised table.
+Restoring the old entries leaves at least $h/k$ slack on each designated edge.
+\end{proof}
+
+\subsection{Matching-covered graphs and certificates}\label{sec:certificates}
+
+A bipartite graph with a perfect matching is \emph{matching-covered}, or \emph{elementary},
+if it is connected and every edge belongs to a perfect matching~\cite[Chapter~4]{LP}. Contract a
+perfect matching $M$ and direct each edge $i\ell$ from $M(i)$ to $\ell$, as in the proof of
+Lemma~\ref{lem:prices}. An edge belongs to a perfect matching precisely when its arc
+stays within a strongly connected component. Indeed, the symmetric difference
+of two perfect matchings is a union of alternating cycles. Conversely, rotating $M$
+along a directed cycle produces a matching through its arcs. Matched edges give
+loops. Thus $G$ is elementary precisely when its contraction is strongly connected.
+If there are several components, Section~\ref{sec:A.1} shows how to divide along them.
+
+In comparing two placements of a piece, we will need a path between two buyers
+that avoids both possible destinations. We can keep the same small set of edges
+for all choices of the two titles.
+
+\begin{definition}[Path certificate]\label{def:cert}
+Give each title $\ell$ a distinct indeterminate $t_\ell$. Over the field of rational functions
+in these indeterminates, give each buyer $i$ a polynomial $f_i$ of degree at most two
+with unknown coefficients and each title $\ell$ an unknown $y_\ell$. A \emph{path certificate}
+is a basis of the equations
+
+$$
+                 f_i(t_\ell)=y_\ell\qquad (i\ell\in G)
+$$
+
+\noindent whose edges contain a perfect matching.
+\end{definition}
+
+The equations of a perfect matching are independent in the title coordinates,
+so they extend to a basis. There are $4k$ unknowns, hence at most $4k$ edges in
+a certificate. Section~\ref{sec:3.3(a)} proves that a certificate preserves the components
+of $G$ after any two titles are removed. A quadratic can vanish at both removed
+titles and be nonzero at all others.
+
+There are at most $\exp(O(k\log k))$ certificates, enumerable without queries.
+Deleting edges may lower the rank, turning an independent set into a basis.
+Section~\ref{sec:3.3(b)} therefore counts all independent sets containing a perfect
+matching, giving larger sets more weight.
+
+\subsection{The cubic potential}\label{sec:cube}
+
+\begin{lemma}[Cubic potential]\label{lem:cube}
+A division of $k$ buyers leaves continuing groups of sizes $k_1,\ldots,k_m$ with
+$\sum_a k_a\le k$. Let $s=k-\max_a k_a$ be the number outside a largest continuing
+group, taking $s=k$ if none continues. Then
+
+$$
+                    k^3-\sum_a k_a^3\ge k^2s.
+$$
+\end{lemma}
+
+\begin{proof}
+Every $k_a$ is at most $k-s$. Hence $\sum_a k_a^3\le (k-s)^2\sum_a k_a\le k(k-s)^2$
+and $k^3-k(k-s)^2=ks(2k-s)\ge k^2s$.
+\end{proof}
+
+\begin{corollary}\label{cor:tree}
+Over any tree of divisions starting with $n$ buyers, the sum of $k^2s$ is at most $n^3$.
+\end{corollary}
+
+\begin{proof}
+Sum Lemma~\ref{lem:cube} over the internal nodes. Each nonroot internal node
+contributes its cube once with each sign. The remaining terms are the cube of
+the root size less the sum of the cubes of the leaf sizes.
+\end{proof}
+
+The cost of a proper division is $O(k^2s+ke_+)$, where $e_+$ counts certain
+comparisons closed permanently at that division (Section~\ref{sec:3.5}).
+The corollary pays for the first term. Each of the original $n^2$ comparisons
+contributes at most $n$ to the sum of the second terms.

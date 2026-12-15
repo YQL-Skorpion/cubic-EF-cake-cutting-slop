@@ -1,4 +1,5 @@
 \section{Three finite facts used in the allocation}\label{sec:I}
+\enlargethispage{\baselineskip}
 
 Section~\ref{sec:A.4} uses the first lemma to round fractional rates while preserving prescribed moments.
 Section~\ref{sec:B.2} uses the two market lemmas to price cells, control utility changes as cells are added,
@@ -13,7 +14,8 @@ each consecutive run of unmarked positions, $z$ is identically $+1$ or identical
 \begin{proof}
 For $d=0$ take $z$ identically one. For $d\ge1$, put the columns of $A$ in order on the unit cells
 of $[0,m]$ as constant vector densities. We seek a sign function whose integral against this density
-vanishes and whose sign changes at most $d$ times. Given $x=(x_0,\ldots,x_d)$ on the unit sphere $S^d$,
+vanishes and whose sign changes at most $d$ times. We use Pinkus's construction~\cite{ref4}.
+Given $x=(x_0,\ldots,x_d)$ on the unit sphere $S^d$,
 cut $[0,m]$ into segments of lengths $mx_0^2,\ldots,mx_d^2$. On each nonempty segment use the sign of its
 coordinate. The resulting signed vector integral $F(x)$ is continuous because the endpoints move
 continuously and a coordinate changes sign only as its segment shrinks to length zero. Also
@@ -49,6 +51,7 @@ dividing point mark one incident cell. There are at most $d$ marks, and an unmar
 cross a sign change.
 \end{proof}
 
+\enlargethispage{\baselineskip}
 \begin{lemma}[Fractional prices and adding a good]\label{res:I.2}
 Consider finitely many buyers with budget one
 and additive nonnegative values $v_{ig}$ for goods of unit supply. Each buyer has a private good that she alone

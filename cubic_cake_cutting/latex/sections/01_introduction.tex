@@ -1,35 +1,325 @@
 \section{Introduction}\label{sec:1}
-How many queries does it take to divide a cake completely so that each buyer weakly prefers her
-own share to every other share? We study this question in the Robertson--Webb model~\cite{ref1}.
 
-The cake is the interval $[0,1]$. Buyer $i$ has a finite, nonnegative, nonatomic measure $V_i$ on the
-cake. An \emph{evaluation query} specifies an interval $[a,b]$ and returns $V_i([a,b])$. A \emph{cut query} specifies a
-left endpoint $a$ and a target $0\le t\le V_i([a,1])$ and returns an endpoint $b\ge a$ such that $V_i([a,b])=t$.
-A protocol must succeed for every legal sequence of replies, including every choice of cut point on
-an interval of zero value. Each query addresses one buyer. Computation from the replies is free.
+A heterogeneous divisible good, the \emph{cake}, is to be divided among $n$ buyers with
+different valuations. An allocation is \emph{envy-free} if each buyer values her own bundle
+at least as much as any other buyer's bundle, and \emph{complete} if it allocates the entire
+cake. Complete envy-free allocations always exist~\cite{ref1}. How much do we need to
+know about the valuations to find one?
 
-An allocation consists of pairwise disjoint bundles $X_1,\ldots,X_n$, each a finite union of intervals,
-with $X_i$ assigned to buyer $i$. The allocation is \emph{complete} if the bundles cover the cake, and \emph{envy-free} if
-$V_i(X_i)\ge V_i(X_j)$ for every $i,j$. Endpoints carry no value, so we assign them by a fixed convention.
+In the Robertson--Webb (RW) model~\cite{ref1} the cake is the interval $[0,1]$ and we learn
+the valuations by asking two kinds of questions. An \emph{evaluation query} asks one buyer
+for her value of an interval. A \emph{cut query} asks her to mark off an interval of a specified
+value from a given starting point. The question is then
 
-\begin{theorem}\label{main}
-The optimal worst-case number of deterministic Robertson--Webb queries for a complete,
-exactly envy-free allocation among $n$ buyers is $\Theta(n^3)$.
+\begin{center}
+\emph{How many RW queries are needed to find a complete envy-free allocation among $n$ buyers?}
+\end{center}
+
+For a long time it was open whether the number of queries could be bounded in terms
+of $n$ alone. Brams and Taylor~\cite{BT} gave the first \emph{finite} protocol for every $n$.
+It terminates on every input, but even for fixed $n$ the number of queries can be
+arbitrarily large. Two decades later, Aziz and Mackenzie~\cite{ref2,AM4} gave the first
+\emph{bounded} protocol, with a tower of exponentials as the bound. Sokolov~\cite{Sok}
+reduced this to $n^{O(n^2)}$, and Ye and Bai~\cite{YB} to $2^n n^{O(1)}$. Psomas~\cite{Ps}
+gave an elementary protocol using $2^{O(n\log n)}$ queries.
+
+Mackenzie and Suzuki~\cite{MackenzieSuzuki2026} gave the first randomized protocol with polynomial
+expected query complexity for valuations positive on every nondegenerate interval.
+Farhadi and Hajiaghayi~\cite{FarhadiHajiaghayi2026} subsequently improved the expected bound.
+Aziz~\cite{Aziz2026} gave the first deterministic polynomial bound. The $O(n^6\log n)$
+refinement in his Appendix~H uses a batching argument he credits to Procaccia.
+
+The previous lower bound was Procaccia's $\Omega(n^2)$~\cite{Proc}. In a 2017 letter,
+Aziz and Mackenzie~\cite[footnote~2]{AMletter} announced a cubic lower bound and
+attributed it to Mackenzie's thesis~\cite{Thesis}. The public thesis omits the proof.
+
+\subsection{Our results}\label{intro:results}
+
+We determine the deterministic query complexity up to constant factors.
+
+\begin{theorem}[Upper bound]\label{thm:upper}
+There is a deterministic RW protocol that, for any $n$ buyers with finite nonnegative
+nonatomic valuations, finds a complete, exactly envy-free allocation into finite unions of intervals using $O(n^3)$ queries.
+The bound holds for every legal choice of answers to cut queries.
 \end{theorem}
 
-The lower bound in Section~\ref{sec:2} starts with buyers who value the cake by length.
-The adversary gradually transfers small amounts of value between intervals, keeping some buyers uniform.
-The uniform buyers all receive pieces of maximum length $L$. If the protocol stops too early,
-their queries force $nL-1$ to lie close to a value determined by an earlier grid of query points.
-Envy-freeness also forces $nL-1$ to lie close to a sum of transfers.
-The adversary chooses each transfer to keep any sum ending with it away from the
-values determined by earlier grids.
+\begin{theorem}[Deterministic lower bound]\label{thm:lower}
+For every $\varepsilon>0$, every deterministic RW protocol that always finds a complete,
+exactly envy-free allocation uses $\Omega(n^3)$ queries on some profile of normalized valuations
+with smooth densities in $(1-\varepsilon,1+\varepsilon)$.
+\end{theorem}
 
-The upper bound in Section~\ref{sec:3} builds bundles while leaving some cake unallocated.
-If a buyer prefers one bundle to a rival by more than her value for all the unallocated cake,
-she will still prefer it after the rest is allocated. Aziz and Mackenzie use this domination
-principle in their bounded protocol~\cite{ref2}. Our protocol tries proposed allocations to find
-grants that settle many comparisons or differences in valuations that let it divide the buyers
-into smaller groups. Each trial decides whether to continue after checking a child's return.
-A trial that stops early can identify its own progress. Section~\ref{sec:3.5} counts the queries spent
-on trials, grants and divisions. The appendices implement these steps with actual pieces of cake.
+\noindent Together the two theorems close the gap between $\Omega(n^2)$~\cite{Proc} and
+$O(n^6\log n)$~\cite{Aziz2026}, giving a tight bound of $\Theta(n^3)$. Two features of the
+results are worth emphasizing. First, a buyer may give an entire interval value
+zero. On such an interval a cut query can have a continuum of legal answers,
+and the protocol works for every one of them. Second, even small smooth
+perturbations of the uniform valuation force cubically many queries. The lower
+bound allows arbitrarily many intervals per bundle, with endpoints the protocol
+need never have queried.
+
+Why does Theorem~\ref{thm:lower} require determinism? Our adversary adapts to the
+queries it sees. For a randomized protocol, different outcomes of the coin tosses
+could therefore lead to different hard inputs. Farhadi and Hajiaghayi~\cite{FarhadiHajiaghayi2026}
+give an $\Omega(n^2)$ lower bound for randomized protocols.
+
+Throughout, we count queries. We place no bound on the
+time needed for exact arithmetic and finite searches.
+
+\subsection{Why the answer is cubic}\label{intro:cubic}
+
+Both proofs turn on the $n^2$ \emph{comparisons} between buyers and bundles.
+How many queries does it take, on average, to settle one comparison?
+
+\paragraph{The upper bound at $O(n)$ queries per comparison.}
+We build up $n$ bundles a little at a time. Suppose Alice values two bundles at
+$0.35$ and $0.20$, and all the unallocated cake at $0.10$. Even if we give the second
+bundle all the remaining cake, Alice will prefer the first. We can \emph{close} her
+comparison against the second bundle for good. Brams and Taylor~\cite{BT}
+called such a lead an \emph{irrevocable advantage}. Aziz and Mackenzie~\cite{ref2}
+used it as \emph{domination} in their bounded protocol.
+
+What if Alice values the unallocated cake at $0.40$? We would like to distribute
+most of it, giving the two bundles additions of nearly equal value to Alice.
+If the lead still exceeds the value of the cake left over, we are done with this
+comparison. We call such a distribution a \emph{payment}, the addition to each bundle
+its \emph{grant}, and the small remainder the \emph{tail}.
+
+Earlier protocols counted settled comparisons to measure progress~\cite{Aziz2026,AM4,Ps}.
+Here the question is how much each closure costs. With $k$ buyers and an average
+of $d$ open comparisons per buyer, checking the grants costs $O(kd)$ queries. Closing
+$d$ comparisons at once would cost $O(k)$ queries per comparison, hence $O(n^3)$
+queries altogether.
+
+Two things can go wrong. A payment may close very few comparisons. Or the
+grants, cut in one buyer's measure, may have quite different values in another's.
+In the latter case we have found a piece on which two buyers disagree. We use
+it to divide the buyers into groups that never again have to compare across
+groups. We return to both difficulties in Section~\ref{intro:upper}.
+
+\paragraph{The lower bound from $\Theta(n)$ groups of buyers.}
+Suppose all buyers value the cake by length. Each must receive length $1/n$ and
+so ties her piece with every other piece. If a boundary between two pieces was
+never an endpoint of a query to Alice, we could shift a little of her value across
+it, creating envy without changing any of her answers. Thus each buyer must be
+queried at each of at least $n-1$ boundaries. This gives a quadratic lower bound.
+Where can we get another factor of $n$?
+
+Divide the queries into $k=\lfloor n/10\rfloor$ blocks of $k^2$ queries each. Here we count
+queries on prefixes, which changes the bound by at most a factor of two.
+After each block choose the five least queried buyers in that block among those
+never chosen before (Figure~\ref{fig:blocks}). All have answered by length. There are at
+least $5k$ candidates, so these five received at most $5k^2/(5k)=k$ queries between
+them. A whole block of $k^2$ queries has added at most $k$ points to their joint grid.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \foreach \x/\g in {0/1,3.55/2,8.15/{k-1},11.7/k}{
+    \begin{scope}[shift={(\x,0)}]
+      \node[font=\footnotesize] at (1.5,.94) {Block $\g$};
+      \draw[draw=linkblue,fill=linkblue!6,rounded corners=1.5pt]
+        (0,0) rectangle (3,.62);
+      \node at (1.5,.31) {$k^2$ queries};
+      \draw[-{Stealth[length=4pt]},linkblue] (1.5,0)--(1.5,-.48);
+      \foreach \u in {.38,.9}
+        \node[circle,draw=plus,fill=plus!9,text=plus,inner sep=0pt,minimum size=12pt] at (\u,-.8) {$+$};
+      \foreach \u in {1.48,2}
+        \node[circle,draw=minus,fill=minus!9,text=minus,inner sep=0pt,minimum size=12pt] at (\u,-.8) {$-$};
+      \node[circle,draw=linkblue,fill=linkblue!6,text=linkblue,inner sep=0pt,minimum size=12pt] at (2.62,-.8) {$0$};
+    \end{scope}
+  }
+  \node at (7.35,.31) {$\cdots$};
+  \node at (7.35,-.8) {$\cdots$};
+\end{tikzpicture}
+\caption{After each block the adversary forms a group of five. The two buyers
+marked $+$ have identical valuations, as do the two marked $-$. The fifth buyer,
+the \emph{observer} marked $0$, continues to value cake by length.}
+\label{fig:blocks}
+\end{figure}
+
+On a later query to a group, the adversary moves a small amount of value from
+one side of a new cut to the other for the positive pair and makes the opposite
+transfer for the negative pair. The two buyers in a pair tie their pieces. The
+observer ties hers with every uniform buyer's piece. As before, these ties force
+all their boundaries onto the group's grid of query points.
+
+Let $L$ be the common length received by the uniform buyers. No piece can be longer,
+since a uniform buyer would envy its owner. We now have two ways of estimating
+
+$$
+                   nL-1=\sum_{i=1}^n (L-|A_i|),
+$$
+
+\noindent where $A_i$ is buyer $i$'s piece. On the right, a buyer who gains value from a transfer
+can accept a shorter piece. The ties within the pairs force the total deficit close
+to a sum of transfers, each counted once or twice. On the left, we can read $L$
+from \emph{any} uniform piece. A group with few new query points lets us recover its
+length to high accuracy from an earlier grid.
+
+How can we make the estimates disagree? Each new transfer is chosen so that
+adding it once or twice to any earlier sum misses all predictions from earlier
+grids. Section~\ref{sec:4} orders transfers by \emph{size} to find a grid fine enough to predict
+$L$, then uses \emph{query order} to show that the grid was already known at the last
+transfer in the sum. This contradiction forces more than $k^3$ prefix queries.
+
+\subsection{Technical overview of the upper bound}\label{intro:upper}
+
+\paragraph{State and invariant.}
+Each bundle carries a permanent label, its \emph{title}, which follows it when it changes
+hands. The unallocated cake is the \emph{bank}. A bipartite graph records the open
+comparisons between buyers and titles (Figure~\ref{fig:state}). We maintain a perfect
+matching. How close to envy-free should it be? We require that each buyer prefer
+her favorite open title to her matched title by at most a tiny fraction of \emph{her value
+for the bank}. When the bank is exhausted the error is zero.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+   point/.style={circle,draw=linkblue,fill=white,text=linkblue,inner sep=0pt,minimum size=15pt}]
+  \node at (.5,.65) {Buyers};
+  \node at (4.05,.65) {Titles};
+  \foreach \i in {1,...,3} {
+    \draw[black!47,line width=.5pt] (.5,{.87*(1-\i)}) -- (4.05,{-.87*\i});
+    \draw[black!47,line width=.5pt] (4.05,{.87*(1-\i)}) -- (.5,{-.87*\i});
+  }
+  \foreach \i in {1,...,4}{
+    \draw[linkblue,line width=1.1pt] (.5,{.87*(1-\i)}) node[point] {$\i$} --
+      (4.05,{.87*(1-\i)}) node[point] {$\ell_{\i}$};
+  }
+  \node at (2.27,-3.4) {(a) Open comparisons};
+  \begin{scope}[xshift=7.3cm]
+    \node at (3.05,.65) {Values according to buyer $1$};
+    \node[left] at (0,-.18) {$\ell_1$};
+    \node[left] at (0,-1.35) {$\ell_4$};
+    \draw[fill=linkblue!12,draw=linkblue] (0,-.51) rectangle (6.3,.15)
+      node[midway] {$0.35$};
+    \draw[fill=linkblue!12,draw=linkblue] (0,-1.68) rectangle (3.6,-1.02)
+      node[midway] {$0.20$};
+    \draw[fill=plus!12,draw=plus] (3.6,-1.68) rectangle (5.4,-1.02)
+      node[midway] {$0.10$};
+    \draw[densely dashed,black!60] (6.3,-.51)--(6.3,-2.04);
+    \draw[<->,>=Stealth] (5.4,-1.35)--(6.3,-1.35);
+    \node[font=\footnotesize] at (5.85,-.93) {$0.05$};
+    \node[font=\footnotesize,text=plus] at (4.5,-2.1) {Entire bank};
+    \node at (3.05,-3.4) {(b) A closed comparison};
+  \end{scope}
+\end{tikzpicture}
+\caption{The four horizontal edges form a perfect matching. Buyer $1$ still compares
+titles $\ell_1$ and $\ell_2$. She need never compare against $\ell_4$ again, since even giving
+it the entire bank leaves it $0.05$ behind $\ell_1$. This holds whoever receives $\ell_1$.}
+\label{fig:state}
+\end{figure}
+
+\paragraph{Payments and divisions.}
+Suppose the buyers agree on the value of every piece of the bank, normalized
+to one. They can still disagree about the existing bundles. Choose a matching
+maximizing the sum of their values for the bundles they receive. There are
+nonnegative subsidies $p_\ell$ that make each matched title a favorite among the
+open titles. By the invariant and Lemma~\ref{lem:raise}, we can take $P=\sum_\ell p_\ell<1$.
+Give each title $\ell$ a grant worth
+
+$$
+                       p_\ell+\frac{1-P}{k}.
+$$
+
+\noindent The common addition changes no comparison. This finishes the allocation.
+
+When buyers disagree, normalize the bank to one in each measure that values it
+positively. One buyer cuts the grants, leaving a small tail, and the others check them. An edge whose use would reduce the matching's value by $h$ can be
+given slack $h/k$ in the subsidy inequalities. We can do this \emph{simultaneously} for all
+edges of loss at least $h$ (Lemma~\ref{lem:raise}). If the readings agree to sufficient
+accuracy and the subsidies fit, the slack exceeds the value of the tail and we close
+all these comparisons. If a reading differs too much, two buyers disagree about
+the same piece. We use this discrepancy to divide the population into groups and
+give each group its own bank. Each buyer with positive bank value then has a title in her group that beats
+every outside rival even if that rival receives its group's entire bank.
+
+A division of $k$ buyers with $s$ outside the largest group costs $O(k^2s)$ queries,
+apart from comparisons charged separately. For example, dividing $12$ buyers into
+groups of $7,3,2$ decreases the sum of cubes of the group sizes by
+
+$$
+         12^3-7^3-3^3-2^3=1350\ \ge\ 12^2\cdot 5.
+$$
+
+\noindent If we next divide the group of $7$, its $7^3$ cancels when we add the two
+decreases. Lemma~\ref{lem:cube} shows that this pays for the entire tree of divisions.
+
+\paragraph{Getting many closures per payment.}
+Call a title \emph{heavy} if at least $d$ buyers still compare against it, where the threshold
+$d$ depends on the level of the recursion. We would like to try several ways of
+allocating a small piece and choose one that makes $\Omega(d)$ comparisons payable.
+A \emph{trial} reserves part of the bank and runs the protocol on it. Within a group of
+buyers connected by heavy titles, one representative can make cuts for the group.
+The caller checks the proposed allocation before committing any cake. Two
+difficulties arise.
+
+\emph{Private prices.}
+Even when buyers use the same measure on the reserved cake, they need not agree
+about their old bundles. Reading the entire table of old values in each trial would
+lose the saving. Appendix~\ref{sec:D} represents the shortfalls by intervals in the
+representative's measure. An error large enough to invalidate this representation
+itself gives a set of comparisons we can pay to close.
+
+\emph{Choosing a placement.}
+Suppose we move a piece from title $h$ to title $j$. How can we tell whether two buyers
+at $j$ agree about its value? Join the buyers by a path that avoids both $j$ and $h$,
+then close the cycle through $j$. Take the alternating sum of the values on the
+cycle. Each subsidy occurs once with each sign and cancels. The \emph{change} in this
+sum is exactly the difference between the two buyers' values for the piece.
+If every edge on the cycle belongs to a nearly optimal matching in both placements,
+both sums are small. Thus a large disagreement makes at least one edge of the cycle expensive to force in one of the two placements.
+
+A \emph{path certificate} keeps just $O(k)$ edges and preserves connectivity after any two
+titles are removed. By counting which certificates survive the different placements
+we can make progress even if a payment closes few comparisons. Section~\ref{sec:3.3}
+makes this counting argument precise. Section~\ref{sec:3.4} accounts for discarded trials
+as well. For a fixed $b$, there are at most $2b^3$ calls to the next level per trial, while the scale for
+the number of edges decreases by a factor of $b^5$. The resulting factor $2/b^2$
+leaves room for the work of checking a trial when it returns.
+
+\subsection{Further related work}\label{intro:related}
+
+\paragraph{Query models and lower bounds.}
+Procaccia~\cite{Proc} obtained the quadratic lower bound by redistributing value
+between consecutive query points. Our lower bound builds on unpublished notes
+by Mackenzie~\cite{MackenzieNotes} and on the observation of Cai, Malik, Mani and
+Ramakrishnan~\cite[Lemma~A.1]{CaiMalikManiRamakrishnan2018} that identical valuations constrain where a protocol
+can put the boundaries of two buyers' pieces. Lemma~\ref{lb:ties} derives the constraint
+from a tie in just one buyer's valuation.
+
+We allow a bundle to contain arbitrarily many intervals. If each buyer must receive
+one interval, Stromquist~\cite{Str} showed that no finite protocol always finds an envy-free
+allocation for $n\ge3$. For connected $\varepsilon$-envy-free allocations, Hollender and
+Rubinstein~\cite{HR} gave a protocol for four buyers using
+$\operatorname{poly}(\log(1/\varepsilon))$ queries. Mackenzie and Suzuki~\cite{MSC} study other fixed
+numbers of buyers.
+
+\paragraph{Techniques.}
+The Selfridge--Conway protocol already leaves trimmings to be divided after a partial
+envy-free allocation~\cite{BT}. Ye and Bai~\cite{YB} track a bundle as it changes hands.
+Aziz~\cite[Lemma~4]{Aziz2026} shows how domination follows the bundle.
+
+Supporting prices come from the dual of the assignment problem, as in the
+assignment game of Shapley and Shubik~\cite{SS}. Halpern and Shah~\cite{HS19} and
+Brustle, Dippel, Narayan, Suzuki and Vetta~\cite{BD} use them to make allocations
+envy-free with subsidies.
+
+Aziz~\cite[Lemmas~10--11]{Aziz2026} adapted the fractional rounding of Alon and Graur~\cite{AG}
+to cut shares that approximate prescribed proportions in every buyer's measure.
+Section~\ref{sec:A.4} uses his construction to preserve several moments at once.
+One way to assign whole cells is to sort fractions by decreasing price and match
+cells to unit bins, following Shmoys and Tardos~\cite{ST}. Lemma~\ref{res:I.3} uses the
+forest rounding of Barman and Krishnamurthy~\cite{ref6}.
+
+For matching-covered bipartite graphs, Edmonds, Lov\'asz and
+Pulleyblank~\cite{ELP} give a decomposition into braces along \emph{tight cuts}, cuts crossed
+exactly once by every perfect matching. Our graph argument asks which paths
+survive the deletion of two titles.
+
+\paragraph{Organization.}
+Section~\ref{sec:2} fixes the model and proves the basic tools.
+Section~\ref{sec:3} gives the protocol and the query bound. The appendices give the
+full construction. Section~\ref{sec:4} proves the lower bound independently.
+Section~\ref{sec:5} describes the collaboration on the upper bound.

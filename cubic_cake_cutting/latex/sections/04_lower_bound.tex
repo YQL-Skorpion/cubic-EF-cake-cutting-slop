@@ -1,4 +1,13 @@
-\section{A cubic lower bound}\label{lb:section}\label{sec:2}
+\makeatletter
+\@removefromreset{theorem}{subsection}
+\@removefromreset{equation}{subsection}
+\makeatother
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}}
+\renewcommand{\theHtheorem}{\theHsection.\arabic{theorem}}
+\numberwithin{equation}{section}
+\renewcommand{\theHequation}{\theHsection.\arabic{equation}}
+
+\section{A cubic lower bound for deterministic protocols}\label{lb:section}\label{sec:4}
 
 \begin{theorem}\label{lb:thm}
 For $n\ge 10$, every deterministic Robertson--Webb protocol that always returns a complete, exactly envy-free allocation uses more than $\lfloor n/10\rfloor^3/2$ queries on some input.
@@ -6,12 +15,16 @@ For $n\ge 10$, every deterministic Robertson--Webb protocol that always returns 
 
 We work with \emph{prefix queries}. Write $V_a(x)=V_a([0,x])$ for buyer $a$'s cumulative value. A prefix query either evaluates $V_a$ at $x$ or inverts it at a given value. Its \emph{query point} is $x$ in the first case and the returned point in the second. Positive densities make the inverse unique. Two prefix queries suffice to evaluate an interval, by taking the difference of its endpoint values. Two also suffice for a cut from $x$ of value $t$, by evaluating $V_a(x)$ and inverting at $V_a(x)+t$. We show that a correct deterministic prefix protocol cannot always finish within $Q=k^3$ queries, where $k=\lfloor n/10\rfloor$.
 
-\subsection{Ties and query grids}\label{sec:2.1}
+\subsection{Ties and query grids}\label{sec:4.1}
 
 We disregard ownership of isolated endpoints. A \emph{boundary} of a piece is an interior coordinate where its indicator has different values immediately to the left and right. Two buyers with identical valuations must value their own pieces equally in that measure, by envy-freeness in both directions. A buyer is \emph{uniform} if she values cake by length. Every uniform buyer must receive a piece of maximum length. If $U$ is a nonempty set of uniform buyers, their pieces thus have a common length $L$ with
 \begin{equation}\label{lb:length}
     1/n\le L\le 1/|U|.
 \end{equation}
+
+The next lemma uses Procaccia's perturbation between query points~\cite[Lemmas~3.3--3.4]{Proc}.
+Cai, Malik, Mani and Ramakrishnan~\cite[Lemma~A.1]{CaiMalikManiRamakrishnan2018} observed the boundary
+constraint for two buyers with identical valuations. Here one buyer's indifference suffices.
 
 \begin{lemma}\label{lb:ties}
 On a run with strictly positive piecewise constant densities, suppose buyer $a$ values her piece $A_a$ and another piece $A_b$ equally in the output of a correct deterministic protocol. Every boundary of either piece is a query point of $a$.
@@ -27,7 +40,7 @@ $$
 $$
 The quantity $X=nL-1$ measures the total shortfall of the pieces from length $L$. We will estimate it in two ways. The query points of a uniform buyer will put $X$ close to a member of $\mathcal{X}(P)$ for an earlier grid $P$. Envy-freeness will put $X$ close to a sum of small changes in value made by the adversary. Each time the adversary makes a change, it avoids every amount that could complete an earlier sum to a target on the current grid.
 
-\subsection{The transcript}\label{sec:2.2}
+\subsection{The transcript}\label{sec:4.2}
 
 Divide the $Q$ queries into $k$ blocks of $k^2$ queries. If the protocol stops, keep its output and pad the transcript through $Q$ with prefix evaluations at $0$ addressed to a fixed buyer. Let $P_g$ consist of $0,1$ and all query points through block $g$, with $P_0=\{0,1\}$. Answer by length for each buyer until she is selected. At the end of block $g$, select the five buyers who received the fewest queries in that block among those never selected, breaking ties by a fixed rule. These five form group $g$. Give two of them sign $+1$, two sign $-1$, and the fifth sign $0$. The four signed buyers form two pairs, one for each nonzero sign. We call the members of a pair \emph{twins}. The fifth is the group's \emph{observer}. The observers and unselected buyers stay uniform. Write $U$ for their set, of final size $n-4k\ge 6k$.
 
@@ -80,7 +93,19 @@ $$
 This proves the induction and ensures strict increase of the cumulative values on every grid. For a member of sign $\sigma$, give each current cell $C$ constant density $1+\sigma\beta(C)/|C|$. It is positive, integrates over the cake to one by conservation of balances, and realizes all preceding replies. Each pair shares a sign and grid. Observers and unselected buyers have density one.
 \end{proof}
 
-\subsection{Recovering the uniform length}\label{sec:2.3}
+\paragraph{Smooth densities close to uniform.}
+Fix $0<\varepsilon<1$ and use $\eta=\varepsilon 4^{-(Q+2)}$ throughout the construction,
+including in the recursion for $\alpha_g$ and $R_g$. The estimate in Lemma~\ref{lb:real}
+now gives $|\beta(C)|/|C|<\varepsilon/12$. In each cell $C$ choose a smooth function supported
+in its interior, taking values in $[0,1]$ and equal to one on the middle half. Dividing by
+its integral gives a function $\phi_C$ of integral one bounded by $2/|C|$. Give each member of
+sign $\sigma$ density $1+\sigma\beta(C)\phi_C$ on $C$. This density is smooth across cell
+boundaries, differs from one by less than $\varepsilon/6$, and preserves every cell value
+and hence every reply. In Lemma~\ref{lb:ties} transfer equal masses using two smooth
+bumps small enough to keep the density in $(1-\varepsilon,1+\varepsilon)$. The rest of the
+argument uses only cell values, lengths and ties.
+
+\subsection{Recovering the uniform length}\label{sec:4.3}
 
 Suppose the protocol returned an allocation $(A_a)_{a=1}^n$ within $Q$ queries. It must be complete and envy-free on the input of Lemma~\ref{lb:real} for the padded transcript. In particular,
 \begin{equation}\label{lb:deficit}
@@ -104,7 +129,7 @@ If all but at most one effective transfer of group $g$ create cells of length at
 At every time from selection onward, color each cell by the final label of its name. A split changes colors only on the new cell, and only for an effective transfer. At selection the at most $k$ points of \eqref{lb:few} are adjacent to cells of at most $2k$ colors. The exceptional transfer, if present, has at most two colors at its ends. Since $|U|\ge 6k>2k+2$, choose a uniform buyer whose color avoids both lists. At selection every cell of her color has endpoints in $P_{g-1}$, so their union has length $\ell\in\mathcal{L}(P_{g-1})$. The exceptional transfer leaves her color's region unchanged. The other transfers together change its length by at most $Qz$. At the end the region is her piece, of length $L$.
 \end{proof}
 
-\subsection{Two estimates of the same shortfall}\label{sec:2.4}
+\subsection{Two estimates of the same shortfall}\label{sec:4.4}
 
 Group $1$ must have at least two effective transfers. Otherwise Lemma~\ref{lb:color} with $z=0$ gives $L\in\mathcal{L}(P_0)=\{0,1\}$, contrary to \eqref{lb:length} and $|U|\ge 6$. Group $k$ is selected after the last query and makes no transfers. This already gives a contradiction if $k=1$.
 
@@ -148,4 +173,10 @@ $$
     \bigl|\,|y-(S-ch)|-ch\,\bigr|\le |y-S|\le 4nQH/D<h/2.
 $$
 Since $c$ is $1$ or $2$, the forbidden distance lies between $h/2$ and $3h$. Every $R_g$ is at least $D>3$, so this contradicts \eqref{lb:avoid}. The protocol therefore continues past $Q$ prefix queries. Lemma~\ref{lb:real} realizes those replies on an actual profile, on which the original protocol uses more than $Q/2$ Robertson--Webb queries.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Theorem~\ref{lb:thm} gives the cubic bound. The smoothing argument following
+Lemma~\ref{lb:real} realizes the same transcript with normalized smooth densities
+in $(1-\varepsilon,1+\varepsilon)$ and preserves the perturbation argument for ties.
 \end{proof}

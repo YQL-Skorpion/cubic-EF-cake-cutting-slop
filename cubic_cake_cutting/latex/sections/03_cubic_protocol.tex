@@ -4,71 +4,47 @@
 \makeatother
 \renewcommand{\thetheorem}{\thesubsection.\arabic{theorem}}
 \renewcommand{\theHtheorem}{\theHsubsection.\arabic{theorem}}
-\section{A cubic protocol}\label{sec:3}
-The protocol, denoted by $U$, allocates cake in stages. At each stage it keeps a set of bundles and a
-record of which buyers might still receive each bundle. If a bundle falls far enough behind a rival
-in a buyer's valuation, future additions cannot make it a favorite for that buyer. The protocol can
-then leave that comparison out of later checks.
+\section{The cubic protocol}\label{sec:3}
 
-One round of grants can require every buyer to value every grant. To get enough progress
-from this work, the protocol tries tentative allocations in which one buyer's valuation stands in
-for several others. It checks the affected buyers' actual valuations before it commits to the result.
-Successful checks can eliminate many comparisons at once. A failed check can identify a piece
-that buyers value differently, which offers a way to separate the problem into smaller groups.
-Section~\ref{sec:3.5} bounds the total work, including trials whose proposals are discarded.
+We now give the protocol $U$ of Theorem~\ref{thm:upper}. Section~\ref{sec:3.1}
+describes a single payment. Sections~\ref{sec:3.2} and~\ref{sec:3.3} show how to
+choose what to pay for. We prove termination and correctness in
+Section~\ref{sec:3.4} and count queries in Section~\ref{sec:3.5}.
 
 \subsection{The allocation invariant and payments}\label{sec:3.1}
-In one call to the protocol, the $k$ participating buyers are the \emph{population}. Each of the $k$ bundles
-has a permanent label, which we call its \emph{title}. The title stays with the bundle when its intended
-recipient changes. The unallocated cake is the \emph{bank} $B$. The bundles and bank are disjoint and
-cover the cake assigned to the call. The \emph{open graph} $G$ is bipartite, with buyers on one side and titles
-on the other. An edge $il$ records an envy comparison against title $l$ that still matters for buyer $i$.
-Write $N(i)$ for these titles. A perfect matching $M$ assigns each buyer $i$ a different title $M(i)$.
+We use the comparison graph $G$, titles and bank $B$ of Section~\ref{sec:domination}.
+For each open edge $i\ell$, let $A_{i\ell}$ be the score of the existing bundle at title
+$\ell$ in row $i$. Write $v_i$ for the measure used for that row on the bank. In an
+actual allocation these are the buyer's own values in the units of the call.
+A tentative allocation can use a representative's measure on the bank and scores
+for the existing holdings supplied by its caller. Giving piece $Y_\ell$ to title $\ell$
+changes the score to $A_{i\ell}+v_i(Y_\ell)$.
 
-The score table has one row per buyer. For each open edge $il$, let $A_{il}$ be the score of the cake
-already held at title $l$ in row $i$. Write $v_i$ for the measure used for row $i$ on the bank. At an actual
-allocation these are the buyer's own values in the units of the call. A tentative allocation can use a
-representative's measure on the bank and scores for the existing holdings supplied by its caller.
-Giving piece $Y_l$ to title $l$ changes the score to $A_{il}+v_i(Y_l)$. Buyer $i$'s \emph{shortfall} under $M$ is
-$$
- e_i(M)=\max_{l\in N(i)} A_{il}-A_{i,M(i)}.
-$$
 Each invocation starts with a matching of shortfall at most $\tau_0 v_i(B)$ in every row with positive
 bank value. The \emph{entrance tolerance} is $\tau_0=(1000k)^{-T}<k^{-3}$, with the absolute exponent $T\ge 3$
 chosen in Section~\ref{sec:G.2}. A row with zero bank value starts with an exact favorite.
 
-To close edge $il$ for a buyer with positive value on $B$, record another open title $w$ whose lead
-over $l$ exceeds her value for all the cake that can still reach $l$. This strict comparison is a \emph{guard},
-and $w$ is its \emph{witness}. If $w$ itself is later ruled out, its witness continues the chain of comparisons.
-At a split, each group receives a separate bank. The guard against a newly excluded rival allows
-that rival to receive its entire new bank. A buyer whose value for her bank is zero only needs an
-exact favorite.
+Every committed closure for a positive buyer requires the strict guard of
+Definition~\ref{def:guard}. At a division this guard must allow the outside title
+to receive its entire new bank.
 
 A matching computation can provisionally \emph{prune} an edge that belongs to no perfect matching.
 If that edge lacks a guard, it remains a comparison to check. A verified continuation commits
 only witnessed deletions. In a component division, the pruned edges cross between the parts, and
-the division guards every such rival. A completion checks all comparisons still owed. Section~\ref{sec:A.1}
+the division guards every such rival. A completion checks all comparisons still owed. Section~\ref{sec:certificates}
 gives the component characterization.
 
 \paragraph{Paying for a numerical comparison.}
-Suppose first that all buyers are positive on $B$ and divide
-each row and its measure by its value for $B$. Let $W$ be the largest total score on a perfect matching.
-The \emph{forcing loss} of $il$ is how far the best matching that assigns $l$ to $i$ falls short of $W$. Set the loss to
-$+\infty$ if there is no such matching. If $M$ attains $W$, there are nonnegative subsidies $p_l$, one per title,
-satisfying
-$$
- A_{i,M(i)}+p_{M(i)}\ge A_{il}+p_l\qquad(l\in N(i)).
-$$
-The minimum subsidies come from longest paths on the graph of matched titles, as proved in
-Section~\ref{sec:A.1}. The difference in this inequality is the \emph{slack} at $il$. Summing the slacks on any perfect
-matching cancels all subsidies and gives that matching's loss from $W$.
+Suppose all buyers are positive on $B$. Divide each row and its measure by
+its value for $B$ and choose a maximum-score matching.
+To close all edges of forcing loss at least $h>0$, use the supporting subsidies of
+Lemma~\ref{lem:raise}. They leave slack at least $h/k$ on each such edge. If the
+entrance matching has shortfalls at most $t$, the subsidies total at most
+$k^2(t+h/k)$. We will often use the looser bound $k^3(t+h/k)$.
 
-To close all edges with forcing loss at least $h>0$ in one payment, raise the score of each such
-edge by $h/k$. A matching using one of these edges started at least $h$ below optimum and gains at
-most $h$ in total. The original optimum therefore stays optimal. Take its minimum nonnegative
-subsidies in the raised table. In the actual table these subsidies leave slack at least $h/k$ on every
-designated edge. If the entrance matching has row shortfall at most $t$, the subsidies total at most
-$k^3(t+h/k)$ by Section~\ref{sec:A.1}.
+Aziz, Lu, Mackenzie and Suzuki~\cite[Theorem~3.2]{ALMS} use cake to pay
+envy-eliminating subsidies. We ask the other buyers to check the grants, as in
+the randomized protocol of Mackenzie and Suzuki~\cite[Section~5.4]{MackenzieSuzuki2026}.
 
 The protocol tests a payment once it has verified that its subsidies fit in one quarter of the cake
 available for payment. It asks a reference buyer to cut each title a grant worth its subsidy plus a
@@ -81,6 +57,9 @@ holdings from before the test and uses the discrepant piece to separate the buye
 gives the thresholds and the query cost. A trial may pay from a reserve carved out of its bank. In
 that case Appendix~\ref{sec:G} converts the measurement to the cake available for division.
 
+Using a disagreement on part of the bank to divide the population is the idea
+behind the Discrepancy protocol of Aziz and Mackenzie~\cite[Section~3.4 of the full version]{ref2}.
+
 If every row uses the same known normalized measure on $B$, we can pay without testing
 the grant values. Replace the entrance matching by a maximum-score matching of the unraised
 table and take its minimum subsidies, with total $P\le k^3\tau_0<1$. Give title $l$ a grant of value
@@ -88,15 +67,7 @@ $p_l+(1-P)/k$ in the common measure. Each matched title is then an exact favorit
 buyers differ in their values for the existing bundles. Section~\ref{sec:3.2} uses this allocation after assigning
 one buyer's measure to several rows.
 
-\paragraph{Implementing cuts on a bank.}
-A Robertson--Webb cut starts at a single point on the cake,
-while a bank or grant may be a union of intervals. A \emph{chart} lists its disjoint intervals in order.
-Record a buyer's value of each interval. To cut a prefix of a requested value, find where the
-successive component sums reach the target. If a sum is exactly the target, use the known endpoint.
-Otherwise ask one cut from the left end of the component containing the target, for the amount
-still needed. Every legal reply lies inside that component. Reuse the reply for the same chart,
-buyer and target. Thus plateaus require only monotonicity and attainment of the requested value.
-Fix deterministic choices wherever the protocol has finitely many equivalent options.
+All cuts on a disconnected bank use the ordered charts of Section~\ref{sec:model}.
 
 \subsection{Trying a placement and checking its return}\label{sec:3.2}
 A trial lets one buyer make cuts for a group. If the other buyers disagree with her when they
@@ -159,7 +130,7 @@ proposed division records the unspent cake and any prior promises on it in a for
 Section~\ref{sec:3.2(b)}. Each invocation follows the steps below.
 
 \begin{enumerate}
-\item A graph is \emph{elementary} if it is connected and every edge occurs in a perfect matching. Use
+\item A graph is \emph{elementary} if it is connected and every edge occurs in a perfect matching~\cite[Chapter~4]{LP}. Use
 the completion or division in Sections~\ref{sec:A.1}--\ref{sec:A.2} for a singleton, a bank with buyers of zero
 value on it, or a graph that fails this condition. If a common reader is known, use the exact
 allocation in Section~\ref{sec:3.1}. Otherwise choose the scale as above.
@@ -337,18 +308,8 @@ could cancel the first. We want one set of paths to work for every choice of the
 
 \subsubsection{Paths that survive two deletions}\label{sec:3.3(a)}
 
-For ordinary connectivity the equations $x_i=y_l$ on edges suffice. They force one common
-value on each connected component. We also want to test connectivity with one or two titles
-removed, using the same equations for every possible choice. Give title $l$ a distinct indeterminate
-$t_l$. A linear function vanishing at $t_j$ lets us ignore title $j$, and a quadratic vanishing at
-$t_j,t_h$ lets us ignore both. This explains the degree in the following construction.
-
-Associate a polynomial $f_i$ of degree at most two to
-buyer $i$ and a scalar $y_l$ to title $l$. On every open incidence impose $f_i(t_l)=y_l$, a linear equation
-over the field of rational functions in the $t_l$. Call a basis of these equations a \emph{path certificate} if its
-edges contain a perfect matching. Such a basis exists because the rows of a perfect matching are
-independent in the title coordinates and extend to a basis. All certificates can be enumerated by
-rank and matching tests on the graph, without querying a buyer.
+Recall the path certificate of Definition~\ref{def:cert}. Its equations
+$f_i(t_l)=y_l$ let us disregard the two titles involved in a change of placement.
 
 \begin{lemma}[Preserving paths]\label{res:3.3.1}
 A path certificate $\mathcal B$ contains at most $4k$ edges. For every set $S$ of at
@@ -645,7 +606,7 @@ Proposition~\ref{res:3.2.1} preserves the matching and its witnesses through eve
 At a division the fixed grants and disjoint child banks partition the remaining cake. Every outside
 rival is guarded against its future bank, including titles that had no edge in a perfect matching.
 On termination each assigned title beats or ties every open rival. A closed rival also cannot win,
-by following its surviving witness through any rematchings. The finitely many grants exhaust
+by Lemma~\ref{lem:domination}. The finitely many grants exhaust
 the cake. We have proved completeness and exact envy-freeness for every legal sequence of cut
 replies.
 
@@ -759,18 +720,14 @@ for the number outside the largest positive child, and $e_+$ for the distinct ne
 settled by the triples of Section~\ref{sec:B.3}. Section~\ref{sec:B.5} bounds the amortized cost by $O(u^2(1+s)+ue_+)$,
 including any work inherited from the immediate parent. There are $O(H+1)=o(u^{0.05})$ refund
 labels because each trial level adds at most two and $K/2<u\le K$, as required by Section~\ref{sec:B.1}. At
-every proper division $s\ge 1$, and the positive child sizes satisfy
-$$
- u^3-\sum_l u_l^3\ge u^3-u(u-s)^2\ge u^2 s.
-$$
-Thus the $u^2(1+s)$ terms sum to $O(n^3)$ over the division tree. A child inherits its buyers, title
+every proper division $s\ge 1$, so Corollary~\ref{cor:tree} bounds the sum of the
+$u^2(1+s)$ terms by $2n^3$. A child inherits its buyers, title
 names and surviving comparisons. The auxiliary matching graphs used in rounding leave these
 names and the earlier guards in force. Every comparison counted in $e_+$ is permanently closed at
 that division, so the sum of the $ue_+$ terms is at most $n\cdot n^2$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{main}]
-Theorem~\ref{lb:thm} gives the lower bound. The protocol of Section~\ref{sec:3} returns a
-complete, exactly envy-free allocation for every legal sequence of replies and uses $O(n^3)$ queries
-by Lemma~\ref{res:3.5.1}.
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Section~\ref{sec:3.4(c)} proves that $U$ returns a complete, exactly envy-free allocation
+for every legal sequence of replies. Lemma~\ref{res:3.5.1} gives the query bound.
 \end{proof}

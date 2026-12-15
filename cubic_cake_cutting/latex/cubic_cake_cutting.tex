@@ -1,0 +1,82 @@
+% Build with latexmk -lualatex -outdir=build cubic_cake_cutting.tex.
+% Run from this directory. The sections, appendices and bibliography are included below.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage{enumitem,booktabs,array,graphicx}
+\usepackage[final,protrusion=true,expansion=true]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{linkblue}{HTML}{204B70}
+\definecolor{plus}{HTML}{106652}
+\definecolor{minus}{HTML}{9A422B}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,bookmarksdepth=3,bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Tight Deterministic Bounds for Exact Envy-Free Cake Cutting},
+  pdfauthor={Cake division research project},
+  pdfsubject={Deterministic Robertson--Webb query complexity}}
+\usepackage{bookmark}
+\newtheoremstyle{result}{.7\baselineskip}{.7\baselineskip}{\itshape}{}%
+  {\bfseries}{.}{.45em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont(#3)}}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\renewcommand{\thesubsubsection}{\thesubsection(\alph{subsubsection})}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\let\citep\cite
+\vspace*{2.4em}
+\begin{center}
+{\LARGE Tight Deterministic Bounds for\\[.22em] Exact Envy-Free Cake Cutting\par}
+\end{center}
+\medskip
+\begin{abstract}
+We give an $O(n^3)$-query protocol for complete, exact envy-free cake cutting among $n$
+buyers and prove a matching $\Omega(n^3)$ lower bound in the deterministic Robertson--Webb
+model. This result is due primarily to a collaboration between GPT-6.2 Astra and Claude Fable 5.2.
+\end{abstract}
+
+\bigskip
+\noindent\textbf{Provenance, AI, and collaboration.} This manuscript is contributed by Haris Aziz, Simina Brânzei, Alireza Farhadi, MohammadTaghi Hajiaghayi, Simon Mackenzie, Ariel D. Procaccia, Alexandros Psomas, Prasanna Ramakrishnan, Nisarg Shah, Mashbat Suzuki, and Qilin Ye.
+
+The proofs in this manuscript were developed primarily by GPT-6.2 Astra, in conjunction with Fable 5.2, using suggestions from the contributors as starting points. The lower bound grew out of unpublished notes by Mackenzie~\citep{MackenzieNotes} and Cai, Malik, Mani, and Ramakrishnan~\citep{CaiMalikManiRamakrishnan2018}. The upper bound builds on Aziz's recent preprint~\citep{Aziz2026} and work of Halpern and Shah~\citep{HS19}. The final $O(n^3)$ bound was developed over many iterations, and benefited from the help of Fable 5.2 in the final stages. Formalized Lean proofs, as well as those for a simpler deterministic $O(n^3 \log n)$ protocol, are available in \href{https://github.com/YQL-Skorpion/cubic-EF-cake-cutting-slop}{this GitHub repository}.
+
+This manuscript intentionally does not have human authorship, and in the spirit of \href{https://theorydish.blog/2026/11/18/a-friendlier-equilibrium-for-sharing-research/}{this blog post}, the contributors are organizing a collaboration extend the ideas to related settings and close gaps therein, and ultimately produce high-quality expositions within the next couple of months. We invite interested researchers to \href{https://cakecutting.zulipchat.com/join/ksc7tc54ccw32l4ofzrd7i4h/}{join the effort on Zulip}.
+
+\clearpage
+\pdfbookmark[1]{Contents}{contents}
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\setcounter{tocdepth}{3}
+\clearpage
+
+\input{sections/01_introduction}
+\input{sections/02_model_and_basic_tools}
+\input{sections/03_cubic_protocol}
+\input{sections/04_lower_bound}
+\input{sections/05_collaboration}
+
+\input{appendices/00_implementation}
+\input{appendices/A_supporting_assignments}
+\input{appendices/B_physical_division}
+\input{appendices/C_last_scale}
+\input{appendices/D_pricing_old_holdings}
+\input{appendices/E_public_placements}
+\input{appendices/F_trial_verification}
+\input{appendices/G_returning_a_verified_outcome}
+\input{appendices/H_nested_query_count}
+\input{appendices/I_finite_tools}
+
+\input{references}
+
+\end{document}

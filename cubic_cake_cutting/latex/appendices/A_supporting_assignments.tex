@@ -36,35 +36,15 @@ input matching and any promised refund rates, with shortfalls bounded in the val
 still available after those promises.
 
 \subsection{Subsidies that support an assignment}\label{sec:A.1}
-Write $a_{ij}$ for the score of title $j$ in buyer $i$'s row and $G$ for the bipartite graph of open comparisons.
-Fix a perfect matching $M$ of maximum score $W(a)=\sum_i a_{iM(i)}$. A subsidy $p_j$ is an addition to title
-$j$ in every row. We want $a_{iM(i)}+p_{M(i)}\ge a_{ij}+p_j$ for every open $ij$.
-
-Put an arc $M(i)\to j$ of weight $a_{ij}-a_{iM(i)}$ at each open edge. No directed cycle has positive
-weight, since rotating its assignment would improve $M$. At title $l$, take $p_l$ to be the maximum
-weight of a simple path starting there, allowing the empty path. Prepending an arc proves the
-required inequality because deleting a cycle can only increase the path weight. Conversely the
-inequalities summed along each path show that every nonnegative supporting vector dominates
-$p$. Its smallest coordinate is zero, since otherwise we could subtract that coordinate from every
-subsidy. This is the supporting-subsidy construction from fair division with subsidy~\cite{ref3}.
-
-Each simple path uses any buyer at most once and gains at most her shortfall at that step.
-The sum of shortfalls equals the sum of the row maxima minus the matching score. If an input
-matching has shortfalls $e_i$, then under an optimal matching each shortfall and each subsidy are at
-most $\sum_i e_i$. In particular, if $e_i\le t$ then $\sum_j p_j\le k^2t$.
-
-The protocol in Section~\ref{sec:3.1} raises edges of forcing loss at least $h$ by $h/k$. Each input shortfall
-then grows by at most $h/k$, so the raised table requires total supporting subsidy at most $k^2(t+h/k)$.
+Use the prices and forcing losses of Section~\ref{sec:prices}. Throughout this
+appendix we take the least nonnegative subsidies supporting an optimal matching.
+By Lemmas~\ref{lem:prices} and~\ref{lem:raise}, raising entries of forcing loss at least
+$h$ by $h/k$ costs at most $k^2(t+h/k)$ in total subsidies when the input
+shortfalls are at most $t$.
 
 \paragraph{Dividing along components.}
-The same graph identifies cases where the buyers can be separated
-immediately. A connected bipartite graph is elementary when every edge lies on a perfect
-matching. Contracting the edges of $M$ gives the digraph just used. The symmetric difference of
-another perfect matching with $M$ is a union of alternating cycles. Rotating $M$ along a directed cycle
-of the contraction gives a perfect matching that uses the edges represented by its arcs. Thus an
-edge lies in a perfect matching exactly when its arc stays within a strongly connected component,
-with the matched edges represented by loops. A connected graph is elementary precisely when its
-contraction is strongly connected. Give the components distinct ranks in $\{0,\ldots,k-1\}$, decreasing
+Contract an optimal matching as in Section~\ref{sec:certificates}.
+All perfect matchings stay inside the strong components. Give the components distinct ranks in $\{0,\ldots,k-1\}$, decreasing
 along every arc between components. In positive bank units support an optimal matching, then
 add $N^{-4}$ times a title's component rank to its subsidy. Internal comparisons stay supported, while
 each open comparison with an outside title now has slack at least $N^{-4}$. With entrance tolerance
@@ -263,7 +243,7 @@ Call a choice of color distributions on all leaves a layout. If the probabilitie
 denominator $2^s$, express the initial layout as the average of $2^s$ integral layouts, each of one color
 per coarse interval. Initially no leaves are marked. Pair the layouts in a pool. For each pair $(A,B)$
 list the leaves in chart order with vector equal to $A$'s contribution minus $B$'s. Concatenate the lists
-as the columns of a $d$-row matrix $A_0$. By the matrix form of the Hobby--Rice theorem~\cite{ref4}, proved
+as the columns of a $d$-row matrix $A_0$. By the matrix form of the Hobby--Rice theorem~\cite{HobbyRice}, proved
 in Lemma~\ref{res:I.1}, there is a vector $z\in[-1,1]^{\#\text{columns}}$ with $A_0z=0$ and constant sign $+1$ or $-1$ on
 every run between at most $d$ exceptional positions.
 
@@ -294,7 +274,7 @@ is active on a cell if she has a moment for a supported color there. Discard uns
 permanently. After subdivision the children inherit the support and the old rates remain feasible.
 
 To subdivide, ask each positive active reader for a half-value mark and use a median of the
-marks weighted by their respective cell values. For either child at least half the weight comes
+marks weighted by their respective cell values, as in Aziz~\cite[Lemma~11]{Aziz2026}. For either child at least half the weight comes
 from readers who value it at most half as much as the parent. Its total active mass is therefore
 at most three quarters of the parent's. Tied marks and plateaus respect this argument. Read the
 child masses in the active rows. A node of zero active mass stays a leaf.
