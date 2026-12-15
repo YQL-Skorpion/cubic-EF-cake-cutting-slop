@@ -3,7 +3,7 @@
 **Contributors**  
 Haris Aziz, Simina Brânzei, Alireza Farhadi, MohammadTaghi Hajiaghayi, Simon Mackenzie, Ariel D. Procaccia, Alexandros Psomas, Prasanna Ramakrishnan, Nisarg Shah, Mashbat Suzuki, and Qilin Ye.
 
-[Tight $\Theta(n^3)$ query bounds (PDF)](cubic_cake_cutting/cubic_cake_cutting.pdf) · [Simpler $O(n^3\log n)$ protocol (PDF)](almost_cubic_cake_cutting/almost_cubic_cake_cutting.pdf) · [Lean verification](#build-and-check-the-lean-proofs)
+[Tight Θ(n³) query bounds (PDF)](cubic_cake_cutting/cubic_cake_cutting.pdf) · [Simpler O(n³ log n) protocol (PDF)](almost_cubic_cake_cutting/almost_cubic_cake_cutting.pdf) · [Lean verification](#build-and-check-the-lean-proofs)
 
 > [!NOTE]
 > **Update — December 14, 2026**
