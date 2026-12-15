@@ -3,7 +3,7 @@
 **Contributors**  
 Haris Aziz, Simina Brânzei, Alireza Farhadi, MohammadTaghi Hajiaghayi, Simon Mackenzie, Ariel D. Procaccia, Alexandros Psomas, Prasanna Ramakrishnan, Nisarg Shah, Mashbat Suzuki, and Qilin Ye.
 
-[Main paper (PDF)](cubic_cake_cutting/cubic_cake_cutting.pdf) · [Simpler protocol (PDF)](almost_cubic_cake_cutting/almost_cubic_cake_cutting.pdf) · [Lean verification](#build-and-check-the-lean-proofs)
+[Tight $\Theta(n^3)$ query bounds (PDF)](cubic_cake_cutting/cubic_cake_cutting.pdf) · [Simpler $O(n^3\log n)$ protocol (PDF)](almost_cubic_cake_cutting/almost_cubic_cake_cutting.pdf) · [Lean verification](#build-and-check-the-lean-proofs)
 
 > [!NOTE]
 > **Update — December 14, 2026**
@@ -12,7 +12,7 @@ Haris Aziz, Simina Brânzei, Alireza Farhadi, MohammadTaghi Hajiaghayi, Simon Ma
 
 We prove that the deterministic Robertson–Webb query complexity of complete, exactly envy-free cake cutting among $n$ agents is $\Theta(n^3)$. We give a deterministic protocol using $O(n^3)$ queries and prove a matching $\Omega(n^3)$ lower bound.
 
-We also give a substantially simpler deterministic protocol using $O(n^3\log n)$ queries and a polynomial number of exact real arithmetic operations and comparisons.
+The second paper gives a different, simpler deterministic protocol. Its $O(n^3\log n)$ query bound is within a logarithmic factor of optimal. It uses a polynomial number of exact real arithmetic operations and comparisons.
 
 Both protocols work for arbitrary finite nonnegative nonatomic valuations and every legal choice of answers to cut queries.
 
